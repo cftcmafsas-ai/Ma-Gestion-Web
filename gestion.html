@@ -321,7 +321,56 @@ html.mg-theme-active .mg-admin-actions .mg-admin-pill{background:var(--site-acce
 .mg-main-head>.mg-brand span{font-size:16px}
 .mg-main-head>.mg-admin-actions{width:100%;justify-content:flex-end}
 @media(max-width:600px){.mg-main-head{align-items:stretch}.mg-main-head>.mg-brand{justify-content:center}.mg-main-head>.mg-admin-actions{justify-content:center}}
-</style></head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><img class="mg-real-logo" src="Logos%20Rodolphe%20Torres%20Tirado.jpeg" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-nav-title">Administration</div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><img class="mg-real-logo" src="Logos%20Rodolphe%20Torres%20Tirado.jpeg" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-admin-actions"><button class="mg-admin-pill" type="button" id="mg-admin-action" onclick="go('admin')">Administration</button><button class="mg-admin-pill" type="button" onclick="view='set';render()">⚙️ Paramètres</button><a class="mg-admin-pill" href="#" id="mg-deconnexion" onclick="event.preventDefault();window.mgClient.auth.signOut().then(function(){try{sessionStorage.removeItem('mg-statut')}catch(e){}location.href='/login'});">Se déconnecter</a></div></header><div class="mg-topbar"><strong>ESPACE DE GESTION</strong><a href="/" aria-label="Retour au site de présentation">← Site de présentation</a></div><div id="app"></div></main></div>
+</style><style id="mg-electric-green-theme">
+:root{color-scheme:dark;--bg:#06130d;--bg2:#0a2116;--card:#0d281a;--tx:#edfff4;--mu:#a4cbb3;--ac:#00f58a;--ac2:#123d27;--bd:#1b5b39;--dk:#baffd7;--sh:0 12px 34px rgba(0,255,132,.09)}
+html,body{background:#06130d!important;color:#edfff4!important}
+body{background:radial-gradient(ellipse at 82% 0%,rgba(0,255,132,.13),transparent 35%),radial-gradient(ellipse at 0% 60%,rgba(0,170,92,.10),transparent 32%),linear-gradient(145deg,#041009,#071b11 52%,#06130d)!important}
+.mg-shell{background:transparent!important}
+.mg-sidebar{background:linear-gradient(180deg,rgba(8,30,18,.98),rgba(5,20,12,.98))!important;border-right:1px solid #145b35!important;box-shadow:8px 0 34px rgba(0,255,132,.07)!important}
+.mg-brand{color:#dffff0!important;border-bottom-color:#174b30!important}
+.mg-brand-mark{background:linear-gradient(135deg,#00ff91,#00a85d)!important;color:#032012!important;box-shadow:0 0 22px #00ff8866!important}
+.mg-nav-title{color:#6eaa84!important}
+.mg-nav button{color:#b5d7c1!important;border:1px solid transparent!important;transition:all .2s ease!important}
+.mg-nav button.active,.mg-nav button:hover{background:linear-gradient(100deg,rgba(0,255,132,.18),rgba(0,255,132,.045))!important;color:#8dffc0!important;border-color:#00b96855!important;box-shadow:inset 3px 0 #00f58a,0 0 18px #00f58a12!important}
+.mg-side-foot{color:#75a789!important;border-top-color:#174b30!important}
+.mg-topbar{border-bottom-color:#174b30!important}
+.mg-topbar strong{color:#7ed9a2!important}
+.mg-topbar a{color:#00f58a!important}
+#app h1,#app h2,#app h3{color:#edfff4!important}
+#app .desc,#app small{color:#a4cbb3!important}
+#app input,#app select,#app textarea{background:#081b11!important;color:#edfff4!important;border:1px solid #246b43!important;box-shadow:inset 0 1px 5px #0008!important}
+#app input::placeholder,#app textarea::placeholder{color:#729b80!important}
+#app input:focus,#app select:focus,#app textarea:focus{outline:2px solid #00f58a!important;outline-offset:2px;box-shadow:0 0 0 4px #00f58a20,0 0 20px #00f58a22!important}
+#app button:not(.g):not(.tile):not(.d){background:linear-gradient(120deg,#00f58a,#00b968)!important;color:#032012!important;border:1px solid #55ffad!important;box-shadow:0 5px 18px #00f58a28!important;font-weight:750!important}
+#app button.g{background:#102c1c!important;color:#d9ffea!important;border:1px solid #286a45!important}
+#app button.d{background:#482027!important;color:#ffdce2!important;border:1px solid #8a3949!important}
+#app .grid{gap:16px!important}
+#app button.tile,#app .tile{background:linear-gradient(145deg,rgba(17,49,31,.98),rgba(8,29,17,.98))!important;color:#edfff4!important;border:1px solid #246b43!important;border-radius:20px!important;box-shadow:0 9px 26px rgba(0,0,0,.24),inset 0 1px #ffffff0b!important;transition:transform .2s,border-color .2s,box-shadow .2s!important}
+#app button.tile:hover{transform:translateY(-3px)!important;border-color:#00e77c!important;box-shadow:0 12px 30px #00e77c1c,0 0 0 1px #00e77c33!important}
+#app button.tile b{color:#00f58a!important;text-shadow:0 0 18px #00f58a55!important}
+#app button.tile span{color:#e6fff0!important}
+#app button.tile small{color:#9fc8ad!important}
+#app .it,#app .tot,#app .bx{background:linear-gradient(145deg,#102d1d,#091c12)!important;color:#edfff4!important;border:1px solid #205f3c!important;border-radius:17px!important;box-shadow:0 8px 25px #0004,0 0 18px #00ff8809!important}
+#app .it small,#app .tot small{color:#a4cbb3!important}
+#app .av{background-color:#16452b!important;color:#9dffc3!important;border:1px solid #2b8050!important}
+#app .mod{background:#16452b!important;color:#a6ffca!important}
+#app .ck{background:#0b2416!important;border-color:#286b44!important;color:#dffff0!important}
+#app a.b,.mg-site-links a{background:#0d2b1b!important;color:#9dffc4!important;border:1px solid #267447!important;border-radius:999px!important;box-shadow:0 3px 14px #00e77c12!important}
+#app a.b:hover,.mg-site-links a:hover{background:#16472c!important;border-color:#00e77c!important}
+#app .ov{background:rgba(0,8,4,.78)!important;backdrop-filter:blur(9px)!important}
+#app .bx{background:linear-gradient(145deg,#123321,#071a10)!important;border:1px solid #2a8651!important;box-shadow:0 24px 70px #000b,0 0 30px #00ff8820!important}
+#app .acts{gap:9px!important}
+#app .acts button{border-radius:12px!important}
+#app .ln input,#app .ln select{background:#07190f!important}
+#mg-essai{background:linear-gradient(110deg,#123321,#0b2416)!important;color:#eafff1!important;border:1px solid #00c96e!important;box-shadow:0 0 22px #00ff8817!important}
+#mg-essai a{color:#00f58a!important}
+.mg-floating-widgets button,.mg-music-toggle,.mg-theme-toggle{border-color:#00c96e!important;background:linear-gradient(135deg,#00f58a,#087c49)!important;color:#032012!important;box-shadow:0 8px 24px #00ff8840!important}
+.mg-music-modal,.mg-music-modal-card{background:#091d12!important;color:#edfff4!important;border-color:#267447!important}
+.mg-music-modal a{background:#0d3520!important;color:#aaffca!important;border-color:#00c96e!important}
+@media(max-width:680px){.mg-sidebar{background:rgba(5,20,12,.98)!important;border-bottom-color:#1b5b39!important;box-shadow:0 8px 24px #0006!important}.mg-nav button.active,.mg-nav button:hover{box-shadow:inset 0 -2px #00f58a,0 0 15px #00f58a18!important}}
+@media(prefers-reduced-motion:no-preference){#app button.tile{animation:mgGreenIn .45s both}.mg-sidebar,.mg-nav button,#app button,#app .it{transition:all .2s ease}@keyframes mgGreenIn{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+</style>
+</head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><img class="mg-real-logo" src="Logos%20Rodolphe%20Torres%20Tirado.jpeg" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-nav-title">Administration</div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><img class="mg-real-logo" src="Logos%20Rodolphe%20Torres%20Tirado.jpeg" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-admin-actions"><button class="mg-admin-pill" type="button" id="mg-admin-action" onclick="go('admin')">Administration</button><button class="mg-admin-pill" type="button" onclick="view='set';render()">⚙️ Paramètres</button><a class="mg-admin-pill" href="#" id="mg-deconnexion" onclick="event.preventDefault();window.mgClient.auth.signOut().then(function(){try{sessionStorage.removeItem('mg-statut')}catch(e){}location.href='/login'});">Se déconnecter</a></div></header><div class="mg-topbar"><strong>ESPACE DE GESTION</strong><a href="/" aria-label="Retour au site de présentation">← Site de présentation</a></div><div id="app"></div></main></div>
 <script>
 const S=(k,v)=>{try{const sk="mg:"+(window.MGUserId||"pending")+":"+k;if(v===undefined){return JSON.parse(localStorage.getItem(sk))}localStorage.setItem(sk,JSON.stringify(v));if(k.slice(0,2)==="d:")push(k.slice(2));return true}catch(e){return null}};
 const D="date",N="number",P="img";
