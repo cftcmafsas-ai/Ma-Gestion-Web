@@ -256,19 +256,16 @@ footer{background:#173629!important;color:#c7e4d0!important;border-color:#527f62
 (function(){
   "use strict";
   var palettes=[
-    {id:"ciel",name:"Bleu d’origine",bg:"#edf7ff",card:"#fafdff",text:"#10377f",muted:"#45658f",accent:"#8fc9f2",soft:"#e4f2ff",border:"#c6def4"},
-    {id:"azur",name:"Bleu azur",bg:"#f4f7ff",card:"#fcfdff",text:"#46557a",muted:"#7c88a8",accent:"#cdd9f7",soft:"#e6edfc",border:"#e2e8f6"},
-    {id:"perle",name:"Gris perle",bg:"#f8f8fa",card:"#fefefe",text:"#55575f",muted:"#85878f",accent:"#dcdde3",soft:"#eeeef2",border:"#e8e8ec"},
-    {id:"rose",name:"Rose poudré",bg:"#fff8f9",card:"#fffafb",text:"#684c56",muted:"#987b85",accent:"#f0d0d9",soft:"#faeaef",border:"#f4e6eb"},
-    {id:"lavande",name:"Lavande",bg:"#faf8ff",card:"#fdfbff",text:"#594f70",muted:"#887e9e",accent:"#ddd3f1",soft:"#f1ebfa",border:"#efe9f5"},
-    {id:"menthe",name:"Menthe",bg:"#f5fcf9",card:"#fbfffd",text:"#45665a",muted:"#78978a",accent:"#d2ece0",soft:"#eaf7f1",border:"#e6f3ed"},
-    {id:"peche",name:"Pêche",bg:"#fff9f5",card:"#fffdfb",text:"#76584a",muted:"#a08070",accent:"#f7dbca",soft:"#fceee6",border:"#f6ebe4"},
-    {id:"vanille",name:"Bleu ciel",bg:"#eff8ff",card:"#fbfdff",text:"#435d73",muted:"#7891a5",accent:"#b9dcf5",soft:"#dceefa",border:"#dceaf4"}
-  ];
+{id:"mg-electric",name:"Vert électrique",bg:"#10271b",card:"#1b3d2a",text:"#f1fff5",muted:"#b2d8bf",accent:"#baff59",soft:"#28583a",border:"#62a879"},
+{id:"mg-emerald",name:"Émeraude lumineuse",bg:"#0b2419",card:"#17432d",text:"#effff5",muted:"#a8d9ba",accent:"#00f58a",soft:"#205b3b",border:"#3ca96c"},
+{id:"mg-mint",name:"Menthe néon",bg:"#102a20",card:"#1b4935",text:"#effff7",muted:"#b5e8ce",accent:"#54ffc0",soft:"#28664a",border:"#66c995"},
+{id:"mg-lime",name:"Citron électrique",bg:"#1b2b13",card:"#33491e",text:"#f7ffe9",muted:"#d4e9a6",accent:"#d4ff45",soft:"#435d26",border:"#a1c94d"},
+{id:"mg-forest",name:"Forêt émeraude",bg:"#0b2117",card:"#173a29",text:"#effff4",muted:"#a8cdb5",accent:"#21e58c",soft:"#214b34",border:"#4b9669"}
+];
   var key="pastel-theme-v1";
   var root=document.documentElement;
-  var current="ciel";
-  try{current=localStorage.getItem(key)||"ciel";}catch(e){}
+  var current="mg-electric";
+  try{current=localStorage.getItem(key)||"mg-electric";}catch(e){}
   var style=document.createElement("style");
   style.textContent=
     "body{background:var(--site-bg)!important;color:var(--site-text)!important;transition:background .2s,color .2s}"+
@@ -296,19 +293,19 @@ footer{background:#173629!important;color:#c7e4d0!important;border-color:#527f62
     renderButtons();
   }
   function reset(){
-    current="ciel";
+    current="mg-electric";
     try{localStorage.removeItem(key);}catch(e){}
-    apply("ciel",false);
+    apply("mg-electric",false);
   }
   var panel=document.createElement("aside");
   panel.id="pastel-theme-panel";
   panel.hidden=true;
-  panel.setAttribute("aria-label","Choisir une couleur pastel");
+  panel.setAttribute("aria-label","Choisir une gamme de verts électriques");
   var close=document.createElement("button");
   close.id="pastel-theme-close";close.type="button";close.textContent="×";
   close.setAttribute("aria-label","Fermer le panneau des couleurs");
   close.addEventListener("click",function(){panel.hidden=true;});
-  var title=document.createElement("p");title.className="pt-title";title.textContent="Choisissez votre ambiance pastel";
+  var title=document.createElement("p");title.className="pt-title";title.textContent="Choisissez votre vert électrique";
   var grid=document.createElement("div");grid.className="pt-colors";
   palettes.forEach(function(p){
     var b=document.createElement("button");b.type="button";b.dataset.theme=p.id;
@@ -319,14 +316,14 @@ footer{background:#173629!important;color:#c7e4d0!important;border-color:#527f62
     grid.appendChild(b);
   });
   var resetButton=document.createElement("button");
-  resetButton.id="pastel-theme-reset";resetButton.type="button";resetButton.textContent="Couleurs d’origine";
+  resetButton.id="pastel-theme-reset";resetButton.type="button";resetButton.textContent="Vert électrique d’origine";
   resetButton.addEventListener("click",reset);
   panel.appendChild(close);panel.appendChild(title);panel.appendChild(grid);
   var toggle=document.createElement("button");toggle.id="pastel-theme-toggle";toggle.type="button";toggle.textContent="🎨";toggle.setAttribute("aria-label","Choisir une ambiance de couleur");toggle.title="Couleurs";
   toggle.setAttribute("aria-expanded","false");
   toggle.addEventListener("click",function(){panel.hidden=!panel.hidden;toggle.setAttribute("aria-expanded",String(!panel.hidden));});
   document.body.appendChild(panel);document.body.appendChild(toggle);
-  var saved=palettes.some(function(p){return p.id===current;})?current:"ciel";
+  var saved=palettes.some(function(p){return p.id===current;})?current:"mg-electric";
   apply(saved,false);
 })();
 </script>
@@ -346,5 +343,21 @@ document.addEventListener("keydown",function(e){if(!modal.hidden&&e.key==="Escap
 })();
 </script>
 
+
+<style id="mg-no-blue-electric-finish">
+:root{color-scheme:dark;--site-bg:#10271b;--site-card:#1b3d2a;--site-text:#f1fff5;--site-muted:#b2d8bf;--site-accent:#baff59;--site-soft:#28583a;--site-border:#62a879}
+html,body{background:#10271b!important;color:#f1fff5!important}
+.top,.brand-header{background:linear-gradient(110deg,#1b4935,#24583a,#1b4935)!important;border-color:#62a879!important;color:#f1fff5!important}
+.site-nav,.top nav{background:#10271b!important;border-color:#4b9669!important}
+.site-nav a,.top nav a{background:#1b4935!important;color:#effff5!important;border-color:#62a879!important}
+.site-nav a:hover,.top nav a:hover{background:#baff59!important;color:#10271b!important;border-color:#eaffad!important}
+.hero{background:radial-gradient(ellipse at 50% 0%,rgba(0,245,138,.2),transparent 60%),linear-gradient(145deg,#28583a,#10271b)!important;color:#f1fff5!important;border-color:#62a879!important}
+.card,.band{background:linear-gradient(145deg,#28583a,#1b3d2a)!important;color:#f1fff5!important;border-color:#62a879!important}
+.btn,.space-btn,.hero-access,#pastel-theme-toggle,.music-float{background:linear-gradient(115deg,#baff59,#00f58a 55%,#54ffc0)!important;color:#10271b!important;border-color:#eaffad!important}
+footer{background:#10271b!important;color:#b2d8bf!important;border-color:#4b9669!important}
+#pastel-theme-panel{background:linear-gradient(145deg,#28583a,#10271b)!important;color:#f1fff5!important;border-color:#62a879!important}
+#pastel-theme-panel button{background:#1b4935!important;color:#f1fff5!important;border-color:#62a879!important}
+#contact input,#contact textarea{background:#10271b!important;color:#f1fff5!important;border-color:#62a879!important}
+</style>
 </body>
 </html>
