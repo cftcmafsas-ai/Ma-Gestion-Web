@@ -696,6 +696,30 @@ body{background:radial-gradient(ellipse at 78% 0%,rgba(0,245,190,.19),transparen
 @media(max-width:680px){.mg-sidebar{background:linear-gradient(180deg,#203b32,#172e27)!important;border-bottom-color:#527967!important}.mg-nav button.active,.mg-nav button[aria-current=page]{box-shadow:0 0 18px rgba(183,255,53,.25)!important}}
 @media(prefers-reduced-motion:no-preference){#app button.tile{animation:mgNeonIn .42s both}.mg-nav button,#app button,#app .it,#mg-pastel-theme-toggle,#mg-music-float{transition:all .22s ease!important}@keyframes mgNeonIn{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
 </style>
+
+<style id="mg-no-blue-electric-finish">
+:root{color-scheme:dark;--mg-electric:#00f58a;--mg-mint:#54ffc0;--mg-lime:#baff59}
+html,body,.mg-shell,.mg-main{background-color:#10271b!important;color:#effff5!important}
+.mg-sidebar{background:linear-gradient(180deg,#1b4935,#10271b)!important;border-color:#4b9669!important}
+.mg-topbar,.mg-main-head{background:linear-gradient(110deg,#1b4935,#24583a)!important;border-color:#62a879!important;color:#effff5!important}
+.mg-nav button,.mg-sidebar>.mg-brand{background-color:#1b3d2a!important;color:#effff5!important;border-color:#4b9669!important}
+.mg-nav button.active,.mg-nav button[aria-current=page]{background:linear-gradient(110deg,#baff59,#54ffc0)!important;color:#10271b!important;border-color:#eaffad!important}
+#app .av{background:linear-gradient(135deg,#087c49,#00c978)!important;color:#f1fff5!important;border:1px solid #54ffc0!important;box-shadow:0 0 15px rgba(0,245,138,.2)!important}
+#app .it,#app .tile,#app .tot,#app .box,#app .card,#app .bx,.mg-chart-card{background:linear-gradient(145deg,#28583a,#173a29)!important;color:#effff5!important;border-color:#62a879!important}
+#app input,#app select,#app textarea{background:#10271b!important;color:#effff5!important;border-color:#4b9669!important}
+#app input:focus,#app select:focus,#app textarea:focus{outline-color:#baff59!important;box-shadow:0 0 0 3px rgba(186,255,89,.18)!important}
+#app a,.mg-topbar a,#mg-essai a{color:#d4ff78!important}
+#app button:not(.g):not(.tile):not(.d),#mg-pastel-theme-toggle,#mg-music-float,.mg-admin-actions .mg-admin-pill{background:linear-gradient(115deg,#baff59,#00f58a 55%,#54ffc0)!important;color:#10271b!important;border-color:#eaffad!important}
+#app button.g{background:#28583a!important;color:#effff5!important;border-color:#62a879!important}
+#app button.d{background:#60313d!important;color:#fff0f2!important;border-color:#c8798c!important}
+#app .mod,#app .ck,#app a.b,.mg-site-links a{background:#214b34!important;color:#dfff9c!important;border-color:#62a879!important}
+#app .mg-chart-track,.mg-chart-track{background:#10271b!important;border-color:#4b9669!important}
+#app .mg-chart-track i,.mg-chart-track i{background:linear-gradient(90deg,#00c978,#00f58a,#baff59)!important;box-shadow:0 0 16px rgba(0,245,138,.5)!important}
+#mg-pastel-theme-panel{background:linear-gradient(145deg,#28583a,#10271b)!important;color:#effff5!important;border-color:#62a879!important}
+#mg-pastel-theme-panel button{background:#1b4935!important;color:#effff5!important;border-color:#62a879!important}
+#mg-music-modal .mg-music-card{background:linear-gradient(145deg,#28583a,#10271b)!important;color:#effff5!important;border-color:#62a879!important}
+#mg-music-modal .mg-music-actions a{background:linear-gradient(115deg,#baff59,#00f58a,#54ffc0)!important;color:#10271b!important;border-color:#eaffad!important}
+</style>
 </body></html>")}function docShare(){const e=document.getElementById("doc");shareTxt(docName(),e.innerText)}
 function prt(id,i){const m=gm(id),r=rec(id,i);if(m.doc)return invDoc(id,i);if(m.paie)return bul(i);view="doc";
  app.innerHTML=docbar(id,i)+`<div id="doc" class="it" style="display:block;background:#fff;color:#000"><h1 style="font-size:18px">${m.i} ${esc(dn(m,r))}</h1><p>${esc(m.n)}</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px" border="1" cellpadding="5">${rtext(m,r).split("\n").slice(1).map(l=>{const k=l.indexOf(" : ");return k<0?`<tr><td colspan="2">${esc(l)}</td></tr>`:`<tr><td><b>${esc(l.slice(0,k))}</b></td><td>${esc(l.slice(k+3))}</td></tr>`}).join("")}</table></div></div>`}
@@ -886,17 +910,14 @@ if((S('pin')||S('fid'))&&!ok){lock()}else render();
 (function(){
 "use strict";
 var palettes=[
-{id:"ciel",name:"Couleur d’origine",bg:"#eff8ff",card:"#fbfdff",text:"#435d73",muted:"#7891a5",accent:"#b9dcf5",soft:"#dceefa",border:"#dceaf4"},
-{id:"corail",name:"Corail",bg:"#fff6f1",card:"#fffdfb",text:"#704b43",muted:"#a17b70",accent:"#efb19d",soft:"#fbe4da",border:"#f3ddd4"},
-{id:"perle",name:"Gris perle",bg:"#f8f8fa",card:"#fefefe",text:"#55575f",muted:"#85878f",accent:"#dcdde3",soft:"#eeeef2",border:"#e8e8ec"},
-{id:"rose",name:"Rose poudré",bg:"#fff8f9",card:"#fffafb",text:"#684c56",muted:"#987b85",accent:"#f0d0d9",soft:"#faeaef",border:"#f4e6eb"},
-{id:"lavande",name:"Lavande",bg:"#faf8ff",card:"#fdfbff",text:"#594f70",muted:"#887e9e",accent:"#ddd3f1",soft:"#f1ebfa",border:"#efe9f5"},
-{id:"menthe",name:"Menthe",bg:"#f5fcf9",card:"#fbfffd",text:"#45665a",muted:"#78978a",accent:"#d2ece0",soft:"#eaf7f1",border:"#e6f3ed"},
-{id:"peche",name:"Pêche",bg:"#fff9f5",card:"#fffdfb",text:"#76584a",muted:"#a08070",accent:"#f7dbca",soft:"#fceee6",border:"#f6ebe4"},
-{id:"vanille",name:"Jaune vanille",bg:"#fffdf4",card:"#fffef8",text:"#6b6245",muted:"#958a68",accent:"#f5ebc6",soft:"#faf5e1",border:"#f3eedd"}
+{id:"mg-electric",name:"Vert électrique",bg:"#10271b",card:"#1b3d2a",text:"#f1fff5",muted:"#b2d8bf",accent:"#baff59",soft:"#28583a",border:"#62a879"},
+{id:"mg-emerald",name:"Émeraude lumineuse",bg:"#0b2419",card:"#17432d",text:"#effff5",muted:"#a8d9ba",accent:"#00f58a",soft:"#205b3b",border:"#3ca96c"},
+{id:"mg-mint",name:"Menthe néon",bg:"#102a20",card:"#1b4935",text:"#effff7",muted:"#b5e8ce",accent:"#54ffc0",soft:"#28664a",border:"#66c995"},
+{id:"mg-lime",name:"Citron électrique",bg:"#1b2b13",card:"#33491e",text:"#f7ffe9",muted:"#d4e9a6",accent:"#d4ff45",soft:"#435d26",border:"#a1c94d"},
+{id:"mg-forest",name:"Forêt émeraude",bg:"#0b2117",card:"#173a29",text:"#effff4",muted:"#a8cdb5",accent:"#21e58c",soft:"#214b34",border:"#4b9669"}
 ];
-var root=document.documentElement,key="mg-pastel-theme-v1",current="ciel";
-try{current=localStorage.getItem(key)||"ciel"}catch(e){}
+var root=document.documentElement,key="mg-pastel-theme-v1",current="mg-electric";
+try{current=localStorage.getItem(key)||"mg-electric"}catch(e){}
 function applyTheme(id){
 var p=palettes.find(function(x){return x.id===id})||palettes[0];current=p.id;
 [["--site-bg",p.bg],["--site-card",p.card],["--site-text",p.text],["--site-muted",p.muted],["--site-accent",p.accent],["--site-soft",p.soft],["--site-border",p.border],["--bg",p.bg],["--bg2",p.soft],["--card",p.card],["--tx",p.text],["--mu",p.muted],["--ac",p.accent],["--ac2",p.soft],["--bd",p.border],["--dk",p.text]].forEach(function(v){root.style.setProperty(v[0],v[1])});
@@ -906,10 +927,10 @@ panel.querySelectorAll("[data-theme]").forEach(function(b){b.setAttribute("aria-
 }
 var panel=document.createElement("aside");panel.id="mg-pastel-theme-panel";panel.hidden=true;panel.setAttribute("aria-label","Choisir une couleur");
 var head=document.createElement("div");head.className="mg-pt-head";
-var title=document.createElement("p");title.className="mg-pt-title";title.textContent="Choisissez votre ambiance";
+var title=document.createElement("p");title.className="mg-pt-title";title.textContent="Choisissez votre vert électrique";
 var close=document.createElement("button");close.type="button";close.className="mg-pt-close";close.textContent="×";close.setAttribute("aria-label","Fermer");close.addEventListener("click",function(){panel.hidden=true});
 head.appendChild(title);head.appendChild(close);panel.appendChild(head);
-var original=document.createElement("button");original.type="button";original.className="mg-pt-original";original.textContent="↺ Revenir à la couleur d’origine";original.addEventListener("click",function(){applyTheme("ciel")});panel.appendChild(original);
+var original=document.createElement("button");original.type="button";original.className="mg-pt-original";original.textContent="↺ Revenir au vert électrique";original.addEventListener("click",function(){applyTheme("mg-electric")});panel.appendChild(original);
 var grid=document.createElement("div");grid.className="mg-pt-grid";
 palettes.forEach(function(p){var b=document.createElement("button");b.type="button";b.dataset.theme=p.id;b.setAttribute("aria-label",p.name);var dot=document.createElement("i");dot.style.background=p.accent;var label=document.createElement("span");label.textContent=p.name;b.appendChild(dot);b.appendChild(label);b.addEventListener("click",function(){applyTheme(p.id)});grid.appendChild(b)});
 panel.appendChild(grid);document.body.appendChild(panel);
