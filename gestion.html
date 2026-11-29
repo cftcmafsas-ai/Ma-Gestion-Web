@@ -381,7 +381,77 @@ body{background:radial-gradient(ellipse at 82% 0%,rgba(0,255,132,.13),transparen
 .mg-chart-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#00a85d,#00f58a,#aaffca);box-shadow:0 0 14px #00f58a88;min-width:3px;transition:width .35s ease}
 @media(max-width:520px){.mg-chart-card{padding:14px}.mg-chart-head{display:block}.mg-chart-head small{display:block;margin-top:3px}}
 </style>
-<style id="mg-dynamic-visual-style">.mg-welcome-visual{position:relative;isolation:isolate;overflow:hidden;min-height:220px;margin:0 0 22px;border:1px solid #00c96e;border-radius:22px;background:#06180e;box-shadow:0 14px 38px #0007,0 0 28px #00f58a22}.mg-welcome-visual:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(3,18,10,.88),rgba(3,18,10,.48) 52%,rgba(3,18,10,.08)),linear-gradient(0deg,rgba(3,18,10,.35),transparent 55%);pointer-events:none}.mg-welcome-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1}.mg-welcome-copy{position:absolute;z-index:1;left:clamp(18px,4vw,42px);right:18px;bottom:clamp(18px,3vw,30px);display:grid;gap:6px;color:#edfff4;text-shadow:0 2px 12px #000}.mg-welcome-copy span{font-size:11px;letter-spacing:.18em;font-weight:800;color:#8dffc0}.mg-welcome-copy strong{font-size:clamp(25px,4vw,40px);line-height:1.05;font-weight:800}.mg-welcome-copy small{font-size:clamp(12px,1.5vw,15px);color:#e2ffed}@media(max-width:680px){.mg-welcome-visual{min-height:155px;border-radius:17px;margin-bottom:18px}.mg-welcome-copy{left:16px;bottom:15px}.mg-welcome-copy span{font-size:9px;letter-spacing:.12em}.mg-welcome-copy strong{font-size:25px}.mg-welcome-copy small{font-size:11px;max-width:90%}}</style></head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><img class="mg-real-logo" src="/rodolphe_torres_tirado_arrondi.png" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-nav-title">Administration</div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><img class="mg-real-logo" src="/rodolphe_torres_tirado_arrondi.png" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-admin-actions"><button class="mg-admin-pill" type="button" id="mg-admin-action" onclick="go('admin')">Administration</button><button class="mg-admin-pill" type="button" onclick="view='set';render()">⚙️ Paramètres</button><a class="mg-admin-pill" href="#" id="mg-deconnexion" onclick="event.preventDefault();window.mgClient.auth.signOut().then(function(){try{sessionStorage.removeItem('mg-statut')}catch(e){}location.href='/login'});">Se déconnecter</a></div></header><div class="mg-topbar"><strong>ESPACE DE GESTION</strong><a href="/" aria-label="Retour au site de présentation">← Site de présentation</a></div><div id="app"></div></main></div>
+<style id="mg-dynamic-visual-style">.mg-welcome-visual{position:relative;isolation:isolate;overflow:hidden;min-height:220px;margin:0 0 22px;border:1px solid #00c96e;border-radius:22px;background:#06180e;box-shadow:0 14px 38px #0007,0 0 28px #00f58a22}.mg-welcome-visual:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(3,18,10,.88),rgba(3,18,10,.48) 52%,rgba(3,18,10,.08)),linear-gradient(0deg,rgba(3,18,10,.35),transparent 55%);pointer-events:none}.mg-welcome-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1}.mg-welcome-copy{position:absolute;z-index:1;left:clamp(18px,4vw,42px);right:18px;bottom:clamp(18px,3vw,30px);display:grid;gap:6px;color:#edfff4;text-shadow:0 2px 12px #000}.mg-welcome-copy span{font-size:11px;letter-spacing:.18em;font-weight:800;color:#8dffc0}.mg-welcome-copy strong{font-size:clamp(25px,4vw,40px);line-height:1.05;font-weight:800}.mg-welcome-copy small{font-size:clamp(12px,1.5vw,15px);color:#e2ffed}@media(max-width:680px){.mg-welcome-visual{min-height:155px;border-radius:17px;margin-bottom:18px}.mg-welcome-copy{left:16px;bottom:15px}.mg-welcome-copy span{font-size:9px;letter-spacing:.12em}.mg-welcome-copy strong{font-size:25px}.mg-welcome-copy small{font-size:11px;max-width:90%}}</style><style id="mg-final-green-override">
+
+
+/* CORRECTION VISUELLE FINALE — espace de gestion vert émeraude, lisible et vivant */
+:root{color-scheme:dark!important;--bg:#18372b!important;--bg2:#244c38!important;--card:#2a563f!important;--tx:#f3fff5!important;--mu:#c7e4d0!important;--ac:#baff59!important;--ac2:#34714d!important;--bd:#6da77c!important;--dk:#173629!important;--sh:0 10px 26px rgba(0,0,0,.2)!important}
+html,body{background:#18372b!important;color:#f3fff5!important}
+body{background:radial-gradient(ellipse at 8% 4%,rgba(0,239,189,.18),transparent 34%),radial-gradient(ellipse at 92% 55%,rgba(186,255,89,.12),transparent 36%),linear-gradient(140deg,#18372b,#28543d 55%,#1b4030)!important;color:#f3fff5!important}
+.mg-shell{background:transparent!important}
+.mg-sidebar,.mg-topbar,.mg-main-head{background:linear-gradient(120deg,#1d4432,#2a5b40)!important;color:#f3fff5!important;border-color:#6da77c!important;box-shadow:0 8px 24px rgba(0,0,0,.18)!important}
+.mg-sidebar{border-right:1px solid #6da77c!important}
+.mg-sidebar>.mg-brand{border-color:#6da77c!important;color:#f3fff5!important}
+.mg-sidebar>.mg-brand>span{color:#effff2!important}
+.mg-nav-title{color:#c7e4d0!important}
+#mgNav button{background:#28563e!important;color:#effff2!important;border:1px solid #568968!important;box-shadow:0 3px 10px rgba(0,0,0,.12)!important;transition:transform .2s,background .2s,box-shadow .2s!important}
+#mgNav button:hover{background:#39764f!important;border-color:#baff59!important;transform:translateX(3px)!important;box-shadow:0 0 16px rgba(186,255,89,.16)!important}
+#mgNav button.active{background:linear-gradient(110deg,#baff59,#00e9b5)!important;color:#173629!important;border-color:#e6ffad!important}
+#mgNav button .mg-nav-icon{background:rgba(186,255,89,.14)!important;color:#dfff9b!important;animation:mgFolderFloat 3.1s ease-in-out infinite!important}
+#mgNav button:nth-child(3n) .mg-nav-icon{animation-delay:.45s!important}
+.mg-main{background:transparent!important}
+.mg-main-head{align-items:center!important}
+.mg-main-head>.mg-brand{justify-content:center!important;align-items:center!important;gap:15px!important;color:#f3fff5!important}
+.mg-main-head>.mg-brand .mg-real-logo{object-fit:contain!important;align-self:center!important;filter:drop-shadow(0 0 9px rgba(186,255,89,.2))!important}
+.mg-main-head .mg-brand>span{position:relative!important;isolation:isolate!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;max-width:100%!important;padding:16px 30px!important;color:#f7fff5!important;font-size:clamp(18px,3vw,27px)!important;font-weight:850!important;line-height:1.15!important;letter-spacing:.015em!important;text-shadow:0 2px 0 #75a94b,0 5px 13px rgba(0,0,0,.42),0 0 20px rgba(186,255,89,.3)!important;animation:mgTitleDepth 3.2s ease-in-out infinite!important}
+.mg-main-head .mg-brand>span:before{content:""!important;position:absolute!important;inset:1px -9px!important;z-index:-1!important;border:0!important;border-radius:999px!important;background:conic-gradient(from 0deg,transparent 0deg 42deg,#baff59 72deg,#00efbd 142deg,#baff59 218deg,transparent 250deg 300deg,#00efbd 330deg,transparent 360deg)!important;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px))!important;mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px))!important;animation:mgRingSpin 5.5s linear infinite!important;filter:drop-shadow(0 0 7px rgba(186,255,89,.85)) drop-shadow(0 0 16px rgba(0,239,189,.42))!important}
+.mg-admin-actions{gap:10px!important}
+.mg-admin-actions .mg-admin-pill{background:linear-gradient(110deg,#caff62,#00e9b5)!important;color:#173629!important;border:1px solid #e6ffad!important;box-shadow:0 5px 18px rgba(186,255,89,.18)!important}
+.mg-admin-actions .mg-admin-pill:hover{filter:brightness(1.08)!important;transform:translateY(-2px)!important}
+#app{color:#f3fff5!important}
+#app h1,#app h2,#app h3,#app label{color:#f3fff5!important}
+#app .desc,#app small,#app .it small,#app .tot small{color:#c7e4d0!important}
+#app .it,#app .tile,#app .tot,#app .box,#app .card,.mg-chart-card{background:linear-gradient(145deg,#2d6046,#234a38)!important;color:#f3fff5!important;border:1px solid #6da77c!important;box-shadow:0 10px 26px rgba(0,0,0,.2)!important}
+#app input,#app select,#app textarea{background:#193b2d!important;color:#f3fff5!important;border:1px solid #6da77c!important}
+#app input::placeholder,#app textarea::placeholder{color:#a9cdb5!important}
+#app button:not(.g):not(.tile):not(.d),.mg-admin-actions .mg-admin-pill{background:linear-gradient(110deg,#caff62,#00e9b5)!important;color:#173629!important;border-color:#e6ffad!important}
+#app button.g{background:#315f45!important;color:#effff2!important;border:1px solid #79a987!important}
+#app button.d{background:#663a45!important;color:#fff0f2!important;border:1px solid #c47a8c!important}
+#app button.tile,#app .tile{background:linear-gradient(145deg,#326b49,#244b38)!important;color:#f3fff5!important;border:1px solid #78aa7f!important;transition:transform .22s,box-shadow .22s,border-color .22s!important}
+#app button.tile:hover{transform:translateY(-4px)!important;border-color:#caff62!important;box-shadow:0 14px 28px rgba(0,0,0,.24),0 0 20px rgba(186,255,89,.2)!important}
+#app button.tile b{color:#dfff91!important;text-shadow:0 0 14px rgba(186,255,89,.35)!important;animation:mgFolderFloat 3.1s ease-in-out infinite!important}
+#app button.tile:nth-child(3n+2) b{animation-delay:.4s!important}
+#app button.tile:nth-child(3n) b{animation-delay:.8s!important}
+#app .av{background:linear-gradient(135deg,#39764f,#00a982)!important;color:#f2fff5!important;border:1px solid #8bc69b!important}
+#app .mod,#app .ck,#app a.b,.mg-site-links a{background:#315f45!important;color:#eaffef!important;border:1px solid #78aa7f!important}
+#app .ov{background:rgba(8,28,18,.78)!important;backdrop-filter:blur(12px)!important}
+#app .bx{background:linear-gradient(145deg,#2d6046,#193b2d)!important;color:#f3fff5!important;border:1px solid #8bc69b!important}
+#mg-essai{background:linear-gradient(110deg,#2d6046,#234a38)!important;color:#f3fff5!important;border-color:#8bc69b!important}
+#mg-essai a{color:#dfff91!important}
+#mg-pastel-theme-toggle,#mg-music-float{background:linear-gradient(120deg,#caff62,#00e9b5)!important;color:#173629!important;border:1px solid #e6ffad!important;box-shadow:0 8px 24px rgba(186,255,89,.22)!important}
+#mg-pastel-theme-panel{background:linear-gradient(145deg,#2d6046,#193b2d)!important;color:#f3fff5!important;border:1px solid #78aa7f!important}
+#mg-pastel-theme-panel .mg-pt-title{color:#f3fff5!important}
+#mg-pastel-theme-panel .mg-pt-close,#mg-pastel-theme-panel .mg-pt-grid button,#mg-pastel-theme-panel .mg-pt-original{background:#28563e!important;color:#f3fff5!important;border:1px solid #6da77c!important}
+#mg-music-modal .mg-music-backdrop{background:rgba(8,28,18,.8)!important;backdrop-filter:blur(12px)!important}
+#mg-music-modal .mg-music-card{background:linear-gradient(145deg,#2d6046,#193b2d)!important;color:#f3fff5!important;border:1px solid #8bc69b!important}
+#mg-music-modal .mg-music-head{background:#28563e!important;border-color:#6da77c!important}
+#mg-music-modal h2,#mg-music-modal h3,#mg-music-modal p{color:#f3fff5!important}
+#mg-music-modal .mg-music-intro{background:#234a38!important;border-color:#6da77c!important}
+#mg-music-modal .mg-music-actions a{background:linear-gradient(110deg,#caff62,#00e9b5)!important;color:#173629!important;border-color:#e6ffad!important}
+.mg-chart-card{background:linear-gradient(145deg,#2d6046,#193b2d)!important;border-color:#6da77c!important}
+.mg-chart-head,.mg-chart-label{color:#effff2!important}.mg-chart-head small{color:#c7e4d0!important}
+.mg-chart-label b{color:#dfff91!important}.mg-chart-track{background:#193b2d!important;border-color:#6da77c!important}
+.mg-chart-track i{background:linear-gradient(90deg,#00e9b5,#baff59,#efff9a)!important;box-shadow:0 0 14px rgba(186,255,89,.4)!important}
+html,body,.mg-sidebar,.mg-main,.mg-nav,#app,*{scrollbar-color:#baff59 #18372b!important}
+@keyframes mgRingSpin{to{transform:rotate(360deg)}}
+@keyframes mgTitleDepth{0%,100%{transform:perspective(700px) translateZ(0) scale(1)}50%{transform:perspective(700px) translateZ(25px) scale(1.025)}}
+@keyframes mgFolderFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-2deg)}}
+@media(max-width:680px){.mg-main-head>.mg-brand{justify-content:center!important;gap:8px!important}.mg-main-head>.mg-brand .mg-real-logo{width:54px!important;height:48px!important}.mg-main-head .mg-brand>span{font-size:clamp(16px,4.5vw,21px)!important;padding:13px 17px!important}.mg-main-head .mg-brand>span:before{inset:1px -5px!important}.mg-admin-actions{justify-content:center!important;flex-wrap:wrap!important}}
+@media(prefers-reduced-motion:reduce){.mg-main-head .mg-brand>span,.mg-main-head .mg-brand>span:before,#mgNav button .mg-nav-icon,#app button.tile b{animation:none!important}}
+
+
+</style>
+</head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><img class="mg-real-logo" src="/rodolphe_torres_tirado_arrondi.png" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-nav-title">Administration</div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><img class="mg-real-logo" src="/rodolphe_torres_tirado_arrondi.png" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-admin-actions"><button class="mg-admin-pill" type="button" id="mg-admin-action" onclick="go('admin')">Administration</button><button class="mg-admin-pill" type="button" onclick="view='set';render()">⚙️ Paramètres</button><a class="mg-admin-pill" href="#" id="mg-deconnexion" onclick="event.preventDefault();window.mgClient.auth.signOut().then(function(){try{sessionStorage.removeItem('mg-statut')}catch(e){}location.href='/login'});">Se déconnecter</a></div></header><div class="mg-topbar"><strong>ESPACE DE GESTION</strong><a href="/" aria-label="Retour au site de présentation">← Site de présentation</a></div><div id="app"></div></main></div>
 <script>
 const S=(k,v)=>{try{const sk="mg:"+(window.MGUserId||"pending")+":"+k;if(v===undefined){return JSON.parse(localStorage.getItem(sk))}localStorage.setItem(sk,JSON.stringify(v));if(k.slice(0,2)==="d:")push(k.slice(2));return true}catch(e){return null}};
 const D="date",N="number",P="img";
