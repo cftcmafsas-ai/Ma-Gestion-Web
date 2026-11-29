@@ -346,18 +346,18 @@ document.addEventListener("keydown",function(e){if(!modal.hidden&&e.key==="Escap
 
 <style id="mg-no-blue-electric-finish">
 :root{color-scheme:dark;--site-bg:#10271b;--site-card:#1b3d2a;--site-text:#f1fff5;--site-muted:#b2d8bf;--site-accent:#baff59;--site-soft:#28583a;--site-border:#62a879}
-html,body{background:#10271b!important;color:#f1fff5!important}
-.top,.brand-header{background:linear-gradient(110deg,#1b4935,#24583a,#1b4935)!important;border-color:#62a879!important;color:#f1fff5!important}
-.site-nav,.top nav{background:#10271b!important;border-color:#4b9669!important}
-.site-nav a,.top nav a{background:#1b4935!important;color:#effff5!important;border-color:#62a879!important}
-.site-nav a:hover,.top nav a:hover{background:#baff59!important;color:#10271b!important;border-color:#eaffad!important}
-.hero{background:radial-gradient(ellipse at 50% 0%,rgba(0,245,138,.2),transparent 60%),linear-gradient(145deg,#28583a,#10271b)!important;color:#f1fff5!important;border-color:#62a879!important}
-.card,.band{background:linear-gradient(145deg,#28583a,#1b3d2a)!important;color:#f1fff5!important;border-color:#62a879!important}
-.btn,.space-btn,.hero-access,#pastel-theme-toggle,.music-float{background:linear-gradient(115deg,#baff59,#00f58a 55%,#54ffc0)!important;color:#10271b!important;border-color:#eaffad!important}
-footer{background:#10271b!important;color:#b2d8bf!important;border-color:#4b9669!important}
-#pastel-theme-panel{background:linear-gradient(145deg,#28583a,#10271b)!important;color:#f1fff5!important;border-color:#62a879!important}
-#pastel-theme-panel button{background:#1b4935!important;color:#f1fff5!important;border-color:#62a879!important}
-#contact input,#contact textarea{background:#10271b!important;color:#f1fff5!important;border-color:#62a879!important}
+html,body{background:var(--site-bg)!important;color:var(--site-text)!important}
+.top,.brand-header{background:linear-gradient(110deg,var(--site-card),var(--site-soft),var(--site-card))!important;border-color:var(--site-border)!important;color:var(--site-text)!important}
+.site-nav,.top nav{background:var(--site-bg)!important;border-color:var(--site-border)!important}
+.site-nav a,.top nav a{background:var(--site-soft)!important;color:var(--site-text)!important;border-color:var(--site-border)!important}
+.site-nav a:hover,.top nav a:hover{background:var(--site-accent)!important;color:var(--site-bg)!important;border-color:var(--site-border)!important}
+.hero{background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--site-accent) 24%,transparent),transparent 60%),linear-gradient(145deg,var(--site-soft),var(--site-bg))!important;color:var(--site-text)!important;border-color:var(--site-border)!important}
+.card,.band{background:linear-gradient(145deg,var(--site-card),var(--site-soft))!important;color:var(--site-text)!important;border-color:var(--site-border)!important}
+.btn,.space-btn,.hero-access,#pastel-theme-toggle,.music-float{background:linear-gradient(115deg,var(--site-accent),var(--site-border))!important;color:var(--site-bg)!important;border-color:var(--site-border)!important}
+footer{background:var(--site-bg)!important;color:var(--site-muted)!important;border-color:var(--site-border)!important}
+#pastel-theme-panel{background:linear-gradient(145deg,var(--site-card),var(--site-bg))!important;color:var(--site-text)!important;border-color:var(--site-border)!important}
+#pastel-theme-panel button{background:var(--site-soft)!important;color:var(--site-text)!important;border-color:var(--site-border)!important}
+#contact input,#contact textarea{background:var(--site-bg)!important;color:var(--site-text)!important;border-color:var(--site-border)!important}
 </style>
 </body>
 </html>
