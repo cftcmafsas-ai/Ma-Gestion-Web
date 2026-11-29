@@ -128,7 +128,56 @@ footer{background:#06130d!important;color:#8db69a!important;border-top:1px solid
 #pastel-theme-panel i{border:1px solid #00d978!important}
 @media(max-width:700px){.brand-header{background:linear-gradient(110deg,#06180e,#0c2d1b)!important}.site-nav{background:#06180e!important}}
 </style>
-<style id="mg-dynamic-landing-style">.mg-dynamic-visual{display:block;width:min(100%,1040px);max-height:310px;object-fit:cover;object-position:center;margin:24px auto 6px;border:1px solid #00d978;border-radius:22px;box-shadow:0 16px 42px #0008,0 0 30px #00f58a24}@media(max-width:640px){.mg-dynamic-visual{max-height:190px;margin:18px auto 4px;border-radius:16px}}</style></head>
+<style id="mg-dynamic-landing-style">.mg-dynamic-visual{display:block;width:min(100%,1040px);max-height:310px;object-fit:cover;object-position:center;margin:24px auto 6px;border:1px solid #00d978;border-radius:22px;box-shadow:0 16px 42px #0008,0 0 30px #00f58a24}@media(max-width:640px){.mg-dynamic-visual{max-height:190px;margin:18px auto 4px;border-radius:16px}}</style><style id="mg-final-green-override">
+
+
+/* CORRECTION VISUELLE FINALE — palette verte lumineuse, alignement et cercle animé */
+:root{color-scheme:dark!important;--bg:#18372b!important;--p1:#234a38!important;--p2:#2c6045!important;--p3:#baff59!important;--card:#28513d!important;--tx:#f3fff5!important;--mu:#c7e4d0!important;--bd:#6da77c!important;--dk:#173629!important}
+html,body{background:#18372b!important;color:#f3fff5!important}
+body{background:radial-gradient(ellipse at 12% 8%,rgba(0,239,189,.19),transparent 34%),radial-gradient(ellipse at 88% 48%,rgba(186,255,89,.13),transparent 38%),linear-gradient(135deg,#18372b 0%,#28543d 48%,#1b4030 100%)!important;color:#f3fff5!important}
+h1,h2,h3,p,li,label,strong,b,small{ text-shadow:none}
+h1,h2,h3,.section-title,.card h3,.band h2,.band h3{color:#f3fff5!important}
+a{color:#cfff79!important}
+.top,.brand-header{background:linear-gradient(110deg,#1d4432,#2c6045 50%,#1d4432)!important;border-color:#76b98a!important;color:#f3fff5!important}
+.brand-header{display:grid!important;grid-template-columns:minmax(64px,1fr) minmax(0,auto) minmax(64px,1fr)!important;align-items:center!important;justify-items:center!important;gap:clamp(8px,2vw,24px)!important;min-height:132px!important;padding:14px clamp(12px,3vw,34px)!important}
+.brand-mark{grid-column:1!important;justify-self:center!important;align-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100px!important;margin:0!important}
+.brand-mark img{display:block!important;width:100%!important;height:100%!important;max-width:145px!important;max-height:100px!important;object-fit:contain!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important}
+.brand-heading{grid-column:2!important;justify-self:center!important;align-self:center!important;position:relative!important;isolation:isolate!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:max-content!important;padding:19px 30px!important;margin:0!important;text-align:center!important}
+.brand-heading:before{content:""!important;position:absolute!important;inset:2px -8px!important;z-index:-1!important;border:0!important;border-radius:999px!important;background:conic-gradient(from 0deg,transparent 0deg 42deg,#baff59 72deg,#00efbd 142deg,#baff59 218deg,transparent 250deg 300deg,#00efbd 330deg,transparent 360deg)!important;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px))!important;mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px))!important;animation:mgRingSpin 5.5s linear infinite!important;filter:drop-shadow(0 0 7px rgba(186,255,89,.85)) drop-shadow(0 0 16px rgba(0,239,189,.42))!important}
+.brand-heading h1{display:block!important;white-space:nowrap!important;margin:0!important;color:#f7fff5!important;font:850 clamp(1.15rem,4vw,3rem)/1.08 Inter,system-ui,sans-serif!important;letter-spacing:.01em!important;text-shadow:0 2px 0 #75a94b,0 5px 13px rgba(0,0,0,.42),0 0 20px rgba(186,255,89,.32)!important;animation:mgTitleDepth 3.2s ease-in-out infinite!important}
+.brand-heading p{margin:7px 0 0!important;color:#d9ff9b!important;font:600 clamp(.78rem,1.5vw,1.15rem)/1.2 Inter,system-ui,sans-serif!important}
+.brand-spacer{grid-column:3!important;display:block!important;width:100%!important}
+.site-nav,.top nav{background:#1b3d2e!important;border-color:#527f62!important}
+.site-nav a,.top nav a{background:#2b6044!important;color:#effff2!important;border:1px solid #639b73!important;box-shadow:0 3px 12px rgba(0,0,0,.16)!important}
+.site-nav a:hover,.top nav a:hover{background:#baff59!important;color:#173629!important;border-color:#e0ff9a!important}
+.hero{background:radial-gradient(ellipse at 50% 0%,rgba(0,239,189,.2),transparent 60%),linear-gradient(145deg,#2c6045,#1c3e2e)!important;color:#f3fff5!important;border-color:#6da77c!important}
+.hero:before{background:radial-gradient(ellipse at 8% 88%,rgba(186,255,89,.12),transparent 30%),radial-gradient(ellipse at 95% 15%,rgba(0,239,189,.12),transparent 30%)!important}
+.hero .intro,.hero .lead,.section-intro,.card p,.site-item span,.contact-note{color:#c7e4d0!important}
+.btn,.space-btn,.hero-access{background:linear-gradient(110deg,#caff62,#00e9b5)!important;color:#173629!important;border:1px solid #e6ffad!important;box-shadow:0 0 18px rgba(186,255,89,.2),0 7px 18px rgba(0,0,0,.2)!important}
+.card,.band{background:linear-gradient(145deg,#2d6046,#234a38)!important;color:#f3fff5!important;border:1px solid #6da77c!important;box-shadow:0 12px 28px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.07)!important}
+.card h3,.band h2,.band h3,.site-item b{color:#effff2!important}
+.site-item{border-color:#6da77c!important}
+.site-item .unavailable{background:#315f45!important;color:#e5ffeb!important}
+footer{background:#173629!important;color:#c7e4d0!important;border-color:#527f62!important}
+#contact input,#contact textarea{background:#193b2d!important;color:#f3fff5!important;border-color:#6da77c!important}
+#contact input::placeholder,#contact textarea::placeholder{color:#a9cdb5!important}
+#pastel-theme-toggle,#mg-pastel-theme-toggle,#mg-music-float{background:linear-gradient(120deg,#caff62,#00e9b5)!important;color:#173629!important;border:1px solid #e6ffad!important}
+#pastel-theme-panel,#mg-pastel-theme-panel{background:linear-gradient(145deg,#2d6046,#193b2d)!important;color:#f3fff5!important;border:1px solid #6da77c!important}
+#pastel-theme-panel button,#mg-pastel-theme-panel button{background:#234a38!important;color:#f3fff5!important;border-color:#6da77c!important}
+.music-modal-card,#mg-music-modal .mg-music-card{background:linear-gradient(145deg,#2d6046,#193b2d)!important;color:#f3fff5!important;border-color:#6da77c!important}
+.music-modal-head,#mg-music-modal .mg-music-head{background:#234a38!important;border-color:#6da77c!important}
+.music-modal-head h2,#mg-music-modal h2,#mg-music-modal h3,#mg-music-modal p{color:#f3fff5!important}
+.music-popup-intro,#mg-music-modal .mg-music-intro{background:#1d4432!important;border-color:#6da77c!important}
+.music-popup-intro p,#mg-music-modal .mg-music-slogan{color:#eaffef!important}
+.music-modal-link,#mg-music-modal .mg-music-actions a{background:linear-gradient(110deg,#caff62,#00e9b5)!important;color:#173629!important;border-color:#e6ffad!important}
+@keyframes mgRingSpin{to{transform:rotate(360deg)}}
+@keyframes mgTitleDepth{0%,100%{transform:perspective(700px) translateZ(0) scale(1)}50%{transform:perspective(700px) translateZ(25px) scale(1.025)}}
+@media(max-width:700px){.brand-header{grid-template-columns:52px minmax(0,1fr)!important;min-height:92px!important;gap:7px!important;padding:8px 10px!important}.brand-mark{grid-column:1!important;width:52px!important;height:66px!important}.brand-mark img{max-width:52px!important;max-height:66px!important}.brand-heading{grid-column:2!important;justify-self:center!important;min-width:0!important;max-width:100%!important;padding:13px 15px!important}.brand-heading:before{inset:1px -5px!important}.brand-heading h1{font-size:clamp(.94rem,4.35vw,1.55rem)!important;letter-spacing:0!important}.brand-heading p{font-size:clamp(.68rem,2.7vw,.86rem)!important}.brand-spacer{display:none!important}.hero{padding:30px 15px 38px!important}}
+@media(prefers-reduced-motion:reduce){.brand-heading:before,.brand-heading h1{animation:none!important}}
+
+
+</style>
+</head>
 <body>
 <header class="brand-header" id="accueil">
   <a class="brand-mark" href="#accueil" aria-label="Accueil Ma Gestion Web"><img src="/rodolphe_torres_tirado_arrondi.png" alt="Logo officiel Rodolphe Torres Tirado"></a>
