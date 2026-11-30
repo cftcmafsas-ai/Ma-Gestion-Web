@@ -33,11 +33,13 @@
   save:async function(moduleId,items,timestamp){
    const session=await c.auth.getSession(),user=session.data&&session.data.session&&session.data.session.user;
    if(!user)throw new Error("Session Mon Univers absente");
+   const pendingLocalDeletes=new Set();
    const mod=window.MGModules&&window.MGModules.find(x=>x.id===moduleId);
-   if(mod){for(const [field,,type] of mod.f||[]){if(type!=="fil")continue;for(const row of items||[]){for(const file of row[field]||[]){if(file.storage_path){await window.MGCatalogFile(user,file,moduleId,file.storage_path,file.size);if(window.MGFileDelete)await window.MGFileDelete(file.id);continue;}try{const blob=await window.MGFileGet(file.id);if(!blob)throw new Error('Pièce jointe locale introuvable : '+(file.name||file.id));const safe=(file.name||"fichier").replace(/[^a-zA-Z0-9._-]+/g,"_").slice(0,100);const path=user.id+"/"+moduleId+"/"+file.id+"-"+safe;const up=await c.storage.from("ma-gestion-web-private").upload(path,blob,{upsert:false,contentType:file.type||blob.type||"application/octet-stream"});if(!up.error)file.storage_path=path;else throw up.error;await window.MGCatalogFile(user,file,moduleId,path,blob.size);if(window.MGFileDelete)await window.MGFileDelete(file.id);}catch(e){console.warn("Fichier non synchronisé",file.name,e);throw e;}}}}}
+   if(mod){for(const [field,,type] of mod.f||[]){if(type!=="fil")continue;for(const row of items||[]){for(const file of row[field]||[]){if(file.storage_path){await window.MGCatalogFile(user,file,moduleId,file.storage_path,file.size);if(file.id)pendingLocalDeletes.add(file.id);continue;}try{const blob=await window.MGFileGet(file.id);if(!blob)throw new Error('Pièce jointe locale introuvable : '+(file.name||file.id));const safe=(file.name||"fichier").replace(/[^a-zA-Z0-9._-]+/g,"_").slice(0,100);const path=user.id+"/"+moduleId+"/"+file.id+"-"+safe;const up=await c.storage.from("ma-gestion-web-private").upload(path,blob,{upsert:false,contentType:file.type||blob.type||"application/octet-stream"});if(!up.error)file.storage_path=path;else throw up.error;await window.MGCatalogFile(user,file,moduleId,path,blob.size);if(file.id)pendingLocalDeletes.add(file.id);}catch(e){console.warn("Fichier non synchronisé",file.name,e);throw e;}}}}}
    const payload={items:items||[],timestamp:timestamp||Date.now()};
    const result=await c.from("app_records").upsert({owner_id:user.id,app_slug:"ma-gestion-web",module_key:moduleId,record_key:"module_data",payload},{onConflict:"owner_id,app_slug,module_key,record_key"});
    if(result.error)throw result.error;
+   for(const fileId of pendingLocalDeletes){try{if(window.MGFileDelete)await window.MGFileDelete(fileId);}catch(cleanupError){console.warn("Copie temporaire conservée après enregistrement central",fileId,cleanupError);}}
    return true;
   },
   savePreference:async function(key,value){
