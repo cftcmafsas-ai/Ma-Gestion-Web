@@ -861,23 +861,20 @@ window.MGSetLocal=(id,arr,t)=>{try{localStorage.setItem("mg:"+window.MGUserId+":
 window.MGRender=render;
 window.MGSetCloud=v=>{cloud=v;cl()};
 async function importPendingData(){
- const userId=window.MGUserId,marker="mg:legacy-imported:v2:"+userId;
- // Seul un transfert réellement terminé bloque les tentatives suivantes.
- // L'ancien marqueur "none" était prématuré et empêchait toute nouvelle recherche.
+ const userId=window.MGUserId,marker="mg:legacy-imported:v3:"+userId;
+ // Une ancienne validation ne suffit pas : seule une donnée non vide synchronisée bloque les nouvelles tentatives.
  if(localStorage.getItem(marker)==="1")return;
- if(localStorage.getItem(marker)==="none")localStorage.removeItem(marker);
  const legacyPrefixes=["mg:cdca5d61-2345-4a1a-9fba-de1e02a03df8:","mg:pending:"],found=[];
  for(let n=0;n<localStorage.length;n++){const key=localStorage.key(n);if(!key)continue;const prefix=legacyPrefixes.find(p=>key.startsWith(p));if(prefix)found.push({key,prefix});}
  const dataKeys=found.filter(x=>x.key.startsWith(x.prefix+"d:"));
  const preferenceKeys=found.filter(x=>["cfg","hid"].includes(x.key.slice(x.prefix.length)));
- if(!dataKeys.length&&!preferenceKeys.length){uiMsg("Aucune ancienne donnée locale Ma Gestion Web détectée sur cet appareil pour le moment. Aucune donnée n’a été supprimée. La recherche sera relancée automatiquement à ta prochaine connexion.");return;}
  let transferred=0;
  for(const entry of dataKeys){
   const moduleId=entry.key.slice(entry.prefix.length+2);if(!gm(moduleId))continue;
   let legacy;try{legacy=JSON.parse(localStorage.getItem(entry.key)||"[]")}catch(e){throw new Error("Données illisibles pour le module "+moduleId)}
-  if(!Array.isArray(legacy))continue;
+  if(!Array.isArray(legacy)||legacy.length===0)continue;
   const currentKey="mg:"+userId+":d:"+moduleId;let current=[];try{current=JSON.parse(localStorage.getItem(currentKey)||"[]")}catch(e){}
-  const merged=current.slice();
+  const merged=Array.isArray(current)?current.slice():[];
   for(const item of legacy){const same=merged.some(existing=>(item&&item.id&&existing&&existing.id===item.id)||JSON.stringify(existing)===JSON.stringify(item));if(!same)merged.push(item);}
   localStorage.setItem(currentKey,JSON.stringify(merged));
   const saved=await push(moduleId);if(saved===false)throw new Error("Synchronisation impossible pour le module "+moduleId);
@@ -885,12 +882,20 @@ async function importPendingData(){
  }
  for(const entry of preferenceKeys){
   const key=entry.key.slice(entry.prefix.length);let legacy,current;try{legacy=JSON.parse(localStorage.getItem(entry.key));current=JSON.parse(localStorage.getItem("mg:"+userId+":"+key)||"null")}catch(e){continue}
+  const meaningful=key==="hid"
+   ?Array.isArray(legacy)&&legacy.length>0
+   :!!legacy&&typeof legacy==="object"&&Object.values(legacy).some(v=>Array.isArray(v)?v.length>0:v&&typeof v==="object"?Object.keys(v).length>0:String(v??"").trim()!=="");
+  if(!meaningful)continue;
   let merged;if(key==="hid")merged=[...new Set([...(Array.isArray(legacy)?legacy:[]),...(Array.isArray(current)?current:[])])];
   else merged={...(legacy||{}),...(current||{}),ent:{...((legacy||{}).ent||{}),...((current||{}).ent||{})},rates:{...((legacy||{}).rates||{}),...((current||{}).rates||{})}};
   localStorage.setItem("mg:"+userId+":"+key,JSON.stringify(merged));await window.MGSync.savePreference(key,merged);transferred++;
  }
- if(transferred===0)throw new Error("Aucune donnée ancienne exploitable n’a pu être synchronisée");
- localStorage.setItem(marker,"1");uiMsg("Récupération terminée : "+transferred+" élément(s) synchronisé(s) dans Mon Univers. Les anciennes copies locales sont conservées.");
+ if(transferred===0){
+  uiMsg("Aucune ancienne fiche ni préférence contenant des données n’a été transférée. Les copies locales sont conservées. La recherche sera relancée à la prochaine connexion.");
+  return;
+ }
+ localStorage.setItem(marker,"1");
+ uiMsg("Récupération terminée : "+transferred+" élément(s) contenant des données ont été synchronisés dans Mon Univers. Les anciennes copies locales sont conservées.");
 }
 
 window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e);uiMsg("La récupération automatique a rencontré un problème : "+(e.message||"erreur inconnue")+". Les anciennes données locales sont conservées.");}let ok=false;try{ok=!!sessionStorage.getItem("ok")}catch(e){}if((S("pin")||S("fid"))&&!ok){lock()}else render()}).catch(function(){});
