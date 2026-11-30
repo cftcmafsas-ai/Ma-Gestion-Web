@@ -2,7 +2,7 @@
 var SUPABASE_URL="https://lsvfgknxxbhpsgptfxwt.supabase.co";
 var SUPABASE_KEY="sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM";
 var SITE_KEY="ma-gestion-web";
-var client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 var buttons=Array.prototype.slice.call(document.querySelectorAll(".swatch"));
 var status=document.getElementById("color-status");
 var authStatus=document.getElementById("auth-status");
