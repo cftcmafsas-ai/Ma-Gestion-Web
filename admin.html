@@ -60,7 +60,7 @@ table{color:#edfff4!important}th{color:#80dca4!important}td{border-bottom-color:
     <div class="resume" id="resume"></div>
     <form id="mg-central-access-form" class="resume" style="align-items:center;margin:14px 0"><label for="mg-central-email" style="display:block;width:100%">Adresse e-mail d’un compte Mon Univers</label><input id="mg-central-email" type="email" required placeholder="adresse@example.com" style="flex:1;min-width:220px;padding:11px;border:1px solid var(--bord);border-radius:10px;background:var(--carte);color:var(--texte)"><select id="mg-central-level" style="padding:11px;border:1px solid var(--bord);border-radius:10px;background:var(--carte);color:var(--texte)"><option value="user">Accès complet</option><option value="viewer">Lecture seule</option><option value="admin">Administrateur</option></select><button class="btn" type="submit">Enregistrer l’accès</button></form>
     <table>
-      <thead><tr><th>Adresse e-mail</th><th>Créé le</th><th>Accès</th><th></th></tr></thead>
+      <thead><tr><th>Adresse e-mail</th><th>Nom</th><th>Accès</th><th>Modifier</th></tr></thead>
       <tbody id="liste"><tr><td colspan="4">Chargement…</td></tr></tbody>
     </table>
     <p class="message" id="message" role="status"></p>
@@ -87,13 +87,12 @@ table{color:#edfff4!important}th{color:#80dca4!important}td{border-bottom-color:
  }
  liste.addEventListener("click",async e=>{
   const b=e.target.closest("button[data-save]");if(!b)return;
-  const email=b.dataset.save,sel=liste.querySelector('select[data-level="'+CSS.escape(rowsafe(email))+'"]');
+  const email=b.dataset.save;
   const row=b.closest("tr"),choice=row.querySelector("select");if(!choice)return;
   b.disabled=true;const r=await c.rpc("set_ma_gestion_web_access",{p_email:email,p_access_level:choice.value});
   if(r.error){dire(r.error.message,"erreur");b.disabled=false;return}
   dire(choice.value==="none"?"Accès retiré.":"Autorisation mise à jour.","ok");await charger();
  });
- function rowsafe(x){return x}
  document.getElementById("mg-central-access-form").addEventListener("submit",async e=>{
   e.preventDefault();const email=document.getElementById("mg-central-email").value.trim(),level=document.getElementById("mg-central-level").value;
   const b=e.currentTarget.querySelector("button");b.disabled=true;
