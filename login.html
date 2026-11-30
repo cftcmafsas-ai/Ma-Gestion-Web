@@ -38,7 +38,7 @@ input{width:100%;padding:13px;font-size:1rem;border:1px solid #286b44;border-rad
  $("oubli").addEventListener("click",()=>{location.href="https://mon-univers.rodolphetorrestirado.com/";});
  const handoff=new URLSearchParams(location.hash.slice(1));
  const tokenHash=handoff.get("token_hash"),handoffType=handoff.get("type");
- if(tokenHash&&handoffType==="email"){
+ if(tokenHash&&handoffType==="magiclink"){
   history.replaceState(null,"",location.pathname);
   busy(true);dire("Connexion automatique depuis Mon Univers…",true);
   client.auth.verifyOtp({token_hash:tokenHash,type:"email"}).then(({error})=>{
