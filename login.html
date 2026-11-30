@@ -35,7 +35,7 @@ input{width:100%;padding:13px;font-size:1rem;border:1px solid #286b44;border-rad
  function busy(v){form.querySelector("button[type=submit]").disabled=v;}
  function traduire(e){const m=e?.message||"";if(/Invalid login/i.test(m))return "Adresse e-mail ou mot de passe incorrect.";if(/Email not confirmed/i.test(m))return "Confirmez d’abord votre adresse e-mail depuis Mon Univers.";if(/rate limit|security purposes/i.test(m))return "Trop de tentatives. Patientez une minute puis réessayez.";return "Connexion impossible : "+m;}
  form.addEventListener("submit",async e=>{e.preventDefault();busy(true);dire("Connexion sécurisée…",true);try{const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;if(!data.session)throw new Error("Aucune session n’a été créée.");location.href=espace;}catch(error){dire(traduire(error));busy(false);}});
- $("oubli").addEventListener("click",async()=>{const email=$("email").value.trim();if(!email){dire("Saisissez votre adresse e-mail.");return;}dire("Envoi de la demande…",true);const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/login"});if(error)dire(traduire(error));else dire("Si un compte existe, un e-mail de réinitialisation vient d’être envoyé.",true);});
+ $("oubli").addEventListener("click",()=>{location.href="https://mon-univers.rodolphetorrestirado.com/";});
  const handoff=new URLSearchParams(location.hash.slice(1));
  const tokenHash=handoff.get("token_hash"),handoffType=handoff.get("type");
  if(tokenHash&&handoffType==="email"){
