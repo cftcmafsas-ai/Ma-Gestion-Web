@@ -38,10 +38,10 @@ input{width:100%;padding:13px;font-size:1rem;border:1px solid #286b44;border-rad
  $("oubli").addEventListener("click",async()=>{const email=$("email").value.trim();if(!email){dire("Saisissez votre adresse e-mail.");return;}dire("Envoi de la demande…",true);const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/login"});if(error)dire(traduire(error));else dire("Si un compte existe, un e-mail de réinitialisation vient d’être envoyé.",true);});
  const handoff=new URLSearchParams(location.hash.slice(1));
  const tokenHash=handoff.get("token_hash"),handoffType=handoff.get("type");
- if(tokenHash&&handoffType==="magiclink"){
+ if(tokenHash&&handoffType==="email"){
   history.replaceState(null,"",location.pathname);
   busy(true);dire("Connexion automatique depuis Mon Univers…",true);
-  client.auth.verifyOtp({token_hash:tokenHash,type:"magiclink"}).then(({error})=>{
+  client.auth.verifyOtp({token_hash:tokenHash,type:"email"}).then(({error})=>{
    if(error)throw error;location.replace(espace);
   }).catch(error=>{dire(traduire(error));busy(false);});
  }else{
