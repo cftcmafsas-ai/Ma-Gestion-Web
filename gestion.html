@@ -862,12 +862,15 @@ window.MGRender=render;
 window.MGSetCloud=v=>{cloud=v;cl()};
 async function importPendingData(){
  const userId=window.MGUserId,marker="mg:legacy-imported:"+userId;
- if(localStorage.getItem(marker))return;
+ // Seul un transfert réellement terminé bloque les tentatives suivantes.
+ // L'ancien marqueur "none" était prématuré et empêchait toute nouvelle recherche.
+ if(localStorage.getItem(marker)==="1")return;
+ if(localStorage.getItem(marker)==="none")localStorage.removeItem(marker);
  const legacyPrefixes=["mg:cdca5d61-2345-4a1a-9fba-de1e02a03df8:","mg:pending:"],found=[];
  for(let n=0;n<localStorage.length;n++){const key=localStorage.key(n);if(!key)continue;const prefix=legacyPrefixes.find(p=>key.startsWith(p));if(prefix)found.push({key,prefix});}
  const dataKeys=found.filter(x=>x.key.startsWith(x.prefix+"d:"));
  const preferenceKeys=found.filter(x=>["cfg","hid"].includes(x.key.slice(x.prefix.length)));
- if(!dataKeys.length&&!preferenceKeys.length){localStorage.setItem(marker,"none");uiMsg("Aucune ancienne donnée locale Ma Gestion Web détectée sur cet appareil. Si tes données se trouvent sur un autre appareil, elles devront être récupérées depuis celui-ci.");return;}
+ if(!dataKeys.length&&!preferenceKeys.length){uiMsg("Aucune ancienne donnée locale Ma Gestion Web détectée sur cet appareil pour le moment. Aucune donnée n’a été supprimée. La recherche sera relancée automatiquement à ta prochaine connexion.");return;}
  let transferred=0;
  for(const entry of dataKeys){
   const moduleId=entry.key.slice(entry.prefix.length+2);if(!gm(moduleId))continue;
@@ -886,6 +889,7 @@ async function importPendingData(){
   else merged={...(legacy||{}),...(current||{}),ent:{...((legacy||{}).ent||{}),...((current||{}).ent||{})},rates:{...((legacy||{}).rates||{}),...((current||{}).rates||{})}};
   localStorage.setItem("mg:"+userId+":"+key,JSON.stringify(merged));await window.MGSync.savePreference(key,merged);transferred++;
  }
+ if(transferred===0)throw new Error("Aucune donnée ancienne exploitable n’a pu être synchronisée");
  localStorage.setItem(marker,"1");uiMsg("Récupération terminée : "+transferred+" élément(s) synchronisé(s) dans Mon Univers. Les anciennes copies locales sont conservées.");
 }
 
