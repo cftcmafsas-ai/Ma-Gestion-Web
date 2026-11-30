@@ -48,10 +48,12 @@
   loadAll:async function(userId){
    const result=await c.from("app_records").select("module_key,payload").eq("owner_id",userId).eq("app_slug","ma-gestion-web").eq("record_key","module_data");
    if(result.error)throw result.error;
-   (result.data||[]).forEach(row=>{if(row.payload&&Array.isArray(row.payload.items)){try{localStorage.setItem("mg:"+userId+":d:"+row.module_key,JSON.stringify(row.payload.items));}catch(e){}}});
+   window.MGCentralState=Object.create(null);
+   (result.data||[]).forEach(row=>{if(row.payload&&Array.isArray(row.payload.items))window.MGCentralState["d:"+row.module_key]=row.payload.items;});
    const prefs=await c.from("app_preferences").select("preference_key,value").eq("owner_id",userId).eq("app_slug","ma-gestion-web");
    if(prefs.error)throw prefs.error;
-   (prefs.data||[]).forEach(row=>{try{localStorage.setItem("mg:"+userId+":"+row.preference_key,JSON.stringify(row.value));}catch(e){}});
+   window.MGCentralPrefs=Object.create(null);
+   (prefs.data||[]).forEach(row=>{window.MGCentralPrefs[row.preference_key]=row.value;});
   }
  };
  window.MGReady=(async function(){
@@ -506,7 +508,7 @@ html,body,.mg-sidebar,.mg-main,.mg-nav,#app,*{scrollbar-color:#baff59 #18372b!im
 </style>
 </head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><img class="mg-real-logo" src="/rodolphe_torres_tirado_arrondi.png" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-nav-title">Administration</div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><img class="mg-real-logo" src="/rodolphe_torres_tirado_arrondi.png" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-admin-actions"><button class="mg-admin-pill" type="button" id="mg-admin-action" onclick="go('admin')">Administration</button><button class="mg-admin-pill" type="button" onclick="view='set';render()">⚙️ Paramètres</button><a class="mg-admin-pill" href="#" id="mg-deconnexion" onclick="event.preventDefault();window.mgClient.auth.signOut().then(function(){try{sessionStorage.removeItem('mg-statut')}catch(e){}location.href='/login'});">Se déconnecter</a></div></header><div class="mg-topbar"><strong>ESPACE DE GESTION</strong><a href="/" aria-label="Retour au site de présentation">← Site de présentation</a></div><div id="app"></div></main></div>
 <script>
-const S=(k,v)=>{try{const sk="mg:"+(window.MGUserId||"pending")+":"+k;if(v===undefined){return JSON.parse(localStorage.getItem(sk))}localStorage.setItem(sk,JSON.stringify(v));if(k.slice(0,2)==="d:")push(k.slice(2));else if(k!=="pin"&&k!=="fid"&&window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});return true}catch(e){return null}};
+const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(k!=="pin"&&k!=="fid"&&window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});}return true}catch(e){return null}};
 const D="date",N="number",P="img";
 const LG=[["Français","fr"],["Anglais","en"],["Espagnol","es"],["Allemand","de"],["Italien","it"],["Portugais","pt"],["Arabe","ar"],["Chinois","zh-CN"],["Russe","ru"],["Néerlandais","nl"],["Turc","tr"]],LGN=LG.map(x=>x[0]);
 const RAP=["Aucun","À l’heure","15 minutes avant","1 heure avant","1 jour avant"],DUR=["30 min","1 h","1 h 30","2 h"],PAY=["Carte","Espèces","Virement","Chèque","Autre"];
@@ -875,13 +877,12 @@ M.forEach(m=>{if(['contacts','comptes','prospection'].includes(m.id))return;cons
 return h?`<h1 style="font-size:18px;margin:16px 0 4px">Liés à ${esc(n)}</h1>`+h:''}
 function push(id){
  const l=S("d:"+id)||[],t=Date.now();
- try{localStorage.setItem("mg:"+(window.MGUserId||"pending")+":t:"+id,String(t))}catch(e){}
  if(window.MGSync&&window.MGUserId)return window.MGSync.save(id,l,t).catch(e=>{console.error("Synchronisation impossible",id,e);uiMsg("La sauvegarde centrale de "+id+" a échoué. Vérifiez votre connexion avant de quitter.");return false;});
  return Promise.resolve(false);
 }
 window.MGModuleIds=M.map(m=>m.id);window.MGModules=M;
 window.MGGetLocal=id=>S("d:"+id)||[];
-window.MGSetLocal=(id,arr,t)=>{try{localStorage.setItem("mg:"+window.MGUserId+":d:"+id,JSON.stringify(arr));localStorage.setItem("mg:"+window.MGUserId+":t:"+id,String(t||Date.now()))}catch(e){}};
+window.MGSetLocal=(id,arr,t)=>{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralState["d:"+id]=arr;if(window.MGUserId)push(id);};
 window.MGRender=render;
 window.MGSetCloud=v=>{cloud=v;cl()};
 async function importPendingData(){
@@ -938,13 +939,12 @@ var palettes=[
 {id:"mg-lime",name:"Citron électrique",bg:"#1b2b13",card:"#33491e",text:"#f7ffe9",muted:"#d4e9a6",accent:"#d4ff45",soft:"#435d26",border:"#a1c94d"},
 {id:"mg-forest",name:"Forêt émeraude",bg:"#0b2117",card:"#173a29",text:"#effff4",muted:"#a8cdb5",accent:"#21e58c",soft:"#214b34",border:"#4b9669"}
 ];
-var root=document.documentElement,key="mg-pastel-theme-v1",current="mg-electric";
-try{current=localStorage.getItem(key)||"mg-electric"}catch(e){}
+var root=document.documentElement,key="mg-pastel-theme-v1",current=(window.MGCentralPrefs&&window.MGCentralPrefs[key])||"mg-electric";
 function applyTheme(id){
 var p=palettes.find(function(x){return x.id===id})||palettes[0];current=p.id;
 [["--site-bg",p.bg],["--site-card",p.card],["--site-text",p.text],["--site-muted",p.muted],["--site-accent",p.accent],["--site-soft",p.soft],["--site-border",p.border],["--bg",p.bg],["--bg2",p.soft],["--card",p.card],["--tx",p.text],["--mu",p.muted],["--ac",p.accent],["--ac2",p.soft],["--bd",p.border],["--dk",p.text]].forEach(function(v){root.style.setProperty(v[0],v[1])});
 root.classList.add("mg-theme-active");
-try{localStorage.setItem(key,p.id)}catch(e){}
+if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(key,p.id).then(function(){window.MGCentralPrefs[key]=p.id}).catch(function(e){console.error("Thème non enregistré dans Mon Univers",e)});
 panel.querySelectorAll("[data-theme]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.theme===p.id))});
 }
 var panel=document.createElement("aside");panel.id="mg-pastel-theme-panel";panel.hidden=true;panel.setAttribute("aria-label","Choisir une couleur");
