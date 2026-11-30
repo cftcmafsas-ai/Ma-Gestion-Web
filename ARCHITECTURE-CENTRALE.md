@@ -13,3 +13,18 @@ Ne pas utiliser un ancien projet Supabase, une base indépendante, IndexedDB ou 
 Avant toute modification, lire cette charte et vérifier que chaque lecture/écriture utilise les services centraux, l'espace `ma-gestion-web`, et les politiques de sécurité correspondantes. Ne jamais couper un ancien stockage avant migration et vérification des données utiles.
 
 Publication : GitHub et Cloudflare uniquement. Pas de Vercel ni Netlify.
+
+
+## Directive opérationnelle — centralisation prioritaire et remise à zéro
+
+Cette directive prévaut sur toute ancienne consigne ambiguë.
+
+- Mon Univers est le seul système autorisé à conserver durablement les fichiers, données, programmes métier, paramètres, comptes et sauvegardes des quatre applications.
+- Les quatre sites ne sont que des vitrines/interfaces : ils transmettent les lectures et écritures aux services centraux de Mon Univers. Ils ne créent aucun stockage autonome, aucune base séparée et aucune sauvegarde locale persistante.
+- Tout nouvel ajout ou toute modification doit être enregistré immédiatement dans l'espace central correspondant (mon-nuage, ma-gestion-web, ma-musique ou espace-creatif). L'interface ne doit annoncer un enregistrement réussi qu'après confirmation du service central.
+- Les données d'essai de l'ancien stockage Mon Nuage, dont les 68 objets physiques, sont à abandonner et supprimer via l'API Storage officielle. Elles ne doivent pas être réimportées ni conservées comme données de référence.
+- Avant de verrouiller les écritures indépendantes, inventorier et transférer les seules données utiles des quatre applications. Une fois la centralisation opérationnelle et les écritures centrales raccordées, désactiver les écritures autonomes sur chaque vitrine et afficher explicitement : « Stockage centralisé dans Mon Univers — aucun enregistrement indépendant sur ce site. »
+- Ne jamais supprimer des objets Storage par SQL direct : utiliser exclusivement l'API Storage.
+- GitHub + Cloudflare uniquement. Aucun déploiement Vercel ou Netlify.
+
+**État de préparation :** le projet Supabase central est actif et les quatre espaces privés sont créés. Leur inventaire récent indiquait zéro objet dans ces quatre buckets et zéro ligne dans app_records ; la centralisation complète des données et des envois n'est donc pas encore validée. Les vérifications matérielles attendront les disques et le boîtier.
