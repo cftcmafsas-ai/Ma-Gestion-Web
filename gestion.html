@@ -925,7 +925,7 @@ return h?`<h1 style="font-size:18px;margin:16px 0 4px">Liés à ${esc(n)}</h1>`+
 function push(id){
  const l=S("d:"+id)||[],t=Date.now();
  try{localStorage.setItem("mg:"+(window.MGUserId||"pending")+":t:"+id,String(t))}catch(e){}
- if(window.MGSync&&window.MGUserId)return window.MGSync.save(id,l,t).catch(e=>{console.error("Synchronisation impossible",id,e);uiMsg("La sauvegarde centrale de "+id+" a échoué. Vérifiez votre connexion avant de quitter.");});
+ if(window.MGSync&&window.MGUserId)return window.MGSync.save(id,l,t).catch(e=>{console.error("Synchronisation impossible",id,e);uiMsg("La sauvegarde centrale de "+id+" a échoué. Vérifiez votre connexion avant de quitter.");return false;});
  return Promise.resolve(false);
 }
 window.MGModuleIds=M.map(m=>m.id);window.MGModules=M;
@@ -934,11 +934,12 @@ window.MGSetLocal=(id,arr,t)=>{try{localStorage.setItem("mg:"+window.MGUserId+":
 window.MGRender=render;
 window.MGSetCloud=v=>{cloud=v;cl()};
 async function importPendingData(){
+ const marker="mg:pending:imported:"+window.MGUserId;if(localStorage.getItem(marker)==="1")return;
  const prefix="mg:pending:d:",keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(prefix))keys.push(k)}
  if(!keys.length)return;
  const count=keys.length;if(!await uiAsk("Des données locales historiques ont été trouvées sur cet appareil ("+count+" module(s)). Voulez-vous les importer dans le compte Mon Univers actuellement connecté ? Les données ne seront pas supprimées de l’ancien emplacement."))return;
- for(const key of keys){const moduleId=key.slice(prefix.length);if(!gm(moduleId))continue;let value;try{value=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){continue}const userKey="mg:"+window.MGUserId+":d:"+moduleId;let current=[];try{current=JSON.parse(localStorage.getItem(userKey)||"[]")}catch(e){}const merged=current.slice();for(const item of value){const same=merged.some(existing=>(item&&item.id&&existing&&existing.id===item.id)||JSON.stringify(existing)===JSON.stringify(item));if(!same)merged.push(item)}localStorage.setItem(userKey,JSON.stringify(merged));await push(moduleId);}
- uiMsg("Import des données locales envoyé vers Mon Univers. Vérifiez les modules et les fichiers avant de supprimer toute ancienne sauvegarde.");
+ for(const key of keys){const moduleId=key.slice(prefix.length);if(!gm(moduleId))continue;let value;try{value=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){continue}const userKey="mg:"+window.MGUserId+":d:"+moduleId;let current=[];try{current=JSON.parse(localStorage.getItem(userKey)||"[]")}catch(e){}const merged=current.slice();for(const item of value){const same=merged.some(existing=>(item&&item.id&&existing&&existing.id===item.id)||JSON.stringify(existing)===JSON.stringify(item));if(!same)merged.push(item)}localStorage.setItem(userKey,JSON.stringify(merged));const saved=await push(moduleId);if(saved===false)throw new Error("Échec de synchronisation du module "+moduleId);}
+ localStorage.setItem(marker,"1");uiMsg("Import des données locales envoyé vers Mon Univers. Vérifiez les modules et les fichiers avant de supprimer toute ancienne sauvegarde.");
 }
 window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e)}let ok=false;try{ok=!!sessionStorage.getItem("ok")}catch(e){}if((S("pin")||S("fid"))&&!ok){lock()}else render()}).catch(function(){});
 
