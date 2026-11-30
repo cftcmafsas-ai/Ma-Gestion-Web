@@ -868,7 +868,6 @@ async function importPendingData(){
  const dataKeys=found.filter(x=>x.key.startsWith(x.prefix+"d:"));
  const preferenceKeys=found.filter(x=>["cfg","hid"].includes(x.key.slice(x.prefix.length)));
  if(!dataKeys.length&&!preferenceKeys.length){uiMsg("Aucune ancienne donnée locale Ma Gestion Web détectée sur cet appareil. Si tes données se trouvent sur un autre appareil, elles devront être récupérées depuis celui-ci.");return;}
- uiMsg("Récupération des anciennes données Ma Gestion Web en cours…");
  let transferred=0;
  for(const entry of dataKeys){
   const moduleId=entry.key.slice(entry.prefix.length+2);if(!gm(moduleId))continue;
@@ -890,7 +889,7 @@ async function importPendingData(){
  localStorage.setItem(marker,"1");uiMsg("Récupération terminée : "+transferred+" élément(s) synchronisé(s) dans Mon Univers. Les anciennes copies locales sont conservées.");
 }
 
-window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e)}let ok=false;try{ok=!!sessionStorage.getItem("ok")}catch(e){}if((S("pin")||S("fid"))&&!ok){lock()}else render()}).catch(function(){});
+window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e);uiMsg("La récupération automatique a rencontré un problème : "+(e.message||"erreur inconnue")+". Les anciennes données locales sont conservées.");}let ok=false;try{ok=!!sessionStorage.getItem("ok")}catch(e){}if((S("pin")||S("fid"))&&!ok){lock()}else render()}).catch(function(){});
 
 </script><script id="mg-web-menu">(function(){const nav=document.getElementById("mgNav");if(!nav)return;nav.replaceChildren();const add=(id,label,ico)=>{const b=document.createElement("button");b.type="button";b.dataset.view=id;b.innerHTML=`<span class="mg-nav-icon" aria-hidden="true">${ico}</span><span class="mg-nav-label"></span>`;b.querySelector(".mg-nav-label").textContent=label;b.onclick=()=>go(id);nav.appendChild(b)};add("home","Vue d’ensemble","⌂");M.forEach(m=>add(m.id,m.n,m.i||"•"));add("set","Paramètres et sauvegardes","⚙");const initial=typeof view==="string"?view:"home";nav.querySelectorAll("button[data-view]").forEach(b=>{const active=b.dataset.view===initial;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page")})})();</script><script id="mg-floating-widgets">
 (function(){
