@@ -41,7 +41,7 @@ input{width:100%;padding:13px;font-size:1rem;border:1px solid #286b44;border-rad
  if(tokenHash&&handoffType==="magiclink"){
   history.replaceState(null,"",location.pathname);
   busy(true);dire("Connexion automatique depuis Mon Univers…",true);
-  client.auth.verifyOtp({token_hash:tokenHash,type:"email"}).then(({error})=>{
+  client.auth.verifyOtp({token_hash:tokenHash,type:"magiclink"}).then(({error})=>{
    if(error)throw error;location.replace(espace);
   }).catch(error=>{dire(traduire(error));busy(false);});
  }else{
