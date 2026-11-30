@@ -508,7 +508,7 @@ html,body,.mg-sidebar,.mg-main,.mg-nav,#app,*{scrollbar-color:#baff59 #18372b!im
 </style>
 </head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><img class="mg-real-logo" src="/rodolphe_torres_tirado_arrondi.png" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-nav-title">Administration</div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><img class="mg-real-logo" src="/rodolphe_torres_tirado_arrondi.png" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-admin-actions"><button class="mg-admin-pill" type="button" id="mg-admin-action" onclick="go('admin')">Administration</button><button class="mg-admin-pill" type="button" onclick="view='set';render()">⚙️ Paramètres</button><a class="mg-admin-pill" href="#" id="mg-deconnexion" onclick="event.preventDefault();window.mgClient.auth.signOut().then(function(){try{sessionStorage.removeItem('mg-statut')}catch(e){}location.href='/login'});">Se déconnecter</a></div></header><div class="mg-topbar"><strong>ESPACE DE GESTION</strong><a href="/" aria-label="Retour au site de présentation">← Site de présentation</a></div><div id="app"></div></main></div>
 <script>
-const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(k!=="pin"&&k!=="fid"&&window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});}return true}catch(e){return null}};
+const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});}return true}catch(e){return null}};
 const D="date",N="number",P="img";
 const LG=[["Français","fr"],["Anglais","en"],["Espagnol","es"],["Allemand","de"],["Italien","it"],["Portugais","pt"],["Arabe","ar"],["Chinois","zh-CN"],["Russe","ru"],["Néerlandais","nl"],["Turc","tr"]],LGN=LG.map(x=>x[0]);
 const RAP=["Aucun","À l’heure","15 minutes avant","1 heure avant","1 jour avant"],DUR=["30 min","1 h","1 h 30","2 h"],PAY=["Carte","Espèces","Virement","Chèque","Autre"];
@@ -761,9 +761,9 @@ async function save(id,i){
  if(!dn(m,r)){uiMsg("Le nom est obligatoire.");return}
  if(!r.montant&&r.qte&&r.pu)r.montant=String(+r.qte*+r.pu);if(m.doc&&r.lignes&&r.lignes.length)r.montant=String(inv(r).ht);
  try{for(const x of pf)if(x.blob)await fput(x.id,x.blob);m.f.forEach(([k,,t])=>{if(t==="fil")(old[k]||[]).forEach(o=>{if(!pf.some(x=>x.id===o.id))fdel(o.id)})});m.f.forEach(([k,,t])=>{if(t==="fil")r[k]=fmeta()})}catch(e){uiMsg("Impossible d’enregistrer les fichiers ici.");r.fichiers=[]}
- i<0?L.unshift(r):L[i]=r;S("d:"+id,L);i<0?go(id):fiche(id,i);
+ i<0?L.unshift(r):L[i]=r;S("d:"+id,L);const confirmed=await push(id);if(confirmed!==true){uiMsg("La fiche n’a pas été confirmée dans Mon Univers. Réessayez avant de quitter.");return;}i<0?go(id):fiche(id,i);
 }
-async function del(id,i){if(!await uiAsk("Supprimer cette fiche ?"))return;const L=S("d:"+id)||[];if(L[i])gm(id).f.forEach(([k,,t])=>{if(t==="fil")(L[i][k]||[]).forEach(x=>fdel(x.id).catch(()=>0))});L.splice(i,1);S("d:"+id,L);go(id)}
+async function del(id,i){if(!await uiAsk("Supprimer cette fiche ?"))return;const L=S("d:"+id)||[];if(L[i])gm(id).f.forEach(([k,,t])=>{if(t==="fil")(L[i][k]||[]).forEach(x=>fdel(x.id).catch(()=>0))});L.splice(i,1);S("d:"+id,L);const confirmed=await push(id);if(confirmed!==true){await window.MGSync.loadAll(window.MGUserId);uiMsg("Suppression non confirmée dans Mon Univers. Les données centrales ont été rechargées.");}go(id)}
 const nrm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 function impc(id){const i=document.createElement("input");i.type="file";i.multiple=true;i.accept=".vcf,.vcard,.csv,text/vcard,text/x-vcard,text/csv";
  i.onchange=async()=>{let all=[];for(const f of i.files){const buf=await f.arrayBuffer();let t=new TextDecoder("utf-8").decode(buf);if(t.includes("\uFFFD")){try{t=new TextDecoder("windows-1252").decode(buf)}catch(e){}}
@@ -886,45 +886,35 @@ window.MGSetLocal=(id,arr,t)=>{window.MGCentralState=window.MGCentralState||Obje
 window.MGRender=render;
 window.MGSetCloud=v=>{cloud=v;cl()};
 async function importPendingData(){
- const userId=window.MGUserId,marker="mg:legacy-imported:v3:"+userId;
- // Une ancienne validation ne suffit pas : seule une donnée non vide synchronisée bloque les nouvelles tentatives.
+ const userId=window.MGUserId,marker="mg:legacy-imported:v4:"+userId;
  if(localStorage.getItem(marker)==="1")return;
  const legacyPrefixes=["mg:pending:"],found=[];
- // L'ancienne application publiée dans les premières versions utilisait directement d:<module> (contacts, factures, salaires, etc.), sans préfixe utilisateur. On ne lit que les modules connus de cette application et on conserve les clés d'origine.
  for(let n=0;n<localStorage.length;n++){const key=localStorage.key(n);if(key&&/^d:[a-z0-9_-]+$/i.test(key)&&gm(key.slice(2)))found.push({key,prefix:""});}
- // Les anciennes versions ont pu utiliser un UUID Supabase différent. On détecte donc tous les espaces mg:<UUID>: présents sur cette même origine, sans toucher aux données du compte courant.
  for(let n=0;n<localStorage.length;n++){const key=localStorage.key(n);if(!key)continue;const match=key.match(/^mg:([0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}):/i);if(match&&match[1].toLowerCase()!==String(userId).toLowerCase())legacyPrefixes.push("mg:"+match[1]+":");}
  for(let n=0;n<localStorage.length;n++){const key=localStorage.key(n);if(!key)continue;const prefix=legacyPrefixes.find(p=>key.startsWith(p));if(prefix)found.push({key,prefix});}
  const dataKeys=found.filter(x=>x.key.startsWith(x.prefix+"d:"));
- const preferenceKeys=found.filter(x=>["cfg","hid"].includes(x.key.slice(x.prefix.length)));
+ const preferenceKeys=found.filter(x=>["cfg","hid","pin","fid"].includes(x.key.slice(x.prefix.length)));
  let transferred=0;
  for(const entry of dataKeys){
   const moduleId=entry.key.slice(entry.prefix.length+2);if(!gm(moduleId))continue;
   let legacy;try{legacy=JSON.parse(localStorage.getItem(entry.key)||"[]")}catch(e){throw new Error("Données illisibles pour le module "+moduleId)}
-  if(!Array.isArray(legacy)||legacy.length===0)continue;
-  const currentKey="mg:"+userId+":d:"+moduleId;let current=[];try{current=JSON.parse(localStorage.getItem(currentKey)||"[]")}catch(e){}
-  const merged=Array.isArray(current)?current.slice():[];
+  if(!Array.isArray(legacy)||legacy.length===0){localStorage.removeItem(entry.key);continue;}
+  const merged=Array.isArray(S("d:"+moduleId))?S("d:"+moduleId).slice():[];
   for(const item of legacy){const same=merged.some(existing=>(item&&item.id&&existing&&existing.id===item.id)||JSON.stringify(existing)===JSON.stringify(item));if(!same)merged.push(item);}
-  localStorage.setItem(currentKey,JSON.stringify(merged));
-  const saved=await push(moduleId);if(saved===false)throw new Error("Synchronisation impossible pour le module "+moduleId);
-  transferred++;
+  window.MGCentralState["d:"+moduleId]=merged;
+  const saved=await window.MGSync.save(moduleId,merged,Date.now());if(saved!==true)throw new Error("Synchronisation impossible pour le module "+moduleId);
+  localStorage.removeItem(entry.key);transferred++;
  }
  for(const entry of preferenceKeys){
-  const key=entry.key.slice(entry.prefix.length);let legacy,current;try{legacy=JSON.parse(localStorage.getItem(entry.key));current=JSON.parse(localStorage.getItem("mg:"+userId+":"+key)||"null")}catch(e){continue}
-  const meaningful=key==="hid"
-   ?Array.isArray(legacy)&&legacy.length>0
-   :!!legacy&&typeof legacy==="object"&&Object.values(legacy).some(v=>Array.isArray(v)?v.length>0:v&&typeof v==="object"?Object.keys(v).length>0:String(v??"").trim()!=="");
-  if(!meaningful)continue;
-  let merged;if(key==="hid")merged=[...new Set([...(Array.isArray(legacy)?legacy:[]),...(Array.isArray(current)?current:[])])];
-  else merged={...(legacy||{}),...(current||{}),ent:{...((legacy||{}).ent||{}),...((current||{}).ent||{})},rates:{...((legacy||{}).rates||{}),...((current||{}).rates||{})}};
-  localStorage.setItem("mg:"+userId+":"+key,JSON.stringify(merged));await window.MGSync.savePreference(key,merged);transferred++;
- }
- if(transferred===0){
-  uiMsg("Aucune ancienne fiche ni préférence contenant des données n’a été transférée. Les copies locales sont conservées. La recherche sera relancée à la prochaine connexion.");
-  return;
+  const key=entry.key.slice(entry.prefix.length);let legacy,current;try{legacy=JSON.parse(localStorage.getItem(entry.key));current=S(key)}catch(e){continue}
+  const meaningful=key==="hid"?Array.isArray(legacy)&&legacy.length>0:!!legacy&&typeof legacy==="object"&&Object.values(legacy).some(v=>Array.isArray(v)?v.length>0:v&&typeof v==="object"?Object.keys(v).length>0:String(v??"").trim()!=="");
+  if(!meaningful){localStorage.removeItem(entry.key);continue;}
+  let merged;if(key==="hid")merged=[...new Set([...(Array.isArray(legacy)?legacy:[]),...(Array.isArray(current)?current:[])])];else if(key==="pin"||key==="fid")merged=legacy;else merged={...(legacy||{}),...(current||{}),ent:{...((legacy||{}).ent||{}),...((current||{}).ent||{})},rates:{...((legacy||{}).rates||{}),...((current||{}).rates||{})}};
+  const saved=await window.MGSync.savePreference(key,merged);if(saved!==true)throw new Error("Synchronisation impossible pour le réglage "+key);
+  window.MGCentralState[key]=merged;window.MGCentralPrefs[key]=merged;localStorage.removeItem(entry.key);transferred++;
  }
  localStorage.setItem(marker,"1");
- uiMsg("Récupération terminée : "+transferred+" élément(s) contenant des données ont été synchronisés dans Mon Univers. Les anciennes copies locales sont conservées.");
+ if(transferred)uiMsg("Récupération terminée : "+transferred+" élément(s) transféré(s), confirmés dans Mon Univers. Les anciennes copies locales migrées ont été retirées.");
 }
 
 window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e);uiMsg("La récupération automatique a rencontré un problème : "+(e.message||"erreur inconnue")+". Les anciennes données locales sont conservées.");}let ok=false;try{ok=!!sessionStorage.getItem("ok")}catch(e){}if((S("pin")||S("fid"))&&!ok){lock()}else render()}).catch(function(){});
