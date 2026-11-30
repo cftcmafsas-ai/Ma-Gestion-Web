@@ -1,18 +1,40 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><style id="mg-garde">html.mg-verif body{visibility:hidden}#mg-essai{max-width:1320px;margin:0 auto 18px;padding:14px 18px;border:2px solid #e8cf7c;border-radius:12px;background:#fdf3d0;color:#5f5230;font:15px/1.5 system-ui,sans-serif}#mg-essai strong{display:block;font-size:16px;margin-bottom:4px}#mg-essai a{color:#5f5230}</style>
-<script>(function(){document.documentElement.className+=" mg-verif";var st=null;try{st=sessionStorage.getItem("mg-statut")}catch(e){}
-var complet=(st==="actif"||st==="admin");window.MGStatut=st||"essai";window.MGEssai=!complet;
-if(!complet){var mem={};var fake={getItem:function(k){return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},setItem:function(k,v){mem[k]=String(v)},removeItem:function(k){delete mem[k]},clear:function(){mem={}},key:function(i){return Object.keys(mem)[i]||null},get length(){return Object.keys(mem).length}};
-window.MGStockageEssai=fake;
-try{Object.defineProperty(window,"indexedDB",{value:{open:function(){throw new Error("Version d'essai : enregistrement désactivé")}},configurable:true})}catch(e){}}})();</script>
+<script>document.documentElement.classList.add("mg-verif");</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script>(function(){var vrai=window.localStorage;var c=supabase.createClient("https://xrasotdmsybfdldgekfc.supabase.co","sb_publishable_VIQ8wsLVT5ngk6SHfYeHFQ_srQx0XuJ",{auth:{storage:{getItem:function(k){return vrai.getItem(k)},setItem:function(k,v){vrai.setItem(k,v)},removeItem:function(k){vrai.removeItem(k)}}}});window.mgClient=c;
-if(window.MGStockageEssai){try{Object.defineProperty(window,"localStorage",{value:window.MGStockageEssai,configurable:true})}catch(e){}}
-function fin(st){var complet=(st==="actif"||st==="admin");if(complet===!window.MGEssai){window.MGStatut=st;afficher();document.documentElement.classList.remove("mg-verif")}else{location.reload()}}
-function afficher(){var go=function(){var bar=document.querySelector(".mg-main>.mg-site-links");if(window.MGEssai&&!document.getElementById("mg-essai")){var d=document.createElement("div");d.id="mg-essai";d.innerHTML="<strong>Version d’essai</strong>Vous pouvez tout essayer, mais rien n’est enregistré : vos saisies s’effacent quand vous fermez ou rechargez la page. Pour obtenir l’accès complet, contactez-moi : WhatsApp 07&nbsp;69&nbsp;73&nbsp;73&nbsp;56 · <a href=\"mailto:rodolphetorres@outlook.fr\">rodolphetorres@outlook.fr</a>";if(bar)bar.insertAdjacentElement("afterend",d)}
-if(window.MGStatut==="admin"&&bar&&!document.getElementById("mg-admin")){var a=document.createElement("a");a.id="mg-admin";a.href="/admin";a.textContent="Administration";var dec=document.getElementById("mg-deconnexion");bar.insertBefore(a,dec)}};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()}
-c.auth.getSession().then(function(r){var s=r.data.session;if(!s){location.replace("/login");return}
-return c.rpc("mg_inscrire").then(function(q){var st=q.data||"essai";try{sessionStorage.setItem("mg-statut",st)}catch(e){}fin(st)})}).catch(function(){location.replace("/login")});})();</script>
+<script>
+(function(){
+ const c=supabase.createClient("https://lsvfgknxxbhpsgptfxwt.supabase.co","sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM",{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ window.mgClient=c;
+ window.MGSync={
+  save:async function(moduleId,items,timestamp){
+   const session=await c.auth.getSession(),user=session.data&&session.data.session&&session.data.session.user;
+   if(!user)throw new Error("Session Mon Univers absente");
+   const mod=window.MGModules&&window.MGModules.find(x=>x.id===moduleId);
+   if(mod){for(const [field,,type] of mod.f||[]){if(type!=="fil")continue;(items||[]).forEach(async row=>{for(const file of row[field]||[]){if(file.storage_path)continue;try{const blob=await window.MGFileGet(file.id);if(!blob)continue;const safe=(file.name||"fichier").replace(/[^a-zA-Z0-9._-]+/g,"_").slice(0,100);const path=user.id+"/"+moduleId+"/"+file.id+"-"+safe;const up=await c.storage.from("ma-gestion-web-private").upload(path,blob,{upsert:true,contentType:file.type||blob.type||"application/octet-stream"});if(!up.error)file.storage_path=path;}catch(e){console.warn("Fichier non synchronisé",file.name,e)}}});}}
+   const payload={items:items||[],timestamp:timestamp||Date.now()};
+   const result=await c.from("app_records").upsert({owner_id:user.id,app_slug:"ma-gestion-web",module_key:moduleId,record_key:"module_data",payload},{onConflict:"owner_id,app_slug,module_key,record_key"});
+   if(result.error)throw result.error;
+   return true;
+  },
+  loadAll:async function(userId){
+   const result=await c.from("app_records").select("module_key,payload").eq("owner_id",userId).eq("app_slug","ma-gestion-web").eq("record_key","module_data");
+   if(result.error)throw result.error;
+   (result.data||[]).forEach(row=>{if(row.payload&&Array.isArray(row.payload.items)){try{localStorage.setItem("mg:"+userId+":d:"+row.module_key,JSON.stringify(row.payload.items));}catch(e){}}});
+  }
+ };
+ window.MGReady=(async function(){
+  const s=await c.auth.getSession(),session=s.data&&s.data.session;
+  if(!session){location.replace("/login");throw new Error("Connexion Mon Univers requise");}
+  const a=await c.rpc("get_ma_gestion_web_my_access");
+  if(a.error||!a.data){document.body.innerHTML="<main style='padding:30px;font:16px system-ui;color:#244d70'>Votre compte Mon Univers ne dispose pas encore d’un accès à Ma Gestion Web. Contactez l’administrateur.</main>";throw new Error("Accès Ma Gestion Web non autorisé");}
+  window.MGUserId=session.user.id;window.MGStatut=a.data;window.MGEssai=false;
+  await window.MGSync.loadAll(session.user.id);
+  document.documentElement.classList.remove("mg-verif");
+  return session.user;
+ })().catch(function(e){console.error("Initialisation Ma Gestion Web",e);throw e;});
+})();
+</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -613,14 +635,14 @@ function bul(i){const r=(S("d:salaires")||[])[i],p=paye(r),e=cfg().ent,f=x=>x?eu
  app.innerHTML=`${docbar("salaires",i)}<div id="doc" class="it" style="display:block;background:#fff;color:#000;font-size:12px"><h1 style="font-size:18px">BULLETIN DE PAIE</h1><p>Période : <b>${esc((r.date||"").slice(0,7))}</b></p><p><b>Employeur</b><br>${esc(e.nom||"(à renseigner dans Paramètres)")}<br>${esc([e.adresse,[e.cp,e.ville].filter(Boolean).join(" ")].filter(Boolean).join(", "))}<br>SIRET : ${esc(e.siret||"")} · NAF : ${esc(e.naf||"")}<br>Convention collective : ${esc(e.conv||"")}</p><p><b>Salarié</b><br>${esc(r.nom)}<br>Emploi : ${esc(r.emploi||"")} · Statut : ${esc(r.statut||"")}<br>N° de sécurité sociale : ${esc(r.secu||"")}<br>Date d’entrée : ${esc(r.entree||"")}</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px" border="1" cellpadding="3"><tr><th>Rubrique</th><th>Base</th><th>Taux sal.</th><th>Montant sal.</th><th>Taux empl.</th><th>Montant empl.</th></tr>${ln("Salaire de base",p.base)}${ln("Heures supplémentaires",p.hs)}${ln("Primes",+r.primes)}${ln("Avantages en nature",+r.avn)}${ln("Retenue d’absence (−)",+r.absence)}<tr><td><b>SALAIRE BRUT</b></td><td colspan="5"><b>${eur(p.brut)}</b></td></tr>${p.L.map(row).join("")}${p.mutsal||p.mutpat?`<tr><td>Complémentaire santé</td><td></td><td></td><td>${f(p.mutsal)}</td><td></td><td>${f(p.mutpat)}</td></tr>`:""}<tr><td><b>Total cotisations</b></td><td></td><td></td><td><b>${eur(p.sal+p.mutsal)}</b></td><td></td><td><b>${eur(p.pat+p.mutpat)}</b></td></tr></table></div><p>Net avant impôt : <b>${eur(p.netAvant)}</b>${r.avn?`<br>Avantages en nature : −${eur(+r.avn)}`:""}${r.indem?`<br>Indemnités non soumises : +${eur(+r.indem)}`:""}<br>Net imposable : ${eur(p.ni)}<br>Prélèvement à la source (${+r.pas||0} %) : −${eur(p.pas)}${r.acompte?`<br>Acompte versé : −${eur(+r.acompte)}`:""}</p><h1 style="font-size:16px">NET À PAYER : ${eur(p.net)}</h1><p>Coût total employeur : ${eur(p.cout)}</p><p style="color:#666">Estimation établie par Ma Gestion, à faire valider par un professionnel de la paie. La réduction générale des cotisations patronales n’est pas calculée. Le bulletin est à conserver sans limitation de durée.</p></div>`}
 const IDB=()=>new Promise((ok,ko)=>{try{const q=indexedDB.open("mg",1);q.onupgradeneeded=()=>q.result.createObjectStore("f");q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)}catch(e){ko(e)}});
 const fput=async(k,b)=>{const d=await IDB();return new Promise((ok,ko)=>{const t=d.transaction("f","readwrite");t.objectStore("f").put(b,k);t.oncomplete=ok;t.onerror=()=>ko(t.error)})};
-const fget=async k=>{const d=await IDB();return new Promise((ok,ko)=>{const q=d.transaction("f").objectStore("f").get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)})};
+const fget=async k=>{const d=await IDB();return new Promise((ok,ko)=>{const q=d.transaction("f").objectStore("f").get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)})};window.MGFileGet=fget;
 const fdel=async k=>{const d=await IDB();return new Promise(ok=>{const t=d.transaction("f","readwrite");t.objectStore("f").delete(k);t.oncomplete=ok;t.onerror=ok})};
 let pf=[];
-const fmeta=()=>pf.map(({id,name,type,size})=>({id,name,type,size}));
+const fmeta=()=>pf.map(({id,name,type,size,storage_path})=>({id,name,type,size,storage_path}));
 function shrink(fl){return new Promise(ok=>{if(!/^image\//.test(fl.type))return ok(fl);const im=new Image(),u=URL.createObjectURL(fl);im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>ok(b||fl),"image/jpeg",.8)};im.onerror=()=>ok(fl);im.src=u})}
 async function addf(el){for(const fl of el.files){if(fl.size>15e6){uiMsg(fl.name+" dépasse 15 Mo.");continue}const b=await shrink(fl);pf.push({id:"f"+Date.now()+Math.random().toString(36).slice(2,7),name:fl.name,type:b.type||fl.type,size:b.size,blob:b})}el.value="";rfl()}
 function rfl(){const e=$("#fl");if(!e)return;e.innerHTML=pf.map((x,j)=>`<div class="it" style="margin:6px 0">${x.blob&&/^image\//.test(x.type)?`<div class="av" style="background-image:url(${URL.createObjectURL(x.blob)})"></div>`:`<div class="av">${/^image\//.test(x.type)?"🖼️":"📄"}</div>`}<div style="flex:1"><b>${esc(x.name)}</b><small>${Math.round(x.size/1024)} Ko</small></div><button class="g" onclick="pf.splice(${j},1);rfl()">✕</button></div>`).join("")}
-function showfs(m,r){m.f.forEach(([k,,t])=>{if(t!=="fil")return;const e=$("#fi_"+k);if(!e)return;e.innerHTML="";(r[k]||[]).forEach(async x=>{try{const b=await fget(x.id);if(!b)return;const u=URL.createObjectURL(b);e.insertAdjacentHTML("beforeend",/^image\//.test(x.type)?`<a href="${u}" target="_blank"><img src="${u}" alt="${esc(x.name)}" style="width:96px;height:96px;object-fit:cover;border-radius:14px;margin:4px"></a>`:`<a class="b" href="${u}" target="_blank" download="${esc(x.name)}">📄 ${esc(x.name)}</a>`)}catch(er){e.insertAdjacentHTML("beforeend",`<small>${esc(x.name)} (fichier indisponible ici)</small>`)}})})}
+function showfs(m,r){m.f.forEach(([k,,t])=>{if(t!=="fil")return;const e=$("#fi_"+k);if(!e)return;e.innerHTML="";(r[k]||[]).forEach(async x=>{try{let b=await fget(x.id);if(!b&&x.storage_path){const dl=await window.mgClient.storage.from("ma-gestion-web-private").download(x.storage_path);if(!dl.error)b=dl.data;}if(!b)return;const u=URL.createObjectURL(b);e.insertAdjacentHTML("beforeend",/^image\//.test(x.type)?`<a href="${u}" target="_blank"><img src="${u}" alt="${esc(x.name)}" style="width:96px;height:96px;object-fit:cover;border-radius:14px;margin:4px"></a>`:`<a class="b" href="${u}" target="_blank" download="${esc(x.name)}">📄 ${esc(x.name)}</a>`)}catch(er){e.insertAdjacentHTML("beforeend",`<small>${esc(x.name)} (fichier indisponible ici)</small>`)}})})}
 function dlg(h){const d=document.createElement("div");d.className="ov";d.innerHTML=`<div class="bx">${h}</div>`;document.body.appendChild(d);return d}
 const uiMsg=t=>new Promise(ok=>{const d=dlg(`<p style="margin-top:0">${esc(t).replace(/\n/g,"<br>")}</p><button id="o" style="width:100%">OK</button>`);d.querySelector("#o").onclick=()=>{d.remove();ok()}});
 const uiAsk=t=>new Promise(ok=>{const d=dlg(`<p style="margin-top:0">${esc(t)}</p><div class="acts"><button class="g" id="n">Annuler</button><button id="y">Confirmer</button></div>`);d.querySelector("#y").onclick=()=>{d.remove();ok(true)};d.querySelector("#n").onclick=()=>{d.remove();ok(false)}});
@@ -785,7 +807,7 @@ async function save(id,i){
  m.f.forEach(([k,,t])=>{if(t==="h")return;r[k]=t==="fil"?fmeta():t==="lines"?LN.filter(z=>z.d||z.p):t==="multi"?[...document.querySelectorAll("#f_"+k+" input:checked")].map(e=>e.value).join(", "):t===P?pend:$("#f_"+k).value.trim()});
  if(!dn(m,r)){uiMsg("Le nom est obligatoire.");return}
  if(!r.montant&&r.qte&&r.pu)r.montant=String(+r.qte*+r.pu);if(m.doc&&r.lignes&&r.lignes.length)r.montant=String(inv(r).ht);
- try{for(const x of pf)if(x.blob)await fput(x.id,x.blob);m.f.forEach(([k,,t])=>{if(t==="fil")(old[k]||[]).forEach(o=>{if(!pf.some(x=>x.id===o.id))fdel(o.id)})})}catch(e){uiMsg("Impossible d’enregistrer les fichiers ici.");r.fichiers=[]}
+ try{for(const x of pf)if(x.blob)await fput(x.id,x.blob);m.f.forEach(([k,,t])=>{if(t==="fil")(old[k]||[]).forEach(o=>{if(!pf.some(x=>x.id===o.id))fdel(o.id)})});m.f.forEach(([k,,t])=>{if(t==="fil")r[k]=fmeta()})}catch(e){uiMsg("Impossible d’enregistrer les fichiers ici.");r.fichiers=[]}
  i<0?L.unshift(r):L[i]=r;S("d:"+id,L);i<0?go(id):fiche(id,i);
 }
 async function del(id,i){if(!await uiAsk("Supprimer cette fiche ?"))return;const L=S("d:"+id)||[];if(L[i])gm(id).f.forEach(([k,,t])=>{if(t==="fil")(L[i][k]||[]).forEach(x=>fdel(x.id).catch(()=>0))});L.splice(i,1);S("d:"+id,L);go(id)}
@@ -897,15 +919,23 @@ return h?`<h1 style="font-size:18px;margin:16px 0 4px">Liés à ${esc(n)}</h1>`+
 function push(id){
  const l=S("d:"+id)||[],t=Date.now();
  try{localStorage.setItem("mg:"+(window.MGUserId||"pending")+":t:"+id,String(t))}catch(e){}
- if(window.MGSync&&window.MGUserId)window.MGSync.save(id,l,t).catch(()=>{});
+ if(window.MGSync&&window.MGUserId)return window.MGSync.save(id,l,t).catch(e=>{console.error("Synchronisation impossible",id,e);uiMsg("La sauvegarde centrale de "+id+" a échoué. Vérifiez votre connexion avant de quitter.");});
+ return Promise.resolve(false);
 }
-window.MGModuleIds=M.map(m=>m.id);
+window.MGModuleIds=M.map(m=>m.id);window.MGModules=M;
 window.MGGetLocal=id=>S("d:"+id)||[];
 window.MGSetLocal=(id,arr,t)=>{try{localStorage.setItem("mg:"+window.MGUserId+":d:"+id,JSON.stringify(arr));localStorage.setItem("mg:"+window.MGUserId+":t:"+id,String(t||Date.now()))}catch(e){}};
 window.MGRender=render;
 window.MGSetCloud=v=>{cloud=v;cl()};
-let ok=false;try{ok=!!sessionStorage.getItem('ok')}catch(e){}
-if((S('pin')||S('fid'))&&!ok){lock()}else render();
+async function importPendingData(){
+ const prefix="mg:pending:d:",keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(prefix))keys.push(k)}
+ if(!keys.length)return;
+ const count=keys.length;if(!await uiAsk("Des données locales historiques ont été trouvées sur cet appareil ("+count+" module(s)). Voulez-vous les importer dans le compte Mon Univers actuellement connecté ? Les données ne seront pas supprimées de l’ancien emplacement."))return;
+ for(const key of keys){const moduleId=key.slice(prefix.length);if(!gm(moduleId))continue;let value;try{value=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){continue}localStorage.setItem("mg:"+window.MGUserId+":d:"+moduleId,JSON.stringify(value));await push(moduleId);}
+ uiMsg("Import des données locales envoyé vers Mon Univers. Vérifiez les modules et les fichiers avant de supprimer toute ancienne sauvegarde.");
+}
+window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e)}let ok=false;try{ok=!!sessionStorage.getItem("ok")}catch(e){}if((S("pin")||S("fid"))&&!ok){lock()}else render()}).catch(function(){});
+
 </script><script id="mg-web-menu">(function(){const nav=document.getElementById("mgNav");if(!nav)return;nav.replaceChildren();const add=(id,label,ico)=>{const b=document.createElement("button");b.type="button";b.dataset.view=id;b.innerHTML=`<span class="mg-nav-icon" aria-hidden="true">${ico}</span><span class="mg-nav-label"></span>`;b.querySelector(".mg-nav-label").textContent=label;b.onclick=()=>go(id);nav.appendChild(b)};add("home","Vue d’ensemble","⌂");M.forEach(m=>add(m.id,m.n,m.i||"•"));add("set","Paramètres et sauvegardes","⚙");const initial=typeof view==="string"?view:"home";nav.querySelectorAll("button[data-view]").forEach(b=>{const active=b.dataset.view===initial;b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page")})})();</script><script id="mg-floating-widgets">
 (function(){
 "use strict";
