@@ -865,6 +865,8 @@ async function importPendingData(){
  // Une ancienne validation ne suffit pas : seule une donnée non vide synchronisée bloque les nouvelles tentatives.
  if(localStorage.getItem(marker)==="1")return;
  const legacyPrefixes=["mg:pending:"],found=[];
+ // L'ancienne application publiée dans les premières versions utilisait directement d:<module> (contacts, factures, salaires, etc.), sans préfixe utilisateur. On ne lit que les modules connus de cette application et on conserve les clés d'origine.
+ for(let n=0;n<localStorage.length;n++){const key=localStorage.key(n);if(key&&/^d:[a-z0-9_-]+$/i.test(key)&&gm(key.slice(2)))found.push({key,prefix:""});}
  // Les anciennes versions ont pu utiliser un UUID Supabase différent. On détecte donc tous les espaces mg:<UUID>: présents sur cette même origine, sans toucher aux données du compte courant.
  for(let n=0;n<localStorage.length;n++){const key=localStorage.key(n);if(!key)continue;const match=key.match(/^mg:([0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}):/i);if(match&&match[1].toLowerCase()!==String(userId).toLowerCase())legacyPrefixes.push("mg:"+match[1]+":");}
  for(let n=0;n<localStorage.length;n++){const key=localStorage.key(n);if(!key)continue;const prefix=legacyPrefixes.find(p=>key.startsWith(p));if(prefix)found.push({key,prefix});}
