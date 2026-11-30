@@ -876,24 +876,30 @@ async function mergec(id,list){if(!list.length){uiMsg("Aucun contact trouvé dan
  if(!S("d:"+id,L)){uiMsg("Mémoire pleine : l’import n’a pas pu être enregistré. Retirez des photos ou des fiches.");return}uiMsg(`${add} contact(s) ajouté(s), ${upd} fiche(s) complétée(s).`);render()}
 
 async function adminp(){
- app.innerHTML=`<div class="top"><button class="g" onclick="go('home')">‹</button><h1>Administration</h1></div><div class="it" id="mg-admin-resume">Vérification des droits…</div><div class="it" style="display:block;overflow-x:auto"><table id="mg-admin-table" style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:9px">Adresse e-mail</th><th style="text-align:left;padding:9px">Créé le</th><th style="text-align:left;padding:9px">Accès</th><th style="padding:9px"></th></tr></thead><tbody><tr><td colspan="4" style="padding:12px">Chargement…</td></tr></tbody></table><p id="mg-admin-message" role="status"></p><p class="desc">« Essai » : la personne peut tout essayer mais rien n’est enregistré. « Accès complet » : la personne utilise le logiciel normalement, avec l’enregistrement. Tout nouveau compte commence en « Essai ».</p></div>`;
- const resume=document.getElementById("mg-admin-resume"),tbody=document.querySelector("#mg-admin-table tbody"),msg=document.getElementById("mg-admin-message"),client=window.mgClient;
- if(!client){resume.textContent="Le service d’administration est indisponible.";return}
- try{
-  const session=await client.auth.getSession(),user=session.data&&session.data.session&&session.data.session.user;
-  if(!user){resume.textContent="Session non trouvée. Veuillez vous reconnecter.";return}
-  const me=await client.from("acces").select("statut").eq("user_id",user.id).maybeSingle();
-  if(me.error||!me.data||me.data.statut!=="admin"){resume.textContent="Accès réservé à l’administrateur.";return}
-  async function charger(){
-   const r=await client.from("acces").select("user_id,email,statut,cree_le").order("cree_le",{ascending:false});
-   if(r.error){tbody.innerHTML='<tr><td colspan="4" style="padding:12px">Impossible de charger la liste.</td></tr>';return}
-   const n={essai:0,actif:0,admin:0},labels={essai:"Essai",actif:"Accès complet",admin:"Administrateur"};
-   tbody.innerHTML=(r.data||[]).map(u=>{n[u.statut]=(n[u.statut]||0)+1;const date=u.cree_le?new Date(u.cree_le).toLocaleDateString("fr-FR"):"";const action=u.statut==="admin"?"":'<button type="button" class="g" data-user="'+esc(u.user_id)+'" data-status="'+(u.statut==="actif"?"essai":"actif")+'">'+(u.statut==="actif"?"Remettre en essai":"Donner l’accès complet")+'</button>';return '<tr><td style="padding:9px;border-bottom:1px solid var(--bd)">'+esc(u.email)+'</td><td style="padding:9px;border-bottom:1px solid var(--bd)">'+date+'</td><td style="padding:9px;border-bottom:1px solid var(--bd)">'+(labels[u.statut]||esc(u.statut))+'</td><td style="padding:9px;border-bottom:1px solid var(--bd)">'+action+'</td></tr>'}).join("")||'<tr><td colspan="4" style="padding:12px">Aucun compte pour l’instant.</td></tr>';
-   resume.textContent=(r.data||[]).length+" compte(s) · "+n.actif+" accès complet · "+n.essai+" en essai";
-  }
-  tbody.addEventListener("click",async e=>{const b=e.target.closest("button[data-user]");if(!b)return;b.disabled=true;const status=b.dataset.status,r=await client.from("acces").update({statut:status}).eq("user_id",b.dataset.user);if(r.error){msg.textContent="La modification n’a pas pu être enregistrée.";b.disabled=false;return}msg.textContent=status==="actif"?"Accès complet activé.":"Compte remis en essai.";await charger()});
-  await charger();
- }catch(e){resume.textContent="Impossible de charger l’administration pour le moment."}
+ if(window.MGStatut!=="admin"){uiMsg("Cette rubrique est réservée à l’administrateur.");return}
+ app.innerHTML=`<div class="top"><button class="g" onclick="go('home')">‹</button><h1>Administration des accès</h1></div>
+ <div class="it" style="display:block"><p class="desc">Les comptes sont gérés dans Mon Univers. L’utilisateur doit d’abord posséder un compte Mon Univers avant de recevoir un accès à Ma Gestion Web.</p>
+ <div class="fv"><label>Adresse e-mail du compte Mon Univers</label><input id="mg-central-email" type="email" placeholder="adresse@example.com"></div>
+ <div class="acts"><select id="mg-central-level"><option value="user">Accès complet</option><option value="viewer">Lecture seule</option><option value="admin">Administrateur</option><option value="none">Retirer l’accès</option></select><button id="mg-central-save">Enregistrer</button></div><p id="mg-central-msg" role="status"></p></div>
+ <div class="it" style="display:block;overflow-x:auto"><b>Comptes autorisés</b><div id="mg-central-list">Chargement…</div></div>`;
+ const list=$("#mg-central-list"),msg=$("#mg-central-msg");
+ const labels={admin:"Administrateur",user:"Accès complet",viewer:"Lecture seule"};
+ async function charger(){
+  const r=await window.mgClient.rpc("list_ma_gestion_web_access");
+  if(r.error){list.textContent="Impossible de charger les accès : "+r.error.message;return}
+  list.innerHTML=(r.data||[]).map(u=>`<div class="it"><div style="flex:1"><b>${esc(u.email)}</b><small>${esc(u.full_name||"")}</small></div><span class="mod">${labels[u.access_level]||esc(u.access_level)}</span></div>`).join("")||"Aucun accès.";
+ }
+ $("#mg-central-save").onclick=async()=>{
+  const email=$("#mg-central-email").value.trim(),level=$("#mg-central-level").value;
+  if(!email){msg.textContent="Saisissez une adresse e-mail.";return}
+  const b=$("#mg-central-save");b.disabled=true;
+  const r=await window.mgClient.rpc("set_ma_gestion_web_access",{p_email:email,p_access_level:level});
+  b.disabled=false;
+  if(r.error){msg.textContent=r.error.message;return}
+  msg.textContent=level==="none"?"Accès retiré.":"Autorisation enregistrée.";
+  $("#mg-central-email").value="";await charger();
+ };
+ await charger();
 }
 
 function render(){view==="home"?home():view==="set"?setp():view==="admin"?adminp():view==="rates"?ratesp():mod()}
@@ -931,7 +937,7 @@ async function importPendingData(){
  const prefix="mg:pending:d:",keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(prefix))keys.push(k)}
  if(!keys.length)return;
  const count=keys.length;if(!await uiAsk("Des données locales historiques ont été trouvées sur cet appareil ("+count+" module(s)). Voulez-vous les importer dans le compte Mon Univers actuellement connecté ? Les données ne seront pas supprimées de l’ancien emplacement."))return;
- for(const key of keys){const moduleId=key.slice(prefix.length);if(!gm(moduleId))continue;let value;try{value=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){continue}localStorage.setItem("mg:"+window.MGUserId+":d:"+moduleId,JSON.stringify(value));await push(moduleId);}
+ for(const key of keys){const moduleId=key.slice(prefix.length);if(!gm(moduleId))continue;let value;try{value=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){continue}const userKey="mg:"+window.MGUserId+":d:"+moduleId;let current=[];try{current=JSON.parse(localStorage.getItem(userKey)||"[]")}catch(e){}const merged=current.slice();for(const item of value){const same=merged.some(existing=>(item&&item.id&&existing&&existing.id===item.id)||JSON.stringify(existing)===JSON.stringify(item));if(!same)merged.push(item)}localStorage.setItem(userKey,JSON.stringify(merged));await push(moduleId);}
  uiMsg("Import des données locales envoyé vers Mon Univers. Vérifiez les modules et les fichiers avant de supprimer toute ancienne sauvegarde.");
 }
 window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e)}let ok=false;try{ok=!!sessionStorage.getItem("ok")}catch(e){}if((S("pin")||S("fid"))&&!ok){lock()}else render()}).catch(function(){});
