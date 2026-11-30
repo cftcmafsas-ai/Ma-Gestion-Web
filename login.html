@@ -24,7 +24,7 @@ input{width:100%;padding:13px;font-size:1rem;border:1px solid #286b44;border-rad
 </form>
 <button class="lien" type="button" id="oubli">Mot de passe oublié ?</button>
 <p class="message" id="message" role="status" aria-live="polite"></p>
-<a class="retour" href="https://mon-administration.rodolphetorrestirado.com/">Créer ou gérer mon compte dans Mon Univers</a>
+<a class="retour" href="https://mon-univers.rodolphetorrestirado.com/">Créer ou gérer mon compte dans Mon Univers</a>
 </main>
 <script>
 (function(){
@@ -36,6 +36,16 @@ input{width:100%;padding:13px;font-size:1rem;border:1px solid #286b44;border-rad
  function traduire(e){const m=e?.message||"";if(/Invalid login/i.test(m))return "Adresse e-mail ou mot de passe incorrect.";if(/Email not confirmed/i.test(m))return "Confirmez d’abord votre adresse e-mail depuis Mon Administration.";if(/rate limit|security purposes/i.test(m))return "Trop de tentatives. Patientez une minute puis réessayez.";return "Connexion impossible : "+m;}
  form.addEventListener("submit",async e=>{e.preventDefault();busy(true);dire("Connexion sécurisée…",true);try{const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;if(!data.session)throw new Error("Aucune session n’a été créée.");location.href=espace;}catch(error){dire(traduire(error));busy(false);}});
  $("oubli").addEventListener("click",async()=>{const email=$("email").value.trim();if(!email){dire("Saisissez votre adresse e-mail.");return;}dire("Envoi de la demande…",true);const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/login"});if(error)dire(traduire(error));else dire("Si un compte existe, un e-mail de réinitialisation vient d’être envoyé.",true);});
- client.auth.getSession().then(({data,error})=>{if(!error&&data.session)location.href=espace;});
+ const handoff=new URLSearchParams(location.hash.slice(1));
+ const tokenHash=handoff.get("token_hash"),handoffType=handoff.get("type");
+ if(tokenHash&&handoffType==="magiclink"){
+  history.replaceState(null,"",location.pathname);
+  busy(true);dire("Connexion automatique depuis Mon Univers…",true);
+  client.auth.verifyOtp({token_hash:tokenHash,type:"magiclink"}).then(({error})=>{
+   if(error)throw error;location.replace(espace);
+  }).catch(error=>{dire(traduire(error));busy(false);});
+ }else{
+  client.auth.getSession().then(({data,error})=>{if(!error&&data.session)location.href=espace;});
+ }
 })();
 </script></body></html>
