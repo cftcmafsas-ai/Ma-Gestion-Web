@@ -1,199 +1,41 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="fr"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connexion — Ma Gestion Web</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
-  :root{--couleur:#246fae;--accent:#a9d8f7;--soft:#e5f3ff;--fond:#f0f7ff;--carte:#ffffff;--texte:#244d70;--bord:#cfe3f5}
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,Arial,sans-serif;color:var(--texte);background:var(--fond)}
-  :focus-visible{outline:3px solid #78b9e8;outline-offset:2px}
-  .carte{width:100%;max-width:420px;text-align:center;background:var(--carte);border:1px solid var(--bord);border-radius:18px;padding:26px 22px;box-shadow:0 10px 30px rgba(36,91,139,.10)}
-  .logo{width:min(150px,50%);height:auto}
-  h1{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;margin:10px 0 16px}
-  .onglets{display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:999px;margin-bottom:18px}
-  .onglets button{flex:1;padding:10px;border:0;border-radius:999px;background:transparent;color:var(--texte);font:600 .95rem system-ui,sans-serif;cursor:pointer}
-  .onglets button[aria-selected=true]{background:var(--carte);box-shadow:0 2px 6px rgba(36,91,139,.12)}
-  label{display:block;text-align:left;margin:12px 0 4px;font-weight:600;font-size:.95rem}
-  input{width:100%;padding:12px;font-size:1rem;border:1px solid #c7dced;border-radius:10px;background:#fff;color:var(--texte)}
-  .principal{width:100%;margin-top:20px;padding:13px;background:linear-gradient(120deg,#d9efff,#a9d8f7);color:#174b78;font:700 1.05rem system-ui,sans-serif;border:1px solid var(--bord);border-radius:999px;cursor:pointer}
-  .principal:disabled{opacity:.6;cursor:wait}
-  .lien{background:none;border:0;padding:0;margin-top:12px;color:var(--couleur);text-decoration:underline;font:inherit;font-size:.9rem;cursor:pointer}
-  .aide{font-size:.85rem;color:#6b88a2;text-align:left;margin:6px 0 0}
-  .message{min-height:1.3em;margin:14px 0 0;font-size:.95rem}
-  .message.erreur{color:#a23b2a}.message.ok{color:#2f6b3a}
-  .retour{display:inline-block;margin-top:16px;color:var(--couleur);font-size:.9rem}
-  [hidden]{display:none!important}
-</style>
-<style id="mg-electric-green-theme">
-:root{color-scheme:dark;--couleur:#00f58a;--accent:#00d978;--soft:#103321;--fond:#06130d;--carte:#0d281a;--texte:#edfff4;--bord:#1b5b39}
-html,body{background:#06130d!important;color:#edfff4!important}
-body{background:radial-gradient(ellipse at 50% 0%,#00ff8825,transparent 45%),linear-gradient(145deg,#041009,#071b11 60%,#06130d)!important}
-.carte{background:linear-gradient(145deg,#123321,#091c12)!important;border:1px solid #287449!important;border-radius:26px!important;box-shadow:0 24px 70px #0009,0 0 36px #00ff8818!important;color:#edfff4!important}
-h1{color:#edfff4!important;text-shadow:0 0 20px #00f58a44!important}
-.onglets{background:#071b10!important;border:1px solid #205f3c!important}
-.onglets button{color:#b5d9c2!important}
-.onglets button[aria-selected=true]{background:linear-gradient(120deg,#00f58a,#00a85d)!important;color:#032012!important;box-shadow:0 4px 18px #00ff8833!important}
-label{color:#c6ead2!important}
-input{background:#06180e!important;color:#edfff4!important;border:1px solid #286b44!important;border-radius:12px!important}
-input:focus{outline:2px solid #00f58a!important;box-shadow:0 0 0 4px #00f58a20!important}
-.principal{background:linear-gradient(120deg,#00f58a,#00a85d)!important;color:#032012!important;border:1px solid #7bffc0!important;box-shadow:0 8px 24px #00ff8833!important}
-.lien,.retour{color:#75ffb5!important}
-.aide{color:#a4cbb3!important}
-.message.erreur{color:#ff9eaa!important}.message.ok{color:#83ffb4!important}
-</style>
-</head>
-<body>
-<main class="carte">
-  <img class="logo" src="/rodolphe_torres_tirado_arrondi.png" alt="Logo Ma Gestion Web">
-  <h1>Ma Gestion Web</h1>
-
-  <div class="onglets" role="tablist">
-    <button type="button" role="tab" id="tab-connexion" aria-selected="true">Se connecter</button>
-    <button type="button" role="tab" id="tab-creation" aria-selected="false">Créer un compte</button>
-  </div>
-
-  <form id="form-connexion" novalidate>
-    <label for="c-email">Adresse e-mail</label>
-    <input id="c-email" type="email" autocomplete="email" required>
-    <label for="c-mdp">Mot de passe</label>
-    <input id="c-mdp" type="password" autocomplete="current-password" required>
-    <button class="principal" type="submit">Se connecter</button>
-    <button class="lien" type="button" id="oubli">Mot de passe oublié ?</button>
-  </form>
-
-  <form id="form-creation" novalidate hidden>
-    <label for="n-email">Adresse e-mail</label>
-    <input id="n-email" type="email" autocomplete="email" required>
-    <label for="n-mdp">Choisissez un mot de passe</label>
-    <input id="n-mdp" type="password" autocomplete="new-password" minlength="6" required>
-    <p class="aide">6 caractères minimum.</p>
-    <label for="n-mdp2">Confirmez le mot de passe</label>
-    <input id="n-mdp2" type="password" autocomplete="new-password" required>
-    <button class="principal" type="submit">Créer mon compte</button>
-  </form>
-
-  <form id="form-nouveau" novalidate hidden>
-    <label for="r-mdp">Nouveau mot de passe</label>
-    <input id="r-mdp" type="password" autocomplete="new-password" minlength="6" required>
-    <label for="r-mdp2">Confirmez le nouveau mot de passe</label>
-    <input id="r-mdp2" type="password" autocomplete="new-password" required>
-    <button class="principal" type="submit">Enregistrer le mot de passe</button>
-  </form>
-
-  <p class="message" id="message" role="alert"></p>
-  <a class="retour" href="/">Retour à l’accueil</a>
+:root{color-scheme:dark;--couleur:#00f58a;--fond:#06130d;--carte:#0d281a;--texte:#edfff4;--bord:#1b5b39}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,Arial,sans-serif;color:var(--texte);background:radial-gradient(ellipse at 50% 0%,#00ff8825,transparent 45%),linear-gradient(145deg,#041009,#071b11 60%,#06130d)}
+.carte{width:100%;max-width:420px;text-align:center;background:linear-gradient(145deg,#123321,#091c12);border:1px solid #287449;border-radius:26px;padding:28px 24px;box-shadow:0 24px 70px #0009,0 0 36px #00ff8818}
+.logo{width:min(150px,50%);height:auto}h1{font-size:1.55rem;margin:14px 0 8px}p{color:#a4cbb3;font-size:.92rem;line-height:1.5}
+label{display:block;text-align:left;margin:14px 0 5px;color:#c6ead2;font-weight:600;font-size:.95rem}
+input{width:100%;padding:13px;font-size:1rem;border:1px solid #286b44;border-radius:12px;background:#06180e;color:#edfff4}
+.principal{width:100%;margin-top:20px;padding:13px;background:linear-gradient(120deg,#00f58a,#00a85d);color:#032012;font-weight:750;border:1px solid #7bffc0;border-radius:999px;cursor:pointer}
+.principal:disabled{opacity:.6;cursor:wait}.lien{background:none;border:0;padding:0;margin-top:14px;color:#75ffb5;text-decoration:underline;font:inherit;cursor:pointer}
+.message{min-height:1.3em;margin:14px 0 0}.retour{display:inline-block;margin-top:18px;color:#75ffb5}
+</style></head><body><main class="carte">
+<img class="logo" src="/rodolphe_torres_tirado_arrondi.png" alt="Logo Ma Gestion Web">
+<h1>Ma Gestion Web</h1>
+<p>Connectez-vous avec le compte créé dans Mon Administration. La création de compte se fait uniquement depuis Mon Administration.</p>
+<form id="form-connexion">
+<label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" required>
+<label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required>
+<button class="principal" type="submit">Se connecter</button>
+</form>
+<button class="lien" type="button" id="oubli">Mot de passe oublié ?</button>
+<p class="message" id="message" role="status" aria-live="polite"></p>
+<a class="retour" href="https://mon-administration.rodolphetorrestirado.com/">Créer ou gérer mon compte dans Mon Administration</a>
 </main>
 <script>
 (function(){
-  var recuperation=new URLSearchParams(location.hash.slice(1)).get('type')==='recovery'||new URLSearchParams(location.search).get('mode')==='recovery';
-  var client=supabase.createClient("https://xrasotdmsybfdldgekfc.supabase.co","sb_publishable_VIQ8wsLVT5ngk6SHfYeHFQ_srQx0XuJ");
-  var ESPACE="/gestion";
-  var $=function(id){return document.getElementById(id);};
-  var msg=$("message");
-  function dire(t,ok){msg.textContent=t;msg.className="message "+(ok?"ok":"erreur");}
-  function afficherRecuperation(){
-    recuperation=true;
-    $("form-connexion").hidden=true;$("form-creation").hidden=true;$("form-nouveau").hidden=false;
-    document.querySelector(".onglets").hidden=true;dire("Choisissez votre nouveau mot de passe.",true);
-  }
-  function onglet(creation){
-    if(recuperation)return;
-    $("tab-connexion").setAttribute("aria-selected",String(!creation));
-    $("tab-creation").setAttribute("aria-selected",String(creation));
-    $("form-connexion").hidden=creation;$("form-creation").hidden=!creation;$("form-nouveau").hidden=true;dire("",true);
-  }
-  $("tab-connexion").onclick=function(){onglet(false);};
-  $("tab-creation").onclick=function(){onglet(true);};
-  function traduire(e){
-    var m=(e&&e.message)||"";
-    if(/Invalid login/i.test(m))return "Adresse e-mail ou mot de passe incorrect.";
-    if(/Email not confirmed/i.test(m))return "Confirmez d’abord votre adresse : cliquez sur le lien reçu par e-mail.";
-    if(/already registered|already been registered/i.test(m))return "Un compte existe déjà avec cette adresse. Utilisez « Se connecter ».";
-    if(/Password should be/i.test(m))return "Le mot de passe doit contenir au moins 6 caractères.";
-    if(/rate limit|security purposes/i.test(m))return "Trop de tentatives. Patientez une minute puis réessayez.";
-    if(/valid email|invalid format/i.test(m))return "Adresse e-mail invalide.";
-    return "Une erreur est survenue : "+m;
-  }
-  function occupe(form,oui){form.querySelector(".principal").disabled=oui;}
-  $("form-connexion").onsubmit=async function(ev){
-    ev.preventDefault();var f=this,email=$("c-email").value.trim(),mdp=$("c-mdp").value;
-    if(!email||!mdp){dire("Saisissez votre adresse e-mail et votre mot de passe.");return;}
-    occupe(f,true);dire("Connexion…",true);
-    var r=await client.auth.signInWithPassword({email:email,password:mdp});
-    occupe(f,false);
-    if(r.error){dire(traduire(r.error));return;}
-    location.href=ESPACE;
-  };
-  $("form-creation").onsubmit=async function(ev){
-    ev.preventDefault();var f=this,email=$("n-email").value.trim(),mdp=$("n-mdp").value,mdp2=$("n-mdp2").value;
-    if(!email||!mdp){dire("Saisissez une adresse e-mail et un mot de passe.");return;}
-    if(mdp.length<6){dire("Le mot de passe doit contenir au moins 6 caractères.");return;}
-    if(mdp!==mdp2){dire("Les deux mots de passe ne sont pas identiques.");return;}
-    occupe(f,true);dire("Création du compte…",true);
-    var r=await client.auth.signUp({email:email,password:mdp,options:{emailRedirectTo:location.origin+"/login",data:{app:"ma-gestion-web"}}});
-    if(r.error){occupe(f,false);dire(traduire(r.error));return;}
-    if(r.data.session){location.href=ESPACE;return;}
-    var c2=await client.auth.signInWithPassword({email:email,password:mdp});
-    occupe(f,false);
-    if(!c2.error&&c2.data.session){location.href=ESPACE;return;}
-    if(r.data.user&&r.data.user.identities&&r.data.user.identities.length===0){onglet(false);$("c-email").value=email;dire("Cette adresse e-mail a déjà un compte Ma Gestion Web. Connectez-vous avec votre mot de passe, ou cliquez sur « Mot de passe oublié ? ».");return;}
-    onglet(false);$("c-email").value=email;
-    dire("Compte créé. Connectez-vous avec votre adresse e-mail et votre mot de passe.",true);
-  };
-  $("oubli").onclick=async function(){
-    var email=$("c-email").value.trim();
-    if(!email){dire("Saisissez d’abord votre adresse e-mail, puis cliquez sur « Mot de passe oublié ? ».");$("c-email").focus();return;}
-    dire("Envoi…",true);
-    var r=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/login"});
-    if(r.error){dire(traduire(r.error));return;}
-    dire("Si un compte existe avec cette adresse, un e-mail pour choisir un nouveau mot de passe vient d’être envoyé.",true);
-  };
-  $("form-nouveau").onsubmit=async function(ev){
-    ev.preventDefault();var f=this,mdp=$("r-mdp").value,mdp2=$("r-mdp2").value;
-    if(mdp.length<6){dire("Le mot de passe doit contenir au moins 6 caractères.");return;}
-    if(mdp!==mdp2){dire("Les deux mots de passe ne sont pas identiques.");return;}
-    occupe(f,true);dire("Enregistrement du nouveau mot de passe…",true);
-    try{
-      var session=await client.auth.getSession();
-      if(session.error)throw session.error;
-      if(!session.data.session){dire("Ce lien de récupération est expiré ou invalide. Revenez à la connexion et demandez un nouvel e-mail.");return;}
-      var email=session.data.session.user.email||"";
-      var r=await client.auth.updateUser({password:mdp});
-      if(r.error)throw r.error;
-      var sortie=await client.auth.signOut({scope:"local"});
-      if(sortie.error){dire("Votre nouveau mot de passe est enregistré. Fermez cette page puis reconnectez-vous avec ce nouveau mot de passe.",true);return;}
-      recuperation=false;
-      history.replaceState(null,"",location.pathname);
-      document.querySelector(".onglets").hidden=false;
-      f.reset();onglet(false);$("c-email").value=email;$("c-mdp").value="";
-      dire("Votre nouveau mot de passe a bien été enregistré. Connectez-vous avec votre adresse e-mail et ce nouveau mot de passe.",true);
-      $("c-mdp").focus();
-    }catch(e){dire(traduire(e));}
-    finally{occupe(f,false);}
-  };
-  client.auth.onAuthStateChange(function(evt){
-    if(evt==="PASSWORD_RECOVERY")afficherRecuperation();
-  });
-  if(recuperation)afficherRecuperation();
-  client.auth.getSession().then(function(r){
-    if(recuperation){
-      afficherRecuperation();
-      if(r.error||!r.data.session)dire("Ce lien de récupération est expiré ou invalide. Revenez à la connexion et demandez un nouvel e-mail.");
-      return;
-    }
-    if(r.data.session)location.href=ESPACE;
-  });
+ const client=supabase.createClient("https://lsvfgknxxbhpsgptfxwt.supabase.co","sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM");
+ const $=id=>document.getElementById(id), form=$("form-connexion"), msg=$("message");
+ const espace="/gestion";
+ function dire(t,ok=false){msg.textContent=t;msg.style.color=ok?"#83ffb4":"#ff9eaa";}
+ function busy(v){form.querySelector("button[type=submit]").disabled=v;}
+ function traduire(e){const m=e?.message||"";if(/Invalid login/i.test(m))return "Adresse e-mail ou mot de passe incorrect.";if(/Email not confirmed/i.test(m))return "Confirmez d’abord votre adresse e-mail depuis Mon Administration.";if(/rate limit|security purposes/i.test(m))return "Trop de tentatives. Patientez une minute puis réessayez.";return "Connexion impossible : "+m;}
+ form.addEventListener("submit",async e=>{e.preventDefault();busy(true);dire("Connexion sécurisée…",true);try{const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;if(!data.session)throw new Error("Aucune session n’a été créée.");location.href=espace;}catch(error){dire(traduire(error));busy(false);}});
+ $("oubli").addEventListener("click",async()=>{const email=$("email").value.trim();if(!email){dire("Saisissez votre adresse e-mail.");return;}dire("Envoi de la demande…",true);const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/login"});if(error)dire(traduire(error));else dire("Si un compte existe, un e-mail de réinitialisation vient d’être envoyé.",true);});
+ client.auth.getSession().then(({data,error})=>{if(!error&&data.session)location.href=espace;});
 })();
-</script>
-<script>
-(function(){
-  if(new URLSearchParams(location.search).get('mode')==='creation'&&!/type=recovery|access_token=|code=/.test(location.hash+location.search)){
-    document.getElementById('tab-creation').click();
-  }
-})();
-</script>
-</body>
-</html>
+</script></body></html>
