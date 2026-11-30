@@ -861,7 +861,7 @@ window.MGSetLocal=(id,arr,t)=>{try{localStorage.setItem("mg:"+window.MGUserId+":
 window.MGRender=render;
 window.MGSetCloud=v=>{cloud=v;cl()};
 async function importPendingData(){
- const userId=window.MGUserId,marker="mg:legacy-imported:"+userId;
+ const userId=window.MGUserId,marker="mg:legacy-imported:v2:"+userId;
  // Seul un transfert réellement terminé bloque les tentatives suivantes.
  // L'ancien marqueur "none" était prématuré et empêchait toute nouvelle recherche.
  if(localStorage.getItem(marker)==="1")return;
