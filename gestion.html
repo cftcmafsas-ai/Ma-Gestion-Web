@@ -17,10 +17,18 @@
    if(result.error)throw result.error;
    return true;
   },
+  savePreference:async function(key,value){
+   const session=await c.auth.getSession(),user=session.data&&session.data.session&&session.data.session.user;if(!user)throw new Error("Session Mon Univers absente");
+   const result=await c.from("app_preferences").upsert({owner_id:user.id,app_slug:"ma-gestion-web",preference_key:key,value},{onConflict:"owner_id,app_slug,preference_key"});
+   if(result.error)throw result.error;return true;
+  },
   loadAll:async function(userId){
    const result=await c.from("app_records").select("module_key,payload").eq("owner_id",userId).eq("app_slug","ma-gestion-web").eq("record_key","module_data");
    if(result.error)throw result.error;
    (result.data||[]).forEach(row=>{if(row.payload&&Array.isArray(row.payload.items)){try{localStorage.setItem("mg:"+userId+":d:"+row.module_key,JSON.stringify(row.payload.items));}catch(e){}}});
+   const prefs=await c.from("app_preferences").select("preference_key,value").eq("owner_id",userId).eq("app_slug","ma-gestion-web");
+   if(prefs.error)throw prefs.error;
+   (prefs.data||[]).forEach(row=>{try{localStorage.setItem("mg:"+userId+":"+row.preference_key,JSON.stringify(row.value));}catch(e){}});
   }
  };
  window.MGReady=(async function(){
