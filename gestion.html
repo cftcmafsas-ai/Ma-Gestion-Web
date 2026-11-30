@@ -861,18 +861,33 @@ window.MGSetLocal=(id,arr,t)=>{try{localStorage.setItem("mg:"+window.MGUserId+":
 window.MGRender=render;
 window.MGSetCloud=v=>{cloud=v;cl()};
 async function importPendingData(){
- const marker="mg:pending:imported:"+window.MGUserId;if(localStorage.getItem(marker)==="1")return;
- const prefix="mg:pending:d:",keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(prefix))keys.push(k)}
- const prefKeys=["cfg","hid"].filter(k=>localStorage.getItem("mg:pending:"+k)!==null);
- if(!keys.length&&!prefKeys.length)return;
- const count=keys.length+prefKeys.length;if(!await uiAsk("Des données et préférences locales historiques ont été trouvées sur cet appareil ("+count+" élément(s)). Voulez-vous les importer dans le compte Mon Univers actuellement connecté ? Les données ne seront pas supprimées de l’ancien emplacement."))return;
- for(const key of keys){const moduleId=key.slice(prefix.length);if(!gm(moduleId))continue;let value;try{value=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){continue}const userKey="mg:"+window.MGUserId+":d:"+moduleId;let current=[];try{current=JSON.parse(localStorage.getItem(userKey)||"[]")}catch(e){}const merged=current.slice();for(const item of value){const same=merged.some(existing=>(item&&item.id&&existing&&existing.id===item.id)||JSON.stringify(existing)===JSON.stringify(item));if(!same)merged.push(item)}localStorage.setItem(userKey,JSON.stringify(merged));const saved=await push(moduleId);if(saved===false)throw new Error("Échec de synchronisation du module "+moduleId);}
- for(const key of prefKeys){let pending,current;try{pending=JSON.parse(localStorage.getItem("mg:pending:"+key));current=JSON.parse(localStorage.getItem("mg:"+window.MGUserId+":"+key)||"null")}catch(e){continue}
-  let merged;if(key==="hid")merged=[...new Set([...(Array.isArray(pending)?pending:[]),...(Array.isArray(current)?current:[])])];
-  else merged={...(pending||{}),...(current||{}),ent:{...((pending||{}).ent||{}),...((current||{}).ent||{})},rates:{...((pending||{}).rates||{}),...((current||{}).rates||{})}};
-  localStorage.setItem("mg:"+window.MGUserId+":"+key,JSON.stringify(merged));await window.MGSync.savePreference(key,merged);
+ const userId=window.MGUserId,marker="mg:legacy-imported:"+userId;
+ if(localStorage.getItem(marker)==="1")return;
+ const legacyPrefixes=["mg:cdca5d61-2345-4a1a-9fba-de1e02a03df8:","mg:pending:"],found=[];
+ for(let n=0;n<localStorage.length;n++){const key=localStorage.key(n);if(!key)continue;const prefix=legacyPrefixes.find(p=>key.startsWith(p));if(prefix)found.push({key,prefix});}
+ const dataKeys=found.filter(x=>x.key.startsWith(x.prefix+"d:"));
+ const preferenceKeys=found.filter(x=>["cfg","hid"].includes(x.key.slice(x.prefix.length)));
+ if(!dataKeys.length&&!preferenceKeys.length){uiMsg("Aucune ancienne donnée locale Ma Gestion Web détectée sur cet appareil. Si tes données se trouvent sur un autre appareil, elles devront être récupérées depuis celui-ci.");return;}
+ uiMsg("Récupération des anciennes données Ma Gestion Web en cours…");
+ let transferred=0;
+ for(const entry of dataKeys){
+  const moduleId=entry.key.slice(entry.prefix.length+2);if(!gm(moduleId))continue;
+  let legacy;try{legacy=JSON.parse(localStorage.getItem(entry.key)||"[]")}catch(e){throw new Error("Données illisibles pour le module "+moduleId)}
+  if(!Array.isArray(legacy))continue;
+  const currentKey="mg:"+userId+":d:"+moduleId;let current=[];try{current=JSON.parse(localStorage.getItem(currentKey)||"[]")}catch(e){}
+  const merged=current.slice();
+  for(const item of legacy){const same=merged.some(existing=>(item&&item.id&&existing&&existing.id===item.id)||JSON.stringify(existing)===JSON.stringify(item));if(!same)merged.push(item);}
+  localStorage.setItem(currentKey,JSON.stringify(merged));
+  const saved=await push(moduleId);if(saved===false)throw new Error("Synchronisation impossible pour le module "+moduleId);
+  transferred++;
  }
- localStorage.setItem(marker,"1");uiMsg("Import des données locales envoyé vers Mon Univers. Vérifiez les modules, les préférences et les fichiers avant de supprimer toute ancienne sauvegarde.");
+ for(const entry of preferenceKeys){
+  const key=entry.key.slice(entry.prefix.length);let legacy,current;try{legacy=JSON.parse(localStorage.getItem(entry.key));current=JSON.parse(localStorage.getItem("mg:"+userId+":"+key)||"null")}catch(e){continue}
+  let merged;if(key==="hid")merged=[...new Set([...(Array.isArray(legacy)?legacy:[]),...(Array.isArray(current)?current:[])])];
+  else merged={...(legacy||{}),...(current||{}),ent:{...((legacy||{}).ent||{}),...((current||{}).ent||{})},rates:{...((legacy||{}).rates||{}),...((current||{}).rates||{})}};
+  localStorage.setItem("mg:"+userId+":"+key,JSON.stringify(merged));await window.MGSync.savePreference(key,merged);transferred++;
+ }
+ localStorage.setItem(marker,"1");uiMsg("Récupération terminée : "+transferred+" élément(s) synchronisé(s) dans Mon Univers. Les anciennes copies locales sont conservées.");
 }
 
 window.MGReady.then(async function(){try{await importPendingData()}catch(e){console.error(e)}let ok=false;try{ok=!!sessionStorage.getItem("ok")}catch(e){}if((S("pin")||S("fid"))&&!ok){lock()}else render()}).catch(function(){});
