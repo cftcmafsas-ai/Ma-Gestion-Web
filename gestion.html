@@ -862,12 +862,12 @@ window.MGRender=render;
 window.MGSetCloud=v=>{cloud=v;cl()};
 async function importPendingData(){
  const userId=window.MGUserId,marker="mg:legacy-imported:"+userId;
- if(localStorage.getItem(marker)==="1")return;
+ if(localStorage.getItem(marker))return;
  const legacyPrefixes=["mg:cdca5d61-2345-4a1a-9fba-de1e02a03df8:","mg:pending:"],found=[];
  for(let n=0;n<localStorage.length;n++){const key=localStorage.key(n);if(!key)continue;const prefix=legacyPrefixes.find(p=>key.startsWith(p));if(prefix)found.push({key,prefix});}
  const dataKeys=found.filter(x=>x.key.startsWith(x.prefix+"d:"));
  const preferenceKeys=found.filter(x=>["cfg","hid"].includes(x.key.slice(x.prefix.length)));
- if(!dataKeys.length&&!preferenceKeys.length){uiMsg("Aucune ancienne donnée locale Ma Gestion Web détectée sur cet appareil. Si tes données se trouvent sur un autre appareil, elles devront être récupérées depuis celui-ci.");return;}
+ if(!dataKeys.length&&!preferenceKeys.length){localStorage.setItem(marker,"none");uiMsg("Aucune ancienne donnée locale Ma Gestion Web détectée sur cet appareil. Si tes données se trouvent sur un autre appareil, elles devront être récupérées depuis celui-ci.");return;}
  let transferred=0;
  for(const entry of dataKeys){
   const moduleId=entry.key.slice(entry.prefix.length+2);if(!gm(moduleId))continue;
