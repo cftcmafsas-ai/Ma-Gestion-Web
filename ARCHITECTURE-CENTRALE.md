@@ -28,3 +28,8 @@ Cette directive prévaut sur toute ancienne consigne ambiguë.
 - GitHub + Cloudflare uniquement. Aucun déploiement Vercel ou Netlify.
 
 **État de préparation :** le projet Supabase central est actif et les quatre espaces privés sont créés. Leur inventaire récent indiquait zéro objet dans ces quatre buckets et zéro ligne dans app_records ; la centralisation complète des données et des envois n'est donc pas encore validée. Les vérifications matérielles attendront les disques et le boîtier.
+
+
+## Messagerie partagée Mon Univers
+
+La messagerie et les autorisations de boîtes sont gérées exclusivement dans Mon Univers. Cette interface affiche un résumé des comptes et des messages centralisés via le service authentifié `mail-hub`, puis renvoie vers la messagerie centrale pour la gestion complète. Aucun mot de passe, jeton fournisseur, message ou compte de messagerie ne doit être stocké dans ce dépôt ni dans une base locale. La synchronisation est déclenchée par le service central et les comptes restent cloisonnés par utilisateur.
