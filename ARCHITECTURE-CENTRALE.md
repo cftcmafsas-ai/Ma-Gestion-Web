@@ -33,3 +33,14 @@ Cette directive prévaut sur toute ancienne consigne ambiguë.
 ## Messagerie partagée Mon Univers
 
 La messagerie et les autorisations de boîtes sont gérées exclusivement dans Mon Univers. Cette interface affiche un résumé des comptes et des messages centralisés via le service authentifié `mail-hub`, puis renvoie vers la messagerie centrale pour la gestion complète. Aucun mot de passe, jeton fournisseur, message ou compte de messagerie ne doit être stocké dans ce dépôt ni dans une base locale. La synchronisation est déclenchée par le service central et les comptes restent cloisonnés par utilisateur.
+
+
+## Règle générale obligatoire — intégrations universelles
+
+Lire également `REGLE-GENERALE-MON-UNIVERS.md` avant toute intervention. Cette règle prévaut sur toute ancienne consigne contradictoire.
+
+Mon Univers est le centre unique de connexion, d'autorisation, de gestion et de stockage de toutes les applications et de tous les services, existants ou futurs (notamment Facebook, WhatsApp, Google Drive, YouTube et messageries). Toute nouvelle entrée doit réutiliser le système central de connecteurs de Mon Univers et ses mécanismes officiels d'authentification/API. Les capacités réelles et limites de chaque fournisseur doivent être respectées ; aucun accès ne doit être simulé.
+
+Cette application conserve sa propre identité et son interface, mais travaille sur son espace logique cloisonné dans les données centrales communes. Les créations et modifications autorisées doivent être visibles depuis cette application et depuis Mon Univers, sans stockage métier parallèle ni copie indépendante. Les secrets et jetons restent côté serveur. Aucun nouveau bucket, projet Supabase ou système de connexion autonome ne doit être créé.
+
+Avant de coder, inspecter les services centraux existants et vérifier ce qui fonctionne réellement. Ne jamais annoncer une intégration ou une synchronisation comme terminée sans test concluant.
