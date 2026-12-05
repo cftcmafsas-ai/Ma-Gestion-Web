@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><style id="mg-garde">html.mg-verif body{visibility:hidden}#mg-essai{max-width:1320px;margin:0 auto 18px;padding:14px 18px;border:2px solid #e8cf7c;border-radius:12px;background:#fdf3d0;color:#5f5230;font:15px/1.5 system-ui,sans-serif}#mg-essai strong{display:block;font-size:16px;margin-bottom:4px}#mg-essai a{color:#5f5230}</style>
+<html lang="fr"><head>
+<script>(function(){try{const p=new URLSearchParams(location.hash.slice(1));const t=p.get("mu_ai_trust_token");if(t){sessionStorage.setItem("mu_ai_trust_token",t);p.delete("mu_ai_trust_token");const rest=p.toString();history.replaceState(null,"",location.pathname+location.search+(rest?"#"+rest:""));}}catch(e){}})();</script><meta charset="utf-8"><style id="mg-garde">html.mg-verif body{visibility:hidden}#mg-essai{max-width:1320px;margin:0 auto 18px;padding:14px 18px;border:2px solid #e8cf7c;border-radius:12px;background:#fdf3d0;color:#5f5230;font:15px/1.5 system-ui,sans-serif}#mg-essai strong{display:block;font-size:16px;margin-bottom:4px}#mg-essai a{color:#5f5230}</style>
 <script>document.documentElement.classList.add("mg-verif");</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
@@ -697,6 +698,7 @@ function docSave(){
  const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Document</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 18px;color:#243b50}table{border-collapse:collapse;max-width:100%}td,th{padding:7px;border:1px solid #d5e0e8}img{max-width:100%;height:auto}@media print{body{margin:0}}</style></head><body>'+e.innerHTML+'<script src="/assets/central-notice.js" defer><\/script>
 <script src="assets/central-mail.js?v=1" defer><\/script>
 <script src="/assistant-mon-univers.js?v=1" defer><\/script>
+<script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261205-1" defer></script>
 </body></html>`;
  saveFile((docName().trim().slice(0,40)||"document")+".html",html);
 }
