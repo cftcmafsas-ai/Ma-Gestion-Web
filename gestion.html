@@ -59,7 +59,11 @@
    (prefs.data||[]).forEach(row=>{window.MGCentralPrefs[row.preference_key]=row.value;});
   }
  };
- window.MGReady=(async function(){
+ window.addEventListener("message",async function(event){
+  if(event.origin!=="https://mon-univers.rodolphetorrestirado.com"||event.source!==window.parent||event.data?.type!=="MU_CENTRAL_SIGNOUT")return;
+  try{await c.auth.signOut({scope:"local"});}finally{location.replace("/login");}
+});
+window.MGReady=(async function(){
   const s=await c.auth.getSession(),session=s.data&&s.data.session;
   if(!session){location.replace("/login");throw new Error("Connexion Mon Univers requise");}
   const a=await c.rpc("get_ma_gestion_web_my_access");
