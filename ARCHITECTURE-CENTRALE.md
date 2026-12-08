@@ -44,3 +44,14 @@ Mon Univers est le centre unique de connexion, d'autorisation, de gestion et de 
 Cette application conserve sa propre identité et son interface, mais travaille sur son espace logique cloisonné dans les données centrales communes. Les créations et modifications autorisées doivent être visibles depuis cette application et depuis Mon Univers, sans stockage métier parallèle ni copie indépendante. Les secrets et jetons restent côté serveur. Aucun nouveau bucket, projet Supabase ou système de connexion autonome ne doit être créé.
 
 Avant de coder, inspecter les services centraux existants et vérifier ce qui fonctionne réellement. Ne jamais annoncer une intégration ou une synchronisation comme terminée sans test concluant.
+
+
+## Composant universel de dossiers — mosaïque transparente
+
+Le composant partagé `MonUniversFolderMosaic` provient du dépôt central Mon Univers (`shared/folder-mosaic.js` et `shared/folder-mosaic.css`). Cette application en utilise une copie versionnée dans `assets/folder-mosaic.js` et `assets/folder-mosaic.css`, afin de conserver le même comportement même si les applications sont hébergées sur des domaines distincts.
+
+Dans Ma Gestion Web, les espaces de travail du tableau de bord sont affichés comme des tuiles-dossiers virtuelles identifiées par un identifiant stable `module:{module_id}`. Chaque tuile reste ouvrable normalement et reçoit un médaillon circulaire personnalisable à droite. Les données métier des modules ne sont pas modifiées par cette présentation.
+
+Les personnalisations sont enregistrées dans `app_preferences` sous `app_slug='ma-gestion-web'` et `preference_key='folder-customizations-v1'`. Les fichiers visuels, de tout type, sont envoyés dans le bucket privé central `mon-univers` sous le chemin cloisonné `{user_id}/ma-gestion-web/folder-customizations/{folder_id}/...`, puis vérifiés par taille et empreinte SHA-256 et inscrits dans l'index central et les réplicas. Les formats non-image sont conservés comme ressources et ne sont jamais exécutés dans l'interface.
+
+Les tuiles et médaillons sont entièrement transparents : l'arrière-plan reste visible. La palette vert électrique de Ma Gestion Web est conservée. Le composant est destiné à être réutilisé dans toutes les applications gérées par Mon Univers ; cette intégration constitue le premier raccordement hors Mon Nuage.
