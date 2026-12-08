@@ -31,3 +31,26 @@ Cette règle s'applique à toutes les applications existantes et futures, à tou
 ## Référence centrale
 
 Le dépôt **Mon-Univers** et le projet Supabase central `lsvfgknxxbhpsgptfxwt` sont la référence d'architecture. Cette copie est présente dans chaque dépôt pour que la règle soit visible dès son ouverture.
+
+
+## Les sept outils fonctionnels
+
+Mon Univers est l'unique centre de contrôle, d'authentification, de permissions, de données, de fichiers, de paramètres et de sauvegardes. Les sept outils sont des interfaces fonctionnelles connectées à ce centre :
+
+1. Mon Nuage — Messages et Documents (`mon-nuage`)
+2. Ma Gestion Web (`ma-gestion-web`)
+3. Mon Univers TV (`mon-univers-tv`)
+4. Ma Musique (`ma-musique`)
+5. Espace Créatif (`espace-creatif`)
+6. GoPro (`go-pro`)
+7. Guérisseur de l'Âme (`guerisseur-de-lame`)
+
+Aucun de ces outils ne possède de compte, projet Supabase, stockage métier, sauvegarde ou autorité indépendante. Ils restent accessibles par leurs interfaces et domaines, mais leurs données et leurs accès sont pilotés par Mon Univers. Depuis Mon Univers, l'ouverture doit rester dans son environnement et réutiliser la session centrale.
+
+Le stockage de fichiers utilise uniquement le bucket privé central `mon-univers`, avec cloisonnement par utilisateur, slug applicatif, chemins et politiques RLS/Storage. Ne jamais créer de bucket privé par application.
+
+Les caches navigateur ne sont que temporaires et reconstructibles ; ils ne sont jamais la source de vérité pour les données métier, les fichiers ou les sauvegardes. Les préférences durables sont centralisées.
+
+Les droits de chaque outil sont accordés au moindre privilège. Ne pas accorder automatiquement tous les scopes à une nouvelle application.
+
+Privilégier des solutions modernes, légères, rapides à démarrer, maintenables et mesurables. Réutiliser les services et modules centraux ; éviter les clients Supabase multiples, les dépendances redondantes, les doubles chargements et les attentes artificielles.
