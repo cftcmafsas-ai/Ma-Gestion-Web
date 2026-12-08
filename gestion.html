@@ -72,7 +72,26 @@ window.MGReady=(async function(){
   await window.MGSync.loadAll(session.user.id);
   document.documentElement.classList.remove("mg-verif");
   return session.user;
- })().catch(function(e){console.error("Initialisation Ma Gestion Web",e);throw e;});
+ })().catch(function(e){
+  console.error("Initialisation Ma Gestion Web",e);
+  document.documentElement.classList.remove("mg-verif");
+  if(!/Connexion Mon Univers requise/.test(String(e&&e.message||""))){
+    const panel=document.createElement("main");
+    panel.style.cssText="max-width:760px;margin:10vh auto;padding:32px 24px;color:#eafff1;background:#0b2419;border:1px solid #00c96e;border-radius:20px;font:16px/1.6 system-ui,sans-serif;text-align:center";
+    const title=document.createElement("h1");
+    title.textContent="Ma Gestion Web";
+    title.style.cssText="color:#baff59;margin:0 0 12px";
+    const message=document.createElement("p");
+    message.textContent="L’espace n’a pas pu terminer son initialisation ou charger les données centrales. Votre connexion et vos données ne sont pas supprimées. Revenez dans Mon Univers puis ouvrez à nouveau Ma Gestion Web.";
+    const link=document.createElement("a");
+    link.href="https://mon-univers.rodolphetorrestirado.com";
+    link.textContent="Retourner dans Mon Univers";
+    link.style.cssText="display:inline-block;margin-top:12px;padding:12px 20px;border-radius:999px;background:#baff59;color:#082416;text-decoration:none;font-weight:700";
+    panel.append(title,message,link);
+    document.body.replaceChildren(panel);
+  }
+  throw e;
+ });
 })();
 </script>
 
