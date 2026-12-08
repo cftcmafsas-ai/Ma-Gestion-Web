@@ -703,18 +703,7 @@ function docSave(){
 <script src="assets/central-mail.js?v=1" defer><\/script>
 <script src="/assistant-mon-univers.js?v=1" defer><\/script>
 <script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-13" defer></script>
-<script src="assets/folder-mosaic.js?v=1"></script><script id="mg-folder-mosaic-init">
-window.MGReady.then(function(){
-  if(!window.MonUniversFolderMosaic)return;
-  return window.MonUniversFolderMosaic.mount({
-    client:window.mgClient,
-    userId:window.MGUserId,
-    appSlug:"ma-gestion-web",
-    selector:".mg-folder-tile"
-  }).then(function(api){window.MGFolderMosaic=api;})
-    .catch(function(error){console.error("Personnalisation des dossiers Ma Gestion Web",error);});
-});
-</script></body></html>`;
+</body></html>`;
  saveFile((docName().trim().slice(0,40)||"document")+".html",html);
 }
 function prt(id,i){const m=gm(id),r=rec(id,i);if(m.doc)return invDoc(id,i);if(m.paie)return bul(i);view="doc";
@@ -982,4 +971,15 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){panel.hidde
 applyTheme(current);
 })();
 </script>
-<script type="module" src="assets/i18n.js"></script></body></html>
+<script type="module" src="assets/i18n.js"></script><script src="assets/folder-mosaic.js?v=1"></script><script id="mg-folder-mosaic-init">
+window.MGReady.then(function(){
+  if(!window.MonUniversFolderMosaic)return;
+  return window.MonUniversFolderMosaic.mount({
+    client:window.mgClient,
+    userId:window.MGUserId,
+    appSlug:"ma-gestion-web",
+    selector:".mg-folder-tile"
+  }).then(function(api){window.MGFolderMosaic=api;})
+    .catch(function(error){console.error("Personnalisation des dossiers Ma Gestion Web",error);});
+}).catch(function(error){console.error("Initialisation des dossiers Ma Gestion Web",error);});
+</script></body></html>
