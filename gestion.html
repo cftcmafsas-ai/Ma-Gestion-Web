@@ -60,7 +60,7 @@
   }
  };
  window.addEventListener("message",async function(event){
-  if(event.origin!=="https://mon-univers.rodolphetorrestirado.com"||event.source!==window.parent||event.data?.type!=="MU_CENTRAL_SIGNOUT")return;
+  if(new URL(event.origin).hostname.replace(/^www\\./,"")!=="mon-univers.rodolphetorrestirado.com"||event.source!==window.parent||event.data?.type!=="MU_CENTRAL_SIGNOUT")return;
   try{await c.auth.signOut({scope:"local"});}finally{location.replace("/login");}
 });
 window.MGReady=(async function(){
