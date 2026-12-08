@@ -29,6 +29,10 @@ input{width:100%;padding:13px;font-size:1rem;border:1px solid #286b44;border-rad
 <script>
 (function(){
  const client=supabase.createClient("https://lsvfgknxxbhpsgptfxwt.supabase.co","sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM",{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ window.addEventListener("message",async event=>{
+  if(new URL(event.origin).hostname.replace(/^www\\./,"")!=="mon-univers.rodolphetorrestirado.com"||event.source!==window.parent||event.data?.type!=="MU_CENTRAL_SIGNOUT")return;
+  try{await client.auth.signOut({scope:"local"});}catch(error){console.warn("Déconnexion centrale Ma Gestion Web",error);}
+ });
  const $=id=>document.getElementById(id), form=$("form-connexion"), msg=$("message");
  const espace="/gestion";
  function dire(t,ok=false){msg.textContent=t;msg.style.color=ok?"#83ffb4":"#ff9eaa";}
