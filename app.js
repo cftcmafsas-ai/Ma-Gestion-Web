@@ -3,6 +3,11 @@ var SUPABASE_URL="https://lsvfgknxxbhpsgptfxwt.supabase.co";
 var SUPABASE_KEY="sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM";
 var SITE_KEY="ma-gestion-web";
 var client=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+var mgSignoutTask=null;
+function clearMaGestionLandingSession(){if(!mgSignoutTask)mgSignoutTask=client.auth.signOut({scope:"local"}).catch(function(error){console.warn("Déconnexion centrale Ma Gestion Web",error);}).finally(function(){mgSignoutTask=null;});return mgSignoutTask;}
+var mgSignoutChannel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("mu-central-signout-v1"):null;
+if(mgSignoutChannel)mgSignoutChannel.addEventListener("message",function(event){if(event.data&&event.data.type==="MU_CENTRAL_SIGNOUT"){clearMaGestionLandingSession().then(function(){setAuthUI(null);});}});
+window.addEventListener("message",function(event){var host="";try{host=new URL(event.origin).hostname.replace(/^www\./,"");}catch{return;}if(host!=="mon-univers.rodolphetorrestirado.com"||event.source!==window.parent||event.data?.type!=="MU_CENTRAL_SIGNOUT")return;if(mgSignoutChannel)mgSignoutChannel.postMessage({type:"MU_CENTRAL_SIGNOUT"});clearMaGestionLandingSession().then(function(){setAuthUI(null);});});
 var buttons=Array.prototype.slice.call(document.querySelectorAll(".swatch"));
 var status=document.getElementById("color-status");
 var authStatus=document.getElementById("auth-status");
