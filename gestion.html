@@ -11,6 +11,7 @@
   if(!centralSignoutTask)centralSignoutTask=c.auth.signOut({scope:"local"}).catch(error=>console.warn("Déconnexion centrale Ma Gestion Web",error)).finally(()=>{centralSignoutTask=null;});
   await centralSignoutTask;
   window.dispatchEvent(new CustomEvent("mu-central-signed-out"));
+  if(!/\/login\/?$/.test(location.pathname))location.replace("/login");
  }
  const centralSignoutChannel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("mu-central-signout-v1"):null;
  centralSignoutChannel?.addEventListener("message",event=>{if(event.data?.type==="MU_CENTRAL_SIGNOUT")clearMaGestionSession();});
