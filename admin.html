@@ -79,7 +79,7 @@ table{color:#edfff4!important}th{color:#80dca4!important}td{border-bottom-color:
  const centralSignoutChannel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("mu-central-signout-v1"):null;
  centralSignoutChannel?.addEventListener("message",event=>{if(event.data?.type==="MU_CENTRAL_SIGNOUT")clearMaGestionSession();});
  window.addEventListener("message",event=>{
-  let host="";try{host=new URL(event.origin).hostname.replace(/^www\\./,"")}catch{return;}
+  let host="";try{host=new URL(event.origin).hostname.replace(/^www\./,"")}catch{return;}
   if(host!=="mon-univers.rodolphetorrestirado.com"||event.source!==window.parent||event.data?.type!=="MU_CENTRAL_SIGNOUT")return;
   centralSignoutChannel?.postMessage({type:"MU_CENTRAL_SIGNOUT"});
   clearMaGestionSession();
