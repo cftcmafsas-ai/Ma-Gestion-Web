@@ -243,9 +243,9 @@ body{
 <style id="mg-cadres-totalement-transparents">
 /* Transparence absolue des cadres : le fond d'écran reste visible sans voile. */
 html,body{background-color:transparent!important}
-.top,.brand-header,.site-nav,.site-nav a,.hero,.card,.band,
+.top,.brand-header,.hero,
 .site-item,.site-item .unavailable,footer,
-#contact .card,#contact input,#contact textarea,
+#contact input,#contact textarea,
 #pastel-theme-panel,.music-modal-card,.music-popup-intro,
 #pastel-theme-panel button,.music-modal-link{
   background:transparent!important;
@@ -255,11 +255,25 @@ html,body{background-color:transparent!important}
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
 }
-.brand-header,.site-nav,.site-nav a,.hero,.card,.band,
-.site-item,footer,#contact .card,#contact input,#contact textarea{
+.brand-header,.hero,
+.site-item,footer,#contact input,#contact textarea{
   border-color:transparent!important;
 }
 .hero:before{display:none!important}
+
+/* Les cartes gardent intégralement leur style. La navigation conserve son accent vert fluo à la sélection. */
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav a:active,
+.site-nav a[aria-current="page"],
+.site-nav a.active,
+.site-nav a.selected{
+  background:linear-gradient(110deg,#00ff9d,#00cfa8)!important;
+  color:#03130e!important;
+  border-color:#caffea!important;
+  box-shadow:0 0 10px #00ff9d,0 0 26px rgba(0,255,157,.72),0 0 42px rgba(0,255,157,.32)!important;
+  text-shadow:0 0 8px rgba(255,255,255,.55)!important;
+}
 </style>
 
 </head>
