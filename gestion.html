@@ -565,79 +565,50 @@ html,body,.mg-sidebar,.mg-main,.mg-nav,#app,*{scrollbar-color:#baff59 #18372b!im
 </style>
 
 <style id="mg-background-fullpage-harmonisation">
-:root{color-scheme:dark!important}
+/* Écran réellement affiché après connexion : fond plein écran et interface sans panneaux opaques. */
 html,body{min-height:100%!important;background:#07170e!important}
 body{
-  min-height:100vh!important;
-  max-width:none!important;
-  margin:0!important;
-  padding:0!important;
+  min-height:100vh!important;margin:0!important;padding:0!important;
   color:#fff!important;
+  background-color:#07170e!important;
   background-image:url("https://raw.githubusercontent.com/cftcmafsas-ai/Ma-Gestion-Web/main/Ecran%20Ma%20Gestion%20Web.PNG")!important;
-  background-position:center center!important;
-  background-size:cover!important;
-  background-repeat:no-repeat!important;
-  background-attachment:fixed!important;
+  background-position:center center!important;background-size:cover!important;
+  background-repeat:no-repeat!important;background-attachment:fixed!important;
 }
-.mg-shell,.mg-sidebar,.mg-main,.mg-main-head,.mg-topbar,.mg-side-foot,
-.mg-brand,.mg-nav,.mg-nav button,.mg-main .mg-admin-pill,
-#app,#app .top,#app .grid,#app .tile,#app button.tile,
-#app .it,#app .tot,#app .bx,#app .ov,#app .acts,
-#app input,#app select,#app textarea,#app .ck,#app .mod,
-#mg-pastel-theme-panel,#mg-music-modal .mg-music-card,
-#mg-pastel-theme-panel button,#mg-music-modal .mg-music-actions a,
-.mg-folder-tile,.mg-folder-mosaic,.mg-folder-mosaic *,
-.mg-nav button.active,.mg-nav button:hover{
+/* Tous les éléments de structure, cartes, modules et commandes restent réellement transparents. */
+body *:not(img):not(svg):not(video):not(canvas):not(iframe),
+body *:not(img):not(svg):not(video):not(canvas):not(iframe)::before,
+body *:not(img):not(svg):not(video):not(canvas):not(iframe)::after{
   background-color:transparent!important;
   background-image:none!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
   backdrop-filter:none!important;
   -webkit-backdrop-filter:none!important;
-  box-shadow:none!important;
+}
+body *:not(img):not(svg):not(video):not(canvas):not(iframe){
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border-color:rgba(255,255,255,.72)!important;
+}
+body input,body select,body textarea,body option,
+body input::placeholder,body textarea::placeholder{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:transparent!important;border:1px solid #fff!important;
+}
+body option{background:#10271b!important}
+.mg-shell,.mg-sidebar,.mg-main,#app,.mg-main-head,.mg-topbar,
+.mg-folder-tile,.mg-folder-mosaic,#mg-pastel-theme-panel,#mg-music-modal{
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;backdrop-filter:none!important;
 }
 .mg-shell{min-height:100vh!important}
-.mg-sidebar{border-right:1px solid rgba(255,255,255,.55)!important}
-.mg-topbar,.mg-side-foot,.mg-brand,.mg-nav-title{border-color:rgba(255,255,255,.55)!important}
-.mg-nav button,.mg-admin-pill,#app button,#app a,
-#app label,#app p,#app span,#app small,#app strong,#app b,
-#app h1,#app h2,#app h3,#app h4,#app li,#app td,#app th,
-.mg-shell,.mg-shell *:not(input):not(textarea):not(select),
-#mg-pastel-theme-panel,#mg-pastel-theme-panel *,
-#mg-music-modal,#mg-music-modal *{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-}
-.mg-nav button.active,.mg-nav button:hover,
-.mg-admin-pill,#app button,#app a.b,#app .ck,
-#mg-pastel-theme-panel button,#mg-music-modal .mg-music-actions a{
-  border:1px solid rgba(255,255,255,.8)!important;
-  background:transparent!important;
-}
-#app input,#app select,#app textarea,
-#app input::placeholder,#app textarea::placeholder{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-  background:transparent!important;
-  border:1px solid rgba(255,255,255,.8)!important;
-  box-shadow:none!important;
-}
-#app option{background:#10271b!important;color:#fff!important}
-#app .desc,#app small,.mg-nav-title,.mg-side-foot,.mg-topbar strong,
-.mg-topbar a,#app label,#app .it small,#app .tile small{
-  color:#fff!important;
-  -webkit-text-fill-color:#fff!important;
-}
-.mg-brand-mark,.mg-nav button .mi,.mg-real-logo{box-shadow:none!important}
+.mg-real-logo{box-shadow:none!important}
 #mg-pastel-theme-toggle,#mg-music-float{
-  background:transparent!important;
-  color:#fff!important;
-  border:1px solid #fff!important;
-  box-shadow:none!important;
+  background:transparent!important;color:#fff!important;
+  border:1px solid #fff!important;box-shadow:none!important;
 }
-#mg-pastel-theme-panel{border:1px solid #fff!important}
-#mg-music-modal .mg-music-backdrop{background:transparent!important}
-@media(max-width:680px){
-  .mg-sidebar{border-bottom:1px solid rgba(255,255,255,.55)!important}
-}
+@media(max-width:680px){body{background-attachment:scroll!important}}
 @media print{body{background:#fff!important;color:#000!important}}
 </style>
 
