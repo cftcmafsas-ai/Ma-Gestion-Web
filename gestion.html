@@ -612,6 +612,48 @@ body option{background:#10271b!important}
 @media print{body{background:#fff!important;color:#000!important}}
 </style>
 
+
+<style id="mg-second-page-visual-final">
+/* Correctif effectif de la page ouverte après authentification. */
+html,body{
+  min-height:100%!important;
+}
+body{
+  min-height:100vh!important;
+  background-image:url("https://raw.githubusercontent.com/cftcmafsas-ai/Ma-Gestion-Web/main/Ecran%20Ma%20Gestion%20Web.PNG")!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  background-attachment:fixed!important;
+}
+/* Tous les logos reprennent le cadre carré arrondi et le halo vert électrique. */
+.mg-real-logo,.logo{
+  display:block!important;
+  width:66px!important;height:66px!important;
+  min-width:66px!important;max-width:66px!important;
+  min-height:66px!important;max-height:66px!important;
+  flex:0 0 66px!important;
+  aspect-ratio:1/1!important;
+  object-fit:cover!important;
+  padding:0!important;
+  background:#fff!important;
+  border:2px solid #00f58a!important;
+  border-radius:18px!important;
+  box-shadow:0 0 0 3px rgba(0,245,138,.16),0 0 16px rgba(0,245,138,.62),0 0 30px rgba(0,245,138,.28)!important;
+}
+.mg-main-head .mg-real-logo,.mg-sidebar .mg-real-logo{
+  width:66px!important;height:66px!important;max-width:66px!important;flex-basis:66px!important;
+}
+@media(max-width:850px){
+  .mg-real-logo,.logo,.mg-main-head .mg-real-logo,.mg-sidebar .mg-real-logo{
+    width:48px!important;height:48px!important;
+    min-width:48px!important;max-width:48px!important;
+    min-height:48px!important;max-height:48px!important;
+    flex-basis:48px!important;border-radius:15px!important;
+  }
+}
+@media(max-width:680px){body{background-attachment:scroll!important}}
+</style>
 </head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><img class="mg-real-logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-nav-title">Administration</div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><img class="mg-real-logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-admin-actions"><button class="mg-admin-pill" type="button" id="mg-admin-action" onclick="go('admin')">Administration</button><button class="mg-admin-pill" type="button" onclick="view='set';render()">⚙️ Paramètres</button><a class="mg-admin-pill" href="#" id="mg-deconnexion" onclick="event.preventDefault();window.mgClient.auth.signOut().then(function(){try{sessionStorage.removeItem('mg-statut')}catch(e){}location.href='/login'});">Se déconnecter</a></div></header><div class="mg-topbar"><strong>ESPACE DE GESTION</strong><a href="/" aria-label="Retour au site de présentation">← Site de présentation</a></div><div id="app"></div></main></div>
 <script>
 const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});}return true}catch(e){return null}};
