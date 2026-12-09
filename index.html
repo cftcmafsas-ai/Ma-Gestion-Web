@@ -620,6 +620,21 @@ html,body{
 #contact .card,#contact input,#contact textarea{
   border-color:transparent!important;
 }
+/* Navigation transparente au repos ; conserver intégralement le halo fluo sur l'élément sélectionné. */
+.site-nav{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.site-nav a:not(:hover):not(:focus-visible):not(:active):not([aria-current="page"]):not(.active):not(.selected){
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
 /* La navigation garde son apparence habituelle et son halo vert fluo à la sélection. */
 .site-nav a:hover,.site-nav a:focus-visible,.site-nav a:active,
 .site-nav a[aria-current="page"],.site-nav a.active,.site-nav a.selected{
