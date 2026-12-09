@@ -190,6 +190,28 @@ footer{background:#173629!important;color:#c7e4d0!important;border-color:#527f62
 }
 @media(max-width:700px){.brand-mark img{width:42px!important;height:42px!important;max-width:42px!important;max-height:42px!important;border-radius:14px!important}}
 </style>
+
+<style id="mg-home-fullpage-wallpaper">
+/* Fond d’écran unique sur toute la page d’accueil */
+html{min-height:100%;background:#07140e!important}
+body{
+ position:relative!important;
+ isolation:isolate!important;
+ min-height:100vh!important;
+ background:transparent!important;
+}
+body::before{
+ content:""!important;
+ position:fixed!important;
+ inset:0!important;
+ z-index:-1!important;
+ pointer-events:none!important;
+ background-image:url("/Ecran%20Ma%20Gestion%20Web.PNG")!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+ background-size:cover!important;
+}
+</style>
 </head>
 <body>
 <header class="brand-header" id="accueil">
