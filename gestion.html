@@ -700,6 +700,47 @@ body::before{
 }
 @media(max-width:680px){body::before{background-attachment:scroll}}
 </style>
+
+<style id="mg-background-total-transparent">
+/* Fond d’écran visible sur toute la page : toutes les surfaces de l’interface sont totalement transparentes. */
+html,body{min-height:100%!important;background:transparent!important;background-color:transparent!important}
+body{min-height:100vh!important;background:transparent!important;background-color:transparent!important;background-image:none!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("https://raw.githubusercontent.com/cftcmafsas-ai/Ma-Gestion-Web/main/Ecran%20Ma%20Gestion%20Web.PNG") center center/cover no-repeat!important}
+.mg-shell,.mg-sidebar,.mg-main,.mg-main-head,.mg-topbar,#app,
+#app .top,#app .grid,#app .tile,#app button.tile,#app .it,#app .tot,
+#app .bx,#app .ov,#app .mg-chart-card,#app .mg-welcome-visual,
+.mg-folder-tile,.mg-folder-mosaic,.mg-folder-mosaic *,
+.mg-sidebar>.mg-brand,.mg-nav,.mg-side-foot{
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+#app .tile,#app button.tile,#app .it,#app .tot,#app .bx,
+.mg-sidebar,.mg-main-head,.mg-topbar,.mg-main-head>.mg-brand{
+ border-color:transparent!important;
+}
+#app .mg-welcome-visual{border-color:transparent!important}
+#app input,#app select,#app textarea,#app option{
+ background:transparent!important;background-color:transparent!important;color:#fff!important;
+ border:1px solid #fff!important;box-shadow:none!important;
+}
+#app input::placeholder,#app textarea::placeholder{color:rgba(255,255,255,.82)!important}
+body,body *:not(img):not(svg):not(video):not(canvas):not(iframe){
+ text-shadow:none!important;
+}
+#mgNav button,#mgNav button.active,#mgNav button[aria-current="page"],
+#mgNav button:hover,#mgNav button .mg-nav-icon{
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ box-shadow:none!important;border-color:transparent!important;color:#fff!important;
+}
+#app button:not(.g):not(.tile):not(.d),#app button.g,#app button.d,
+.mg-admin-actions .mg-admin-pill,#mg-pastel-theme-toggle,#mg-music-float{
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ color:#fff!important;border:1px solid #fff!important;box-shadow:none!important;
+}
+.mg-real-logo,.logo{background-color:transparent!important;box-shadow:none!important}
+@media(max-width:680px){body::before{background-attachment:scroll!important}}
+</style>
+
 </head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><img class="mg-real-logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-nav-title">Administration</div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><img class="mg-real-logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-admin-actions"><button class="mg-admin-pill" type="button" id="mg-admin-action" onclick="go('admin')">Administration</button><button class="mg-admin-pill" type="button" onclick="view='set';render()">⚙️ Paramètres</button><a class="mg-admin-pill" href="#" id="mg-deconnexion" onclick="event.preventDefault();window.mgClient.auth.signOut().then(function(){try{sessionStorage.removeItem('mg-statut')}catch(e){}location.href='/login'});">Se déconnecter</a></div></header><div class="mg-topbar"><strong>ESPACE DE GESTION</strong><a href="/" aria-label="Retour au site de présentation">← Site de présentation</a></div><div id="app"></div></main></div>
 <script>
 const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});}return true}catch(e){return null}};
