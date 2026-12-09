@@ -563,6 +563,84 @@ html,body,.mg-sidebar,.mg-main,.mg-nav,#app,*{scrollbar-color:#baff59 #18372b!im
  }
 }
 </style>
+
+<style id="mg-background-fullpage-harmonisation">
+:root{color-scheme:dark!important}
+html,body{min-height:100%!important;background:#07170e!important}
+body{
+  min-height:100vh!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  color:#fff!important;
+  background-image:url("https://raw.githubusercontent.com/cftcmafsas-ai/Ma-Gestion-Web/main/Ecran%20Ma%20Gestion%20Web.PNG")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:fixed!important;
+}
+.mg-shell,.mg-sidebar,.mg-main,.mg-main-head,.mg-topbar,.mg-side-foot,
+.mg-brand,.mg-nav,.mg-nav button,.mg-main .mg-admin-pill,
+#app,#app .top,#app .grid,#app .tile,#app button.tile,
+#app .it,#app .tot,#app .bx,#app .ov,#app .acts,
+#app input,#app select,#app textarea,#app .ck,#app .mod,
+#mg-pastel-theme-panel,#mg-music-modal .mg-music-card,
+#mg-pastel-theme-panel button,#mg-music-modal .mg-music-actions a,
+.mg-folder-tile,.mg-folder-mosaic,.mg-folder-mosaic *,
+.mg-nav button.active,.mg-nav button:hover{
+  background-color:transparent!important;
+  background-image:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  box-shadow:none!important;
+}
+.mg-shell{min-height:100vh!important}
+.mg-sidebar{border-right:1px solid rgba(255,255,255,.55)!important}
+.mg-topbar,.mg-side-foot,.mg-brand,.mg-nav-title{border-color:rgba(255,255,255,.55)!important}
+.mg-nav button,.mg-admin-pill,#app button,#app a,
+#app label,#app p,#app span,#app small,#app strong,#app b,
+#app h1,#app h2,#app h3,#app h4,#app li,#app td,#app th,
+.mg-shell,.mg-shell *:not(input):not(textarea):not(select),
+#mg-pastel-theme-panel,#mg-pastel-theme-panel *,
+#mg-music-modal,#mg-music-modal *{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.mg-nav button.active,.mg-nav button:hover,
+.mg-admin-pill,#app button,#app a.b,#app .ck,
+#mg-pastel-theme-panel button,#mg-music-modal .mg-music-actions a{
+  border:1px solid rgba(255,255,255,.8)!important;
+  background:transparent!important;
+}
+#app input,#app select,#app textarea,
+#app input::placeholder,#app textarea::placeholder{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:transparent!important;
+  border:1px solid rgba(255,255,255,.8)!important;
+  box-shadow:none!important;
+}
+#app option{background:#10271b!important;color:#fff!important}
+#app .desc,#app small,.mg-nav-title,.mg-side-foot,.mg-topbar strong,
+.mg-topbar a,#app label,#app .it small,#app .tile small{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.mg-brand-mark,.mg-nav button .mi,.mg-real-logo{box-shadow:none!important}
+#mg-pastel-theme-toggle,#mg-music-float{
+  background:transparent!important;
+  color:#fff!important;
+  border:1px solid #fff!important;
+  box-shadow:none!important;
+}
+#mg-pastel-theme-panel{border:1px solid #fff!important}
+#mg-music-modal .mg-music-backdrop{background:transparent!important}
+@media(max-width:680px){
+  .mg-sidebar{border-bottom:1px solid rgba(255,255,255,.55)!important}
+}
+@media print{body{background:#fff!important;color:#000!important}}
+</style>
+
 </head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><img class="mg-real-logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-nav-title">Administration</div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><img class="mg-real-logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><span>Ma Gestion Web</span></div><div class="mg-admin-actions"><button class="mg-admin-pill" type="button" id="mg-admin-action" onclick="go('admin')">Administration</button><button class="mg-admin-pill" type="button" onclick="view='set';render()">⚙️ Paramètres</button><a class="mg-admin-pill" href="#" id="mg-deconnexion" onclick="event.preventDefault();window.mgClient.auth.signOut().then(function(){try{sessionStorage.removeItem('mg-statut')}catch(e){}location.href='/login'});">Se déconnecter</a></div></header><div class="mg-topbar"><strong>ESPACE DE GESTION</strong><a href="/" aria-label="Retour au site de présentation">← Site de présentation</a></div><div id="app"></div></main></div>
 <script>
 const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});}return true}catch(e){return null}};
