@@ -212,6 +212,33 @@ body::before{
  background-size:cover!important;
 }
 </style>
+
+<style id="mg-home-fullpage-wallpaper">
+/* Fond d'écran demandé pour toute la page d'accueil */
+html{
+  min-height:100%;
+  background-color:#06130d!important;
+  background-image:url("https://raw.githubusercontent.com/cftcmafsas-ai/Ma-Gestion-Web/main/Ecran%20Ma%20Gestion%20Web.PNG")!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:cover!important;
+  background-attachment:fixed!important;
+}
+body{
+  min-height:100vh!important;
+  background:transparent!important;
+}
+.brand-header,.site-nav,.hero,footer{
+  background-color:rgba(4,17,11,.76)!important;
+  background-image:none!important;
+  backdrop-filter:blur(3px);
+}
+.hero:before{display:none!important}
+@media(max-width:700px){
+  html{background-attachment:scroll!important;background-position:center top!important}
+}
+</style>
+
 </head>
 <body>
 <header class="brand-header" id="accueil">
