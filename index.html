@@ -239,6 +239,29 @@ body{
 }
 </style>
 
+
+<style id="mg-cadres-totalement-transparents">
+/* Transparence absolue des cadres : le fond d'écran reste visible sans voile. */
+html,body{background-color:transparent!important}
+.top,.brand-header,.site-nav,.site-nav a,.hero,.card,.band,
+.site-item,.site-item .unavailable,footer,
+#contact .card,#contact input,#contact textarea,
+#pastel-theme-panel,.music-modal-card,.music-popup-intro,
+#pastel-theme-panel button,.music-modal-link{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.brand-header,.site-nav,.site-nav a,.hero,.card,.band,
+.site-item,footer,#contact .card,#contact input,#contact textarea{
+  border-color:transparent!important;
+}
+.hero:before{display:none!important}
+</style>
+
 </head>
 <body>
 <header class="brand-header" id="accueil">
