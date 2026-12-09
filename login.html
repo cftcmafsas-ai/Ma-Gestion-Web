@@ -29,6 +29,15 @@ input{width:100%;padding:13px;font-size:1rem;border:1px solid #286b44;border-rad
 <script>
 (function(){
  const client=supabase.createClient("https://lsvfgknxxbhpsgptfxwt.supabase.co","sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM",{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ let centralSignoutTask=null;
+ async function clearMaGestionSession(){
+  if(!centralSignoutTask)centralSignoutTask=client.auth.signOut({scope:"local"}).catch(error=>console.warn("Déconnexion centrale Ma Gestion Web",error)).finally(()=>{centralSignoutTask=null;});
+  await centralSignoutTask;
+  window.dispatchEvent(new CustomEvent("mu-central-signed-out"));
+ }
+ const centralSignoutChannel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("mu-central-signout-v1"):null;
+ centralSignoutChannel?.addEventListener("message",event=>{if(event.data?.type==="MU_CENTRAL_SIGNOUT")clearMaGestionSession();});
+
  window.addEventListener("message",async event=>{
   if(new URL(event.origin).hostname.replace(/^www\./,"")!=="mon-univers.rodolphetorrestirado.com"||event.source!==window.parent||event.data?.type!=="MU_CENTRAL_SIGNOUT")return;
   try{await client.auth.signOut({scope:"local"});}catch(error){console.warn("Déconnexion centrale Ma Gestion Web",error);}
