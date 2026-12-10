@@ -1559,3 +1559,16 @@ html body .mg-shell > .mg-main > #app input#gs[type="search"]:focus {
   box-shadow: none !important;
 }
 </style>
+
+<style id="mg-disable-music-appearance-popups">
+/* Suppression définitive des commandes et fenêtres Musique / Apparence sur la deuxième page. */
+#mg-pastel-theme-toggle,
+#mg-pastel-theme-panel,
+#mg-music-float,
+#mg-music-modal,
+.mg-theme-toggle,
+.mg-music-toggle,
+.mg-floating-widgets,
+.mg-music-modal,
+.mg-appearance-modal { display:none!important; visibility:hidden!important; pointer-events:none!important; }
+</style>
