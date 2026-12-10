@@ -916,7 +916,8 @@ html body .mg-shell > .mg-sidebar > .mg-nav button:focus-visible .mg-nav-icon{
   50%{box-shadow:0 0 14px rgba(0,255,157,1),0 0 30px rgba(0,255,157,.9),0 0 48px rgba(0,255,157,.48)}
 }
 html body .mg-shell > aside.mg-sidebar > nav#mgNav button.active,
-html body .mg-shell > aside.mg-sidebar > nav#mgNav button[aria-current="page"]{
+html body .mg-shell > aside.mg-sidebar > nav#mgNav button[aria-current="page"],
+html body .mg-shell > aside.mg-sidebar > nav#mgNav button:hover{
   background:#00e88a!important;
   background-color:#00e88a!important;
   background-image:linear-gradient(110deg,#00ff9d 0%,#00dca0 55%,#00cfa8 100%)!important;
@@ -927,7 +928,8 @@ html body .mg-shell > aside.mg-sidebar > nav#mgNav button[aria-current="page"]{
   animation:mg-sidebar-selected-neon-final-pulse 2.8s ease-in-out infinite!important;
 }
 html body .mg-shell > aside.mg-sidebar > nav#mgNav button.active .mg-nav-icon,
-html body .mg-shell > aside.mg-sidebar > nav#mgNav button[aria-current="page"] .mg-nav-icon{
+html body .mg-shell > aside.mg-sidebar > nav#mgNav button[aria-current="page"] .mg-nav-icon,
+html body .mg-shell > aside.mg-sidebar > nav#mgNav button:hover .mg-nav-icon{
   background:rgba(3,19,14,.12)!important;
   color:#03130e!important;
 }
@@ -936,9 +938,7 @@ html body .mg-shell > aside.mg-sidebar > nav#mgNav button[aria-current="page"] .
   html body .mg-shell > aside.mg-sidebar > nav#mgNav button[aria-current="page"]{animation:none!important}
 }
 
-/* Au chargement et au simple survol/focus, les rubriques restent neutres.
-   Seules les classes active/aria-current ajoutées par go() déclenchent le vert. */
-html body .mg-shell > aside.mg-sidebar > nav#mgNav button:not(.active):not([aria-current="page"]):hover,
+/* Au chargement, les rubriques restent neutres. Le survol et la sélection déclenchent le même vert lumineux. */
 html body .mg-shell > aside.mg-sidebar > nav#mgNav button:not(.active):not([aria-current="page"]):focus,
 html body .mg-shell > aside.mg-sidebar > nav#mgNav button:not(.active):not([aria-current="page"]):focus-visible{
   background:transparent!important;
@@ -951,7 +951,6 @@ html body .mg-shell > aside.mg-sidebar > nav#mgNav button:not(.active):not([aria
   animation:none!important;
   outline:none!important;
 }
-html body .mg-shell > aside.mg-sidebar > nav#mgNav button:not(.active):not([aria-current="page"]):hover .mg-nav-icon,
 html body .mg-shell > aside.mg-sidebar > nav#mgNav button:not(.active):not([aria-current="page"]):focus .mg-nav-icon,
 html body .mg-shell > aside.mg-sidebar > nav#mgNav button:not(.active):not([aria-current="page"]):focus-visible .mg-nav-icon{
   background:transparent!important;
