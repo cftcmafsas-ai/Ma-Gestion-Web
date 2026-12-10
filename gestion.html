@@ -1374,3 +1374,12 @@ window.MGReady.then(function(){
 /* L'illustration de bienvenue reste visible, seul son encadrement disparaît. */
 #app .mg-welcome-visual {border:0!important;outline:0!important}
 </style>
+<style id="mg-overview-search-and-kpis-transparent">
+/* Vue d’ensemble : seuls les fonds du champ de recherche et des trois indicateurs deviennent transparents. */
+html body .mg-shell > .mg-main > #app #gs,
+html body .mg-shell > .mg-main > #app #gh > .grid > .tile {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+</style>
