@@ -1050,7 +1050,51 @@ function docbar(id,i){return `<div class="top no"><button class="g" onclick="${i
 const docName=()=>(document.querySelector("#doc h1,#doc b")||{}).textContent||"document";
 function docSave(){
  const e=document.getElementById("doc");if(!e)return;
- const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Document</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 18px;color:#243b50}table{border-collapse:collapse;max-width:100%}td,th{padding:7px;border:1px solid #d5e0e8}img{max-width:100%;height:auto}@media print{body{margin:0}}</style></head><body>'+e.innerHTML+'<script src="/assets/central-notice.js" defer><\/script>
+ const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Document</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:900px;margin:32px auto;padding:0 18px;color:#243b50}table{border-collapse:collapse;max-width:100%}td,th{padding:7px;border:1px solid #d5e0e8}img{max-width:100%;height:auto}@media print{body{margin:0}}</style><style id="mg-sidebar-home-navigation-style">
+/* Navigation latérale : reprendre l'accent vert électrique et le halo de la navigation de la page d'accueil. */
+@keyframes mg-sidebar-active-halo{
+  0%,100%{box-shadow:0 0 10px #00ff9d,0 0 26px rgba(0,255,157,.72),0 0 42px rgba(0,255,157,.32)}
+  50%{box-shadow:0 0 13px #00ff9d,0 0 32px rgba(0,255,157,.9),0 0 50px rgba(0,255,157,.46)}
+}
+html body .mg-shell > .mg-sidebar > .mg-nav button{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  color:#eafff5!important;
+  border:1px solid transparent!important;
+  border-radius:999px!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+html body .mg-shell > .mg-sidebar > .mg-nav button.active,
+html body .mg-shell > .mg-sidebar > .mg-nav button[aria-current="page"],
+html body .mg-shell > .mg-sidebar > .mg-nav button:hover,
+html body .mg-shell > .mg-sidebar > .mg-nav button:focus-visible{
+  background:linear-gradient(110deg,#00ff9d,#00cfa8)!important;
+  background-color:#00d978!important;
+  background-image:linear-gradient(110deg,#00ff9d,#00cfa8)!important;
+  color:#03130e!important;
+  border-color:#caffea!important;
+  box-shadow:0 0 10px #00ff9d,0 0 26px rgba(0,255,157,.72),0 0 42px rgba(0,255,157,.32)!important;
+  text-shadow:0 0 8px rgba(255,255,255,.55)!important;
+  animation:mg-sidebar-active-halo 2.8s ease-in-out infinite;
+}
+html body .mg-shell > .mg-sidebar > .mg-nav button.active .mg-nav-icon,
+html body .mg-shell > .mg-sidebar > .mg-nav button[aria-current="page"] .mg-nav-icon,
+html body .mg-shell > .mg-sidebar > .mg-nav button:hover .mg-nav-icon,
+html body .mg-shell > .mg-sidebar > .mg-nav button:focus-visible .mg-nav-icon{
+  color:#03130e!important;
+  background:transparent!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html body .mg-shell > .mg-sidebar > .mg-nav button.active,
+  html body .mg-shell > .mg-sidebar > .mg-nav button[aria-current="page"],
+  html body .mg-shell > .mg-sidebar > .mg-nav button:hover,
+  html body .mg-shell > .mg-sidebar > .mg-nav button:focus-visible{animation:none}
+}
+</style>
+</head><body>'+e.innerHTML+'<script src="/assets/central-notice.js" defer><\/script>
 <script src="assets/central-mail.js?v=1" defer><\/script>
 <script src="/assistant-mon-univers.js?v=1" defer><\/script>
 <script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261206-13" defer><\/script>
