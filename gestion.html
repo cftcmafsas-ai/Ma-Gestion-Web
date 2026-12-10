@@ -908,7 +908,35 @@ html body .mg-shell > .mg-sidebar > .mg-nav button:focus-visible .mg-nav-icon{
   html body .mg-shell > .mg-sidebar > .mg-nav button:focus-visible{animation:none}
 }
 </style>
-</head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><img class="mg-real-logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><span>VOTRE CENTRE DE PILOTAGE</span></div><div class="mg-nav-title">Administration</div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><span>Ma Gestion Web</span></div><div class="mg-admin-actions"><button class="mg-admin-pill" type="button" id="mg-admin-action" onclick="go('admin')">Administration</button><button class="mg-admin-pill" type="button" onclick="view='set';render()">⚙️ Paramètres</button><a class="mg-admin-pill" href="#" id="mg-deconnexion" onclick="event.preventDefault();window.mgClient.auth.signOut().then(function(){try{sessionStorage.removeItem('mg-statut')}catch(e){}location.href='/login'});">Se déconnecter</a></div></header><div id="app"></div></main></div>
+
+<style id="mg-sidebar-selected-neon-final">
+/* Priorité supérieure aux anciennes règles bleues : l’élément sélectionné reprend le vert lumineux de l’accueil. */
+@keyframes mg-sidebar-selected-neon-final-pulse{
+  0%,100%{box-shadow:0 0 9px rgba(0,255,157,.9),0 0 22px rgba(0,255,157,.72),0 0 38px rgba(0,255,157,.34)}
+  50%{box-shadow:0 0 14px rgba(0,255,157,1),0 0 30px rgba(0,255,157,.9),0 0 48px rgba(0,255,157,.48)}
+}
+html body .mg-shell > aside.mg-sidebar > nav#mgNav button.active,
+html body .mg-shell > aside.mg-sidebar > nav#mgNav button[aria-current="page"]{
+  background:#00e88a!important;
+  background-color:#00e88a!important;
+  background-image:linear-gradient(110deg,#00ff9d 0%,#00dca0 55%,#00cfa8 100%)!important;
+  color:#03130e!important;
+  border:1px solid #caffea!important;
+  box-shadow:0 0 9px rgba(0,255,157,.9),0 0 22px rgba(0,255,157,.72),0 0 38px rgba(0,255,157,.34)!important;
+  text-shadow:0 0 8px rgba(255,255,255,.55)!important;
+  animation:mg-sidebar-selected-neon-final-pulse 2.8s ease-in-out infinite!important;
+}
+html body .mg-shell > aside.mg-sidebar > nav#mgNav button.active .mg-nav-icon,
+html body .mg-shell > aside.mg-sidebar > nav#mgNav button[aria-current="page"] .mg-nav-icon{
+  background:rgba(3,19,14,.12)!important;
+  color:#03130e!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html body .mg-shell > aside.mg-sidebar > nav#mgNav button.active,
+  html body .mg-shell > aside.mg-sidebar > nav#mgNav button[aria-current="page"]{animation:none!important}
+}
+</style>
+</head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><img class="mg-real-logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><span>CENTRE DE PILOTAGE</span></div><div class="mg-nav-title">Administration</div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><span>Ma Gestion Web</span></div><div class="mg-admin-actions"><button class="mg-admin-pill" type="button" id="mg-admin-action" onclick="go('admin')">Administration</button><button class="mg-admin-pill" type="button" onclick="view='set';render()">⚙️ Paramètres</button><a class="mg-admin-pill" href="#" id="mg-deconnexion" onclick="event.preventDefault();window.mgClient.auth.signOut().then(function(){try{sessionStorage.removeItem('mg-statut')}catch(e){}location.href='/login'});">Se déconnecter</a></div></header><div id="app"></div></main></div>
 <script>
 const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});}return true}catch(e){return null}};
 const D="date",N="number",P="img";
