@@ -327,14 +327,17 @@ footer{font-size:14px!important}
 </style>
 
 <style id="mg-nav-sticky-final">
-/* La barre Accueil / Ma Gestion Web / Outils / Contact reste en haut pendant le défilement. */
-.site-nav{
-  position:-webkit-sticky!important;
-  position:sticky!important;
+/* Fixer la navigation uniquement lorsqu'elle atteint le haut de l'écran. */
+.site-nav.mg-nav-fixed{
+  position:fixed!important;
   top:0!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
   z-index:10050!important;
-  align-self:stretch!important;
 }
+.mg-nav-placeholder{display:none;height:0}
+.mg-nav-placeholder.is-visible{display:block}
 </style>
 </head>
 <body>
@@ -702,5 +705,37 @@ html,body{
 }
 </style>
 
+<script id="mg-nav-fixed-behavior">
+(function(){
+  "use strict";
+  function init(){
+    var nav=document.querySelector(".site-nav");
+    if(!nav || nav.dataset.fixedBehaviorReady==="1") return;
+    nav.dataset.fixedBehaviorReady="1";
+    var spacer=document.createElement("div");
+    spacer.className="mg-nav-placeholder";
+    nav.insertAdjacentElement("afterend",spacer);
+    var threshold=0;
+    function measure(){
+      nav.classList.remove("mg-nav-fixed");
+      spacer.classList.remove("is-visible");
+      spacer.style.height="0px";
+      threshold=nav.getBoundingClientRect().top+window.scrollY;
+      update();
+    }
+    function update(){
+      var fixed=window.scrollY>=threshold;
+      nav.classList.toggle("mg-nav-fixed",fixed);
+      spacer.classList.toggle("is-visible",fixed);
+      spacer.style.height=fixed?nav.offsetHeight+"px":"0px";
+    }
+    window.addEventListener("scroll",update,{passive:true});
+    window.addEventListener("resize",measure);
+    measure();
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init);
+  else init();
+})();
+</script>
 </body>
 </html>
