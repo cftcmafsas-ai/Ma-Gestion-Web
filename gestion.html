@@ -985,6 +985,36 @@ html body .mg-shell > aside.mg-sidebar > nav#mgNav button:not(.active):not([aria
  #app h3{font-size:1.14rem!important}
 }
 </style>
+
+<style id="mg-typography-home-match">
+/* Typographie de l'espace de travail harmonisée sur la page d'accueil. */
+html body,
+html body #app,
+html body #app :not(h1):not(h2):not(h3):not(.mg-brand-mark){
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+}
+html body{font-size:17px!important;line-height:1.65!important}
+html body h1,html body h2,html body h3,
+html body #app h2,html body #app h3{
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-weight:600!important;
+  line-height:1.2!important;
+}
+html body h1{font-size:2.1rem!important}
+html body h2{font-size:1.6rem!important}
+html body h3{font-size:1.25rem!important}
+html body #app h1{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  font-size:clamp(1.15rem,4vw,3rem)!important;
+  line-height:1.08!important;
+  font-weight:850!important;
+  letter-spacing:.01em!important;
+}
+html body button,html body input,html body select,html body textarea{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+}
+</style>
+
 </head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><img class="mg-real-logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><span>CENTRE DE PILOTAGE</span></div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><span>Ma Gestion Web</span></div></header><div id="app"></div></main></div>
 <script>
 const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});}return true}catch(e){return null}};
