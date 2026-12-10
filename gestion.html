@@ -1281,3 +1281,61 @@ window.MGReady.then(function(){
     .catch(function(error){console.error("Personnalisation des dossiers Ma Gestion Web",error);});
 }).catch(function(error){console.error("Initialisation des dossiers Ma Gestion Web",error);});
 </script></body></html>\n<style id="mg-main-head-transparent">\n/* Conserver le cadre supérieur et ses commandes, sans aucun fond opaque. */\n.mg-main-head,.mg-main-head::before,.mg-main-head::after,.mg-main-head .mg-brand,.mg-main-head .mg-brand::before,.mg-main-head .mg-brand::after,.mg-main-head .mg-admin-actions,.mg-main-head .mg-admin-pill,.mg-main-head button,.mg-main-head a{background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}\n.mg-main-head{border-color:transparent!important}\n</style>\n
+<style id="mg-all-workspace-frames-transparent">
+/* Deuxième page : transparence de tous les cadres de la colonne et de la zone centrale.
+   Les textes, icônes, logos, commandes, contenus et comportements restent inchangés. */
+.mg-sidebar,
+.mg-sidebar > .mg-brand,
+.mg-sidebar .mg-nav,
+.mg-sidebar .mg-side-foot,
+.mg-nav button,
+.mg-nav button.active,
+.mg-nav button:hover,
+.mg-nav button .mg-nav-icon,
+.mg-main,
+.mg-main-head,
+.mg-main-head > .mg-brand,
+.mg-main-head .mg-admin-actions,
+#app .top,
+#app .grid,
+#app .tile,
+#app button.tile,
+#app .it,
+#app .tot,
+#app .box,
+#app .card,
+#app .bx,
+#app .mg-chart-card,
+#app .mg-welcome-visual,
+#app .mod,
+#app .ck,
+#app a.b,
+.mg-site-links a,
+#mg-essai,
+#mg-pastel-theme-panel,
+#mg-pastel-theme-panel .mg-pt-grid button,
+#mg-pastel-theme-panel .mg-pt-original,
+#mg-music-modal .mg-music-card,
+#mg-music-modal .mg-music-head,
+#mg-music-modal .mg-music-intro,
+#mg-music-modal .mg-music-actions a {
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+/* Les états actifs gardent leur texte et leur icône, sans plaque colorée. */
+#mgNav button.active,
+#mgNav button[aria-current="page"],
+.mg-nav button.active,
+.mg-nav button[aria-current="page"] {
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+/* L'illustration de bienvenue reste visible, seul son encadrement disparaît. */
+#app .mg-welcome-visual {border:0!important;outline:0!important}
+</style>
