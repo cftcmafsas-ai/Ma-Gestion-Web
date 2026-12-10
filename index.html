@@ -444,51 +444,12 @@ footer{font-size:14px!important}
     try{localStorage.removeItem(key);}catch(e){}
     apply("mg-electric",false);
   }
-  var panel=document.createElement("aside");
-  panel.id="pastel-theme-panel";
-  panel.hidden=true;
-  panel.setAttribute("aria-label","Choisir une gamme de verts électriques");
-  var close=document.createElement("button");
-  close.id="pastel-theme-close";close.type="button";close.textContent="×";
-  close.setAttribute("aria-label","Fermer le panneau des couleurs");
-  close.addEventListener("click",function(){panel.hidden=true;});
-  var title=document.createElement("p");title.className="pt-title";title.textContent="Choisissez votre vert électrique";
-  var grid=document.createElement("div");grid.className="pt-colors";
-  palettes.forEach(function(p){
-    var b=document.createElement("button");b.type="button";b.dataset.theme=p.id;
-    var dot=document.createElement("i");dot.style.background=p.accent;
-    var label=document.createElement("span");label.textContent=p.name;
-    b.appendChild(dot);b.appendChild(label);
-    b.addEventListener("click",function(){apply(p.id,true);});
-    grid.appendChild(b);
-  });
-  var resetButton=document.createElement("button");
-  resetButton.id="pastel-theme-reset";resetButton.type="button";resetButton.textContent="Vert électrique d’origine";
-  resetButton.addEventListener("click",reset);
-  panel.appendChild(close);panel.appendChild(title);panel.appendChild(grid);
-  var toggle=document.createElement("button");toggle.id="pastel-theme-toggle";toggle.type="button";toggle.textContent="🎨";toggle.setAttribute("aria-label","Choisir une ambiance de couleur");toggle.title="Couleurs";
-  toggle.setAttribute("aria-expanded","false");
-  toggle.addEventListener("click",function(){panel.hidden=!panel.hidden;toggle.setAttribute("aria-expanded",String(!panel.hidden));});
-  document.body.appendChild(panel);document.body.appendChild(toggle);
   var saved=palettes.some(function(p){return p.id===current;})?current:"mg-electric";
   apply(saved,false);
 })();
 </script>
 
-<script>
-(function(){
-"use strict";
-var url="https://mon-espace-musique.rodolphetorrestirado.com/";
-var open=document.createElement("button");open.type="button";open.className="music-float";open.textContent="♫";open.setAttribute("aria-label","Ouvrir Mon Espace Musique");open.setAttribute("aria-haspopup","dialog");open.setAttribute("aria-expanded","false");
-var modal=document.createElement("div");modal.className="music-modal";modal.hidden=true;modal.setAttribute("role","dialog");modal.setAttribute("aria-modal","true");modal.setAttribute("aria-label","Mon Espace Musique");
-modal.innerHTML='<button class="music-backdrop" type="button" aria-label="Fermer la fenêtre musicale"></button><section class="music-modal-card"><header class="music-modal-head"><h2>♫ Mon Espace Musique</h2><button class="music-close" type="button" aria-label="Fermer">×</button></header><p class="music-modal-subtitle">Écoutez et découvrez ma musique</p><div class="music-popup-intro"><div class="music-record" aria-hidden="true"><span>♫</span></div><p>Rodolphe Torres Tirado<br><small>Mes créations musicales</small></p></div><div class="music-modal-slogan">Retrouvez mon univers musical</div><div class="music-modal-footer"><a class="music-modal-link" href="'+url+'" target="_blank" rel="noopener noreferrer">Accéder à ma playlist ↗</a></div></section>';
-document.body.appendChild(open);document.body.appendChild(modal);
-function show(){modal.hidden=false;document.body.classList.add("music-modal-open");open.setAttribute("aria-expanded","true");modal.querySelector(".music-close").focus();}
-function hide(){modal.hidden=true;document.body.classList.remove("music-modal-open");open.setAttribute("aria-expanded","false");open.focus();}
-open.addEventListener("click",show);modal.querySelectorAll(".music-backdrop,.music-close").forEach(function(b){b.addEventListener("click",hide);});
-document.addEventListener("keydown",function(e){if(!modal.hidden&&e.key==="Escape")hide();});
-})();
-</script>
+
 
 
 <style id="mg-no-blue-electric-finish">
