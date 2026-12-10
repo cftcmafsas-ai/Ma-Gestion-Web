@@ -957,7 +957,35 @@ html body .mg-shell > aside.mg-sidebar > nav#mgNav button:not(.active):not([aria
   color:#eafff5!important;
 }
 </style>
-</head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><img class="mg-real-logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><span>CENTRE DE PILOTAGE</span></div><div class="mg-nav-title">Administration</div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><span>Ma Gestion Web</span></div></header><div id="app"></div></main></div>
+<style id="mg-typography-harmony-workspace">
+/* Harmonisation typographique de l'espace de pilotage, sans toucher aux couleurs ni aux interactions. */
+.mg-main-head .mg-brand>span{font-size:26px!important;line-height:1.15!important}
+.mg-sidebar>.mg-brand>span{font-size:21px!important;line-height:1.2!important}
+.mg-sidebar>.mg-nav-title{display:none!important}
+#mgNav button,#mgNav button .mg-nav-label{font-size:21px!important;line-height:1.25!important}
+#mgNav button{min-height:48px!important;padding:9px 10px!important;gap:8px!important}
+#mgNav button .mg-nav-icon{font-size:17px!important}
+.mg-side-foot{font-size:13px!important;line-height:1.5!important}
+#app{font-size:15.5px!important}
+#app p,#app li,#app label,#app input,#app select,#app textarea,#app button:not(.tile){font-size:15.5px}
+#app h1{font-size:clamp(1.8rem,3vw,2.25rem)!important;line-height:1.2!important}
+#app h2{font-size:1.75rem!important;line-height:1.25!important}
+#app h3{font-size:1.35rem!important;line-height:1.3!important}
+#app .desc,#app small{font-size:13.5px!important;line-height:1.45!important}
+@media(max-width:680px){
+ .mg-main-head .mg-brand>span{font-size:22px!important}
+ .mg-sidebar>.mg-brand>span{font-size:17px!important}
+ #mgNav button,#mgNav button .mg-nav-label{font-size:16px!important}
+ #mgNav button{min-height:42px!important;padding:7px 9px!important}
+ #mgNav button .mg-nav-icon{font-size:15px!important}
+ #app{font-size:15px!important}
+ #app p,#app li,#app label,#app input,#app select,#app textarea,#app button:not(.tile){font-size:15px}
+ #app h1{font-size:1.75rem!important}
+ #app h2{font-size:1.5rem!important}
+ #app h3{font-size:1.2rem!important}
+}
+</style>
+</head><body><div class="mg-shell"><aside class="mg-sidebar"><div class="mg-brand"><img class="mg-real-logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado"><span>CENTRE DE PILOTAGE</span></div><nav class="mg-nav" id="mgNav"></nav><div class="mg-side-foot">Votre espace professionnel<br>Accessible sur tous vos écrans</div></aside><main class="mg-main"><header class="mg-main-head"><div class="mg-brand"><span>Ma Gestion Web</span></div></header><div id="app"></div></main></div>
 <script>
 const S=(k,v)=>{try{window.MGCentralState=window.MGCentralState||Object.create(null);window.MGCentralPrefs=window.MGCentralPrefs||Object.create(null);if(v===undefined){return k.slice(0,2)==="d:"?window.MGCentralState[k]:window.MGCentralPrefs[k]}if(k.slice(0,2)==="d:"){window.MGCentralState[k]=v;if(window.MGSync&&window.MGUserId)push(k.slice(2));}else{window.MGCentralPrefs[k]=v;if(window.MGSync&&window.MGUserId)window.MGSync.savePreference(k,v).catch(e=>{console.error("Préférence non synchronisée",k,e);uiMsg("La préférence "+k+" n’a pas pu être sauvegardée dans Mon Univers.");});}return true}catch(e){return null}};
 const D="date",N="number",P="img";
