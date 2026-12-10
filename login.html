@@ -1,86 +1,99 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accès centralisé — Ma Gestion Web</title>
-<style>
-:root{color-scheme:dark;--green:#00f58a;--text:#edfff4}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;font-family:system-ui,Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 50% 0%,#00ff8825,transparent 45%),linear-gradient(145deg,#041009,#071b11 60%,#06130d)}
-main{width:min(100%,480px);padding:32px 26px;text-align:center;border:1px solid #287449;border-radius:26px;background:linear-gradient(145deg,#123321,#091c12);box-shadow:0 24px 70px #0009,0 0 36px #00ff8818}
-.logo{display:block;width:150px;height:150px;max-width:50vw;object-fit:contain;padding:3px;margin:0 auto 16px;background:#fff;border:1px solid var(--green);border-radius:16px;box-shadow:0 7px 22px #00f58a4d}
-h1{font-size:1.55rem;margin:10px 0}
-p{color:#b8d9c4;line-height:1.55}
-a{display:inline-block;margin-top:16px;padding:12px 22px;border-radius:999px;background:linear-gradient(120deg,#00f58a,#00a85d);color:#032012;font-weight:750;text-decoration:none}
-#message{min-height:1.5em}
-</style>
-</head>
-<body>
-<main>
-<img class="logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Rodolphe Torres Tirado">
-<h1>Ma Gestion Web</h1>
-<p id="message" role="status" aria-live="polite">Ouverture de votre espace via Mon Univers…</p>
-<a href="https://mon-univers.rodolphetorrestirado.com/">Accéder à Mon Univers</a>
-</main>
+<html lang="fr"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion — Ma Gestion Web</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style>
+:root{color-scheme:dark;--couleur:#00f58a;--fond:#06130d;--carte:#0d281a;--texte:#edfff4;--bord:#1b5b39}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,Arial,sans-serif;color:var(--texte);background:radial-gradient(ellipse at 50% 0%,#00ff8825,transparent 45%),linear-gradient(145deg,#041009,#071b11 60%,#06130d)}
+.carte{width:100%;max-width:420px;text-align:center;background:linear-gradient(145deg,#123321,#091c12);border:1px solid #287449;border-radius:26px;padding:28px 24px;box-shadow:0 24px 70px #0009,0 0 36px #00ff8818}
+.logo{width:min(150px,50%);height:auto}h1{font-size:1.55rem;margin:14px 0 8px}p{color:#a4cbb3;font-size:.92rem;line-height:1.5}
+label{display:block;text-align:left;margin:14px 0 5px;color:#c6ead2;font-weight:600;font-size:.95rem}
+input{width:100%;padding:13px;font-size:1rem;border:1px solid #286b44;border-radius:12px;background:#06180e;color:#edfff4}
+.principal{width:100%;margin-top:20px;padding:13px;background:linear-gradient(120deg,#00f58a,#00a85d);color:#032012;font-weight:750;border:1px solid #7bffc0;border-radius:999px;cursor:pointer}
+.principal:disabled{opacity:.6;cursor:wait}.lien{background:none;border:0;padding:0;margin-top:14px;color:#75ffb5;text-decoration:underline;font:inherit;cursor:pointer}
+.message{min-height:1.3em;margin:14px 0 0}.retour{display:inline-block;margin-top:18px;color:#75ffb5}
+</style><style id="mg-unified-logo-frame">
+/* Cadre carré arrondi vert électrique, identique aux autres espaces */
+.logo{
+ display:block!important;width:150px!important;height:150px!important;max-width:50vw!important;
+ object-fit:contain!important;padding:3px!important;background:#fff!important;
+ border:1px solid #00f58a!important;border-radius:16px!important;
+ box-shadow:0 7px 22px rgba(0,245,138,.30),0 0 0 3px rgba(0,245,138,.10)!important;
+ margin:0 auto!important;
+}
+</style>
+</head><body><main class="carte">
+<img class="logo" src="/Logo%20Rodolphe%20arrondi.JPG" alt="Logo Ma Gestion Web">
+<h1>Ma Gestion Web</h1>
+<p>Connectez-vous avec votre compte Mon Univers. La création de compte et la gestion des autorisations se font depuis Mon Univers.</p>
+<form id="form-connexion">
+<label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" required>
+<label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required>
+<button class="principal" type="submit">Se connecter</button>
+</form>
+<button class="lien" type="button" id="oubli">Mot de passe oublié ?</button>
+<p class="message" id="message" role="status" aria-live="polite"></p>
+<a class="retour" href="https://mon-univers.rodolphetorrestirado.com/">Créer ou gérer mon compte dans Mon Univers</a>
+</main>
 <script>
 (function(){
- const centralUrl="https://mon-univers.rodolphetorrestirado.com/";
  const client=supabase.createClient("https://lsvfgknxxbhpsgptfxwt.supabase.co","sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM",{auth:{storage:window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- const message=document.getElementById("message");
  let centralSignoutTask=null;
  async function clearMaGestionSession(){
   if(!centralSignoutTask)centralSignoutTask=client.auth.signOut({scope:"local"}).catch(error=>console.warn("Déconnexion centrale Ma Gestion Web",error)).finally(()=>{centralSignoutTask=null;});
   await centralSignoutTask;
   window.dispatchEvent(new CustomEvent("mu-central-signed-out"));
  }
- const channel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("mu-central-signout-v1"):null;
- channel?.addEventListener("message",event=>{if(event.data?.type==="MU_CENTRAL_SIGNOUT")clearMaGestionSession();});
+ const centralSignoutChannel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("mu-central-signout-v1"):null;
+ centralSignoutChannel?.addEventListener("message",event=>{if(event.data?.type==="MU_CENTRAL_SIGNOUT")clearMaGestionSession();});
+
  window.addEventListener("message",event=>{
   let host="";try{host=new URL(event.origin).hostname.replace(/^www\./,"")}catch{return;}
   if(host!=="mon-univers.rodolphetorrestirado.com"||event.source!==window.parent||event.data?.type!=="MU_CENTRAL_SIGNOUT")return;
-  channel?.postMessage({type:"MU_CENTRAL_SIGNOUT"});
+  centralSignoutChannel?.postMessage({type:"MU_CENTRAL_SIGNOUT"});
   clearMaGestionSession();
  });
+ const $=id=>document.getElementById(id), form=$("form-connexion"), msg=$("message");
+ const espace="/gestion";
+ function dire(t,ok=false){msg.textContent=t;msg.style.color=ok?"#83ffb4":"#ff9eaa";}
+ function busy(v){form.querySelector("button[type=submit]").disabled=v;}
+ function traduire(e){const m=e?.message||"";if(/Invalid login/i.test(m))return "Adresse e-mail ou mot de passe incorrect.";if(/Email not confirmed/i.test(m))return "Confirmez d’abord votre adresse e-mail depuis Mon Univers.";if(/rate limit|security purposes/i.test(m))return "Trop de tentatives. Patientez une minute puis réessayez.";return "Connexion impossible : "+m;}
+ form.addEventListener("submit",async e=>{e.preventDefault();busy(true);dire("Connexion sécurisée…",true);try{const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)throw error;if(!data.session)throw new Error("Aucune session n’a été créée.");location.href=espace;}catch(error){dire(traduire(error));busy(false);}});
+ $("oubli").addEventListener("click",()=>{location.href="https://mon-univers.rodolphetorrestirado.com/";});
  async function requestCentralAppSession(){
-  if(window.parent===window)return null;
-  let parentOrigin="";try{parentOrigin=new URL(document.referrer).origin;}catch{}
-  if(parentOrigin!=="https://mon-univers.rodolphetorrestirado.com")return null;
-  const nonce=crypto.randomUUID();
-  return await new Promise(resolve=>{
-   let settled=false;
-   const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);window.removeEventListener("message",listener);resolve(value);};
-   const listener=event=>{
-    if(event.source!==window.parent||event.origin!==parentOrigin)return;
-    const data=event.data||{};if(data.nonce!==nonce)return;
-    if(data.type==="MU_CENTRAL_APP_SESSION_RESPONSE"&&data.app==="ma-gestion-web"&&data.token_hash&&data.otp_type==="magiclink")finish(data.token_hash);
-    else if(data.type==="MU_CENTRAL_APP_SESSION_ERROR")finish(null);
-   };
-   window.addEventListener("message",listener);
-   const timer=setTimeout(()=>finish(null),7000);
-   window.parent.postMessage({type:"MU_CENTRAL_APP_SESSION_REQUEST",nonce,app:"ma-gestion-web"},parentOrigin);
-  });
- }
+ if(window.parent===window)return null;
+ let parentOrigin='';try{parentOrigin=new URL(document.referrer).origin;}catch{}
+ if(!['https://mon-univers.rodolphetorrestirado.com','https://www.mon-univers.rodolphetorrestirado.com'].includes(parentOrigin))return null;
+ const nonce=crypto.randomUUID();
+ return await new Promise(resolve=>{
+  let settled=false;
+  const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);window.removeEventListener('message',listener);resolve(value);};
+  const listener=event=>{
+   if(event.source!==window.parent||event.origin!==parentOrigin)return;
+   const data=event.data||{};if(data.nonce!==nonce)return;
+   if(data.type==='MU_CENTRAL_APP_SESSION_RESPONSE'&&data.app==='ma-gestion-web'&&data.token_hash&&data.otp_type==='magiclink')finish(data.token_hash);
+   else if(data.type==='MU_CENTRAL_APP_SESSION_ERROR')finish(null);
+  };
+  window.addEventListener('message',listener);
+  const timer=setTimeout(()=>finish(null),7000);
+  window.parent.postMessage({type:'MU_CENTRAL_APP_SESSION_REQUEST',nonce,app:'ma-gestion-web'},parentOrigin);
+ });
+}
  (async()=>{
   const handoff=new URLSearchParams(location.hash.slice(1));
-  let tokenHash=handoff.get("token_hash"),type=handoff.get("type");
-  if(!(tokenHash&&type==="magiclink")){tokenHash=await requestCentralAppSession();type=tokenHash?"magiclink":null;}
-  if(tokenHash&&type==="magiclink"){
+  let tokenHash=handoff.get("token_hash"),handoffType=handoff.get("type");
+  if(!(tokenHash&&handoffType==="magiclink")){tokenHash=await requestCentralAppSession();handoffType=tokenHash?"magiclink":null;}
+  if(tokenHash&&handoffType==="magiclink"){
    history.replaceState(null,"",location.pathname+location.search);
-   message.textContent="Connexion sécurisée depuis Mon Univers…";
-   try{const {error}=await client.auth.verifyOtp({token_hash:tokenHash,type:"magiclink"});if(error)throw error;location.replace("/gestion");}
-   catch(error){console.error("Transfert de session Mon Univers impossible:",error);message.textContent="La connexion centrale n’a pas abouti. Retournez dans Mon Univers puis ouvrez Ma Gestion Web à nouveau.";}
-   return;
+   busy(true);dire("Connexion automatique depuis Mon Univers…",true);
+   try{const {error}=await client.auth.verifyOtp({token_hash:tokenHash,type:"magiclink"});if(error)throw error;location.replace(espace);}
+   catch(error){dire(traduire(error));busy(false);}
+  }else{
+   client.auth.getSession().then(({data,error})=>{if(!error&&data.session)location.href=espace;});
   }
-  const {data,error}=await client.auth.getSession();
-  if(!error&&data.session){location.replace("/gestion");return;}
-  if(window.parent===window){location.replace(centralUrl);return;}
-  message.textContent="Connexion Mon Univers requise. Ouvrez Mon Univers pour accéder à Ma Gestion Web.";
  })();
 })();
-</script>
-<script src="/assets/central-notice.js" defer></script>
+</script><script src="/assets/central-notice.js" defer></script>
 <script src="https://mon-univers.rodolphetorrestirado.com/ai-panel.js?v=20261205-1" defer></script>
-</body>
-</html>
+<script type="module" src="assets/i18n.js"></script></body></html>
