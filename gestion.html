@@ -75,8 +75,42 @@
   }
  };
  
+async function receiveCentralSession(){
+  const handoff=new URLSearchParams(location.hash.slice(1));
+  let tokenHash=handoff.get("token_hash");
+  if(tokenHash&&handoff.get("type")==="magiclink"){
+   history.replaceState(null,"",location.pathname+location.search);
+   const verified=await c.auth.verifyOtp({token_hash:tokenHash,type:"magiclink"});
+   if(verified.error)throw verified.error;
+   return verified.data.session;
+  }
+  if(window.parent===window)return null;
+  let parentOrigin="";
+  try{parentOrigin=new URL(document.referrer).origin;}catch{return null;}
+  if(parentOrigin!=="https://mon-univers.rodolphetorrestirado.com")return null;
+  const nonce=crypto.randomUUID();
+  const result=await new Promise(resolve=>{
+   let settled=false;
+   const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);window.removeEventListener("message",listener);resolve(value);};
+   const listener=event=>{
+    if(event.source!==window.parent||event.origin!==parentOrigin)return;
+    const data=event.data||{};
+    if(data.nonce!==nonce)return;
+    if(data.type==="MU_CENTRAL_APP_SESSION_RESPONSE"&&data.app==="ma-gestion-web"&&data.token_hash&&data.otp_type==="magiclink")finish(data.token_hash);
+    else if(data.type==="MU_CENTRAL_APP_SESSION_ERROR")finish(null);
+   };
+   window.addEventListener("message",listener);
+   const timer=setTimeout(()=>finish(null),7000);
+   window.parent.postMessage({type:"MU_CENTRAL_APP_SESSION_REQUEST",nonce,app:"ma-gestion-web"},parentOrigin);
+  });
+  if(!result)return null;
+  const verified=await c.auth.verifyOtp({token_hash:result,type:"magiclink"});
+  if(verified.error)throw verified.error;
+  return verified.data.session;
+}
 window.MGReady=(async function(){
-  const s=await c.auth.getSession(),session=s.data&&s.data.session;
+  let s=await c.auth.getSession(),session=s.data&&s.data.session;
+  if(!session){session=await receiveCentralSession();}
   if(!session){location.replace("/login");throw new Error("Connexion Mon Univers requise");}
   const a=await c.rpc("get_ma_gestion_web_my_access");
   if(a.error||!a.data){document.body.innerHTML="<main style='padding:30px;font:16px system-ui;color:#244d70'>Votre compte Mon Univers ne dispose pas encore d’un accès à Ma Gestion Web. Contactez l’administrateur.</main>";throw new Error("Accès Ma Gestion Web non autorisé");}
