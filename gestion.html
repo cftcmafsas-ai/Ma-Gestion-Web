@@ -1383,3 +1383,16 @@ html body .mg-shell > .mg-main > #app #gh > .grid > .tile {
   background-image: none !important;
 }
 </style>
+<style id="mg-overview-search-borderless">
+/* Vue d’ensemble : retirer uniquement le contour du champ, sans toucher à la barre ni à son texte. */
+html body .mg-shell > .mg-main > #app input#gs[type="search"] {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+html body .mg-shell > .mg-main > #app input#gs[type="search"]:focus {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+</style>
