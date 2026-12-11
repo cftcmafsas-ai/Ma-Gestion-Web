@@ -33,24 +33,33 @@ Cette règle s'applique à toutes les applications existantes et futures, à tou
 Le dépôt **Mon-Univers** et le projet Supabase central `lsvfgknxxbhpsgptfxwt` sont la référence d'architecture. Cette copie est présente dans chaque dépôt pour que la règle soit visible dès son ouverture.
 
 
-## Les sept outils fonctionnels
+## Cerveau commun Mon Univers — FIFOU : parité fonctionnelle obligatoire
 
-Mon Univers est l'unique centre de contrôle, d'authentification, de permissions, de données, de fichiers, de paramètres et de sauvegardes. Les sept outils sont des interfaces fonctionnelles connectées à ce centre :
+Mon Univers et FIFOU constituent **un seul système intelligent**, et non deux produits indépendants reliés par des passerelles facultatives.
 
-1. Mon Nuage — Messages et Documents (`mon-nuage`)
-2. Ma Gestion Web (`ma-gestion-web`)
-3. Mon Univers TV (`mon-univers-tv`)
-4. Ma Musique (`ma-musique`)
-5. Espace Créatif (`espace-creatif`)
-6. GoPro (`go-pro`)
-7. Guérisseur de l'Âme (`guerisseur-de-lame`)
+- **Source de vérité commune :** les capacités, outils, intégrations, paramètres, préférences, connaissances opérationnelles et états fonctionnels sont définis dans les services centraux de Mon Univers. Il ne doit pas exister un catalogue parallèle propre à FIFOU ni une fonctionnalité réservée à une seule interface sans justification explicite.
+- **Disponibilité dans les deux sens :** toute capacité ajoutée à Mon Univers doit être exposée à FIFOU dès qu'elle est techniquement utilisable par une IA ; toute capacité ajoutée à FIFOU doit être accessible depuis Mon Univers sous une forme d'interface, de commande ou de réglage adaptée. Une capacité peut avoir des modes d'interaction différents, mais pas des versions métier divergentes.
+- **Parité réelle :** les deux interfaces utilisent les mêmes services, contrats d'API, règles métier, données centrales, préférences et contrôles d'accès. Une correction ou évolution du service partagé bénéficie aux deux sans réimplémentation indépendante.
+- **Contexte partagé :** les changements validés dans l'un des deux environnements deviennent visibles à l'autre via les services centraux. Les historiques, préférences et états restent associés à l'utilisateur et soumis aux règles de confidentialité et de cloisonnement.
+- **Autorisation centrale automatique de FIFOU :** dès que l'accès de FIFOU à l'espace de travail Mon Univers est actif, FIFOU hérite automatiquement de toutes les autorisations centrales de Mon Univers sur toutes les applications existantes et futures. Il n'a pas besoin d'une autorisation IA séparée application par application ni d'une entrée de permission IA par application. Cette autorisation couvre lecture, création, modification, suppression et exécution des fonctions disponibles, sous réserve de l'identité propriétaire, des contrôles de sécurité centraux, des capacités réelles des fournisseurs et des règles de confirmation définies par le propriétaire dans Mon Univers. Les utilisateurs humains des applications restent soumis à leurs propres droits.
+- **Expérience complémentaire :** Mon Univers permet à la personne d'utiliser directement les fonctions, de saisir, configurer et choisir ; FIFOU permet de les comprendre, les piloter et les automatiser par langage naturel ou voix. L'utilisateur n'est jamais obligé de passer par FIFOU pour utiliser une fonction disponible dans Mon Univers.
+- **Registre de capacités unique :** chaque capacité possède un identifiant stable, une description, ses entrées/sorties, ses prérequis, ses autorisations, son état de disponibilité et ses tests. Les interfaces Mon Univers et FIFOU découvrent ce même registre ; les capacités indisponibles ou non autorisées sont signalées sans simulation.
+- **Critère de livraison :** aucune nouvelle capacité n'est considérée terminée tant que son usage direct dans Mon Univers et son accès par FIFOU n'ont pas été vérifiés, ou que la raison technique documentée d'une différence d'interface n'est pas établie. Les tests de parité doivent couvrir les deux points d'entrée et vérifier qu'ils appellent le même service central.
 
-Aucun de ces outils ne possède de compte, projet Supabase, stockage métier, sauvegarde ou autorité indépendante. Ils restent accessibles par leurs interfaces et domaines, mais leurs données et leurs accès sont pilotés par Mon Univers. Depuis Mon Univers, l'ouverture doit rester dans son environnement et réutiliser la session centrale.
+Cette règle s'applique à toutes les fonctions existantes et futures, y compris la saisie intelligente, la correction et la prédiction de mots, la messagerie, les fichiers, les paramètres, les applications connectées et les automatisations.
 
-Le stockage de fichiers utilise uniquement le bucket privé central `mon-univers`, avec cloisonnement par utilisateur, slug applicatif, chemins et politiques RLS/Storage. Ne jamais créer de bucket privé par application.
 
-Les caches navigateur ne sont que temporaires et reconstructibles ; ils ne sont jamais la source de vérité pour les données métier, les fichiers ou les sauvegardes. Les préférences durables sont centralisées.
+## État technique de la parité — 8 décembre 2026
 
-Les droits de chaque outil sont accordés au moindre privilège. Ne pas accorder automatiquement tous les scopes à une nouvelle application.
+La première tranche de parité du registre central est maintenant implémentée et déployée :
 
-Privilégier des solutions modernes, légères, rapides à démarrer, maintenables et mesurables. Réutiliser les services et modules centraux ; éviter les clients Supabase multiples, les dépendances redondantes, les doubles chargements et les attentes artificielles.
+- La table Supabase `public.ai_capability_catalog` contient 64 capacités activées, avec 64 identifiants uniques ; le contrôle a relevé zéro endpoint invalide et zéro schéma de paramètres invalide.
+- `ai-chat` charge les déclarations depuis ce catalogue central à chaque initialisation du moteur. Le manifeste embarqué dans le code n'est plus la source de vérité.
+- FIFOU et la console directe de Mon Univers passent par le même répartiteur `executeCapability`, avec les mêmes routes, niveaux de risque, contrôles d'accès par application et périmètres de disponibilité.
+- L'action directe `execute_capability` est réservée au propriétaire de Mon Univers. Elle ne dépend pas de l'activation conversationnelle de FIFOU ; les écritures et suppressions exigent une confirmation explicite.
+- `fifou-control` expose à Mon Univers les définitions complètes du catalogue : endpoint, nom de route, paramètres, version, portée, autorisation et risque.
+- La console directe est intégrée à `assistant.html` : sélection de capacité, sélection de l'application cible lorsque nécessaire, paramètres et affichage du résultat.
+- Vérification des correspondances entre catalogue et routes : 22/22 capacités `ai-tools`, 27/27 `ai-chat`, 7/7 GitHub, 7/7 Cloudflare et 1/1 moteur de doublons ; aucune route manquante ni route supplémentaire dans `ai-tools`.
+- Déploiement Supabase du moteur et du tableau de pilotage confirmé ; le contrôle TypeScript GitHub est passé après correction de l'ordre d'initialisation.
+
+**Limite à conserver clairement :** cette tranche établit la parité d'exécution des 64 capacités du catalogue. Elle ne prouve pas encore que toutes les fonctions métier présentes dans chaque écran de toutes les applications ont été ajoutées au registre, ni que chaque action a fait l'objet d'un test réel de bout en bout avec une session propriétaire. Le chantier reste ouvert jusqu'à cet audit fonctionnel complet.
